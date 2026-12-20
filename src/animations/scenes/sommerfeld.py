@@ -120,7 +120,9 @@ class Sommerfeld(Scene):
                 return
             counter_state["n"] = n
             fresh = Typst(
-                f'$ {2 * n} " electrones" $', color=theme.INK, font_size=theme.LABEL_SIZE
+                f'$ {2 * n} " electrones" $',
+                color=theme.INK,
+                font_size=theme.LABEL_SIZE,
             )
             fresh.move_to([theme.RIGHT_EDGE - fresh.width / 2, theme.CORNER_Y, 0])
             counter.become(fresh)
