@@ -8,3 +8,7 @@ _.python.venv = { path = ".venv", create = true }
 [tasks.setup]
 description = "Install Python dependencies"
 run = "uv sync"
+
+[tasks.review]
+description = "Write a contact sheet for a rendered video and report still stretches"
+run = "uv run python -m animations.review"

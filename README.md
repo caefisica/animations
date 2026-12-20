@@ -15,6 +15,10 @@ uv run manim render -qh src/animations/scenes/drude.py DrudeGas                 
 `manim.cfg` sets the 1080×1920 page. Do not pass `-ql`, `-qm` or `-qh` when
 previewing: they override the page with a 16:9 size. Use `-r WIDTH,HEIGHT`.
 
+`docs/process.md` holds the steps from brief to publish and the review
+checklist. After a render, run `mise run review path/to/video.mp4` and read the
+sheet it writes.
+
 ## Layout
 
 | Path | Holds |
