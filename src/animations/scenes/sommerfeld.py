@@ -111,11 +111,29 @@ class Sommerfeld(Scene):
             for j, dot in enumerate(group):
                 dot.set_fill(opacity=1.0 if j < shown() else 0.0)
 
+        counter = Typst("", color=theme.INK, font_size=theme.LABEL_SIZE)
+        counter_state = {"n": -1}
+
+        def refresh_counter(_):
+            n = shown()
+            if n == counter_state["n"]:
+                return
+            counter_state["n"] = n
+            fresh = Typst(
+                f'$ {2 * n} " electrones" $',
+                color=theme.INK,
+                font_size=theme.LABEL_SIZE,
+            )
+            fresh.move_to([theme.RIGHT_EDGE - fresh.width / 2, theme.CORNER_Y, 0])
+            counter.become(fresh)
+
         empty.add_updater(place)
         full.add_updater(refresh_full)
         states.add_updater(refresh_states)
+        counter.add_updater(refresh_counter)
 
         self.add(heading, rule, caption, axes, parabola, fermi_line, fermi_label)
+        self.add(counter)
         self.play(FadeIn(empty), FadeIn(full), run_time=0.8)
         self.add(states)
         self.play(
@@ -125,6 +143,6 @@ class Sommerfeld(Scene):
             rate_func=linear,
         )
         self.wait(HOLD_SECONDS)
-        for mob in (empty, full, states):
+        for mob in (empty, full, states, counter):
             mob.clear_updaters()
         self.play(FadeOut(*self.mobjects), run_time=0.6)
