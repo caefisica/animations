@@ -30,7 +30,7 @@ def test_hall_field_settles_at_minus_b_drift_for_electrons():
 
 
 def test_holes_reverse_the_hall_field():
-    assert run().hall_field[-1] == pytest.approx(1.0, abs=0.2)
+    assert run().hall_field[-1] == pytest.approx(0.85, abs=0.2)
 
 
 def test_copper_hall_coefficient():

@@ -38,7 +38,7 @@ def simulate(
     seed: int = 0,
     b_on_at: float = 0.0,
     flip_at: float | None = None,
-    gain: float = 6.0,
+    gain: float = 12.0,
 ) -> Run:
     """`b` is the signed field along y. `flip_at` swaps electrons for holes."""
     rng = np.random.default_rng(seed)
