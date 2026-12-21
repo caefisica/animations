@@ -29,7 +29,7 @@ LEFT_EDGE, RIGHT_EDGE = -4.5 + MARGIN, 4.5 - MARGIN
 # the chart. The chart's axis labels end at -7.2, 0.8 above the bottom edge.
 TITLE_Y = 7.0
 CORNER_Y = 6.2  # label in the scene's top-left corner
-SCENE_Y = 3.8
+SCENE_Y = 3.6
 FORMULA_Y = 0.2
 NOTE_Y = -0.65
 
