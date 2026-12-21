@@ -3,6 +3,8 @@ export interface Animation {
   title: string;
   topic: string;
   summary: string;
+  /** The paper the clip cites, as the clip prints it. */
+  source?: string;
   /** File names under public/media, without the base path. */
   video: string;
   poster: string;
@@ -56,6 +58,7 @@ export const catalog: Animation[] = [
     topic: "Sistemas dinámicos",
     summary:
       "Una sola órbita de σ = 10, ρ = 28, β = 8/3, pintada por su rapidez. El exponente λ₁ ≈ 0,90 mide el caos y la dimensión de Kaplan-Yorke da D ≈ 2,06.",
+    source: "E. N. Lorenz, Journal of the Atmospheric Sciences 20, 130 (1963)",
     video: "lorenz.mp4",
     poster: "lorenz.png",
     seconds: 8,
@@ -66,6 +69,7 @@ export const catalog: Animation[] = [
     topic: "Sistemas dinámicos",
     summary:
       "Una sola órbita del sistema de Thomas con b = 0,1998, pintada por su rapidez. El exponente λ₁ ≈ 0,036 es pequeño y la suma de los tres exponentes es −3b: el volumen se contrae.",
+    source: "R. Thomas, Int. J. Bifurcation Chaos 9, 1889 (1999)",
     video: "thomas.mp4",
     poster: "thomas.png",
     seconds: 8,
@@ -76,6 +80,7 @@ export const catalog: Animation[] = [
     topic: "Sistemas dinámicos",
     summary:
       "Una sola órbita del sistema de Rössler con a = b = 0,2 y c = 5,7, pintada por su rapidez. El exponente λ₁ ≈ 0,073 es positivo, D_KY ≈ 2,01 y el volumen se contrae.",
+    source: "O. E. Rössler, Phys. Lett. A 57, 397 (1976)",
     video: "rossler.mp4",
     poster: "rossler.png",
     seconds: 8,
@@ -106,6 +111,7 @@ export const catalog: Animation[] = [
     topic: "Sistemas dinámicos",
     summary:
       "El circuito de Chua con una resistencia lineal por tramos: una sola órbita dibuja dos espirales. El color marca la rapidez. El exponente de Lyapunov λ₁ ≈ 0,43 da la dimensión de Kaplan-Yorke 2,10, y la suma de los exponentes coincide con la divergencia media del campo.",
+    source: "T. Matsumoto, IEEE Trans. Circuits Syst. 31, 1055 (1984)",
     video: "chua.mp4",
     poster: "chua.png",
     seconds: 8,
@@ -116,6 +122,7 @@ export const catalog: Animation[] = [
     topic: "Sistemas dinámicos",
     summary:
       "La ecuación de tercer orden de Sprott, con un solo término no lineal y A = 2,017. El color marca la rapidez. El exponente λ₁ ≈ 0,056 da la dimensión de Kaplan-Yorke 2,03, y la suma de los exponentes es −A: el volumen se contrae a ritmo constante.",
+    source: "J. C. Sprott, Phys. Lett. A 228, 271 (1997)",
     video: "sprott.mp4",
     poster: "sprott.png",
     seconds: 8,
