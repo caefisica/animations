@@ -1,0 +1,183 @@
+.stage {
+  position: relative;
+  height: min(86dvh, 760px);
+  aspect-ratio: 9 / 16;
+  background: #000;
+  overflow: hidden;
+  color: #fff;
+  cursor: pointer;
+}
+
+.stage:fullscreen {
+  height: 100dvh;
+  width: auto;
+  margin: 0 auto;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.bigPlay,
+.flash {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.flash {
+  pointer-events: none;
+  animation: pop 500ms var(--ease-standard) forwards;
+}
+
+@keyframes pop {
+  from {
+    opacity: 1;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 4px;
+  padding: 24px 12px 8px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.65));
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity var(--motion-normal) var(--ease-standard),
+    transform var(--motion-normal) var(--ease-standard);
+}
+
+.stage[data-awake="true"] .controls,
+.stage:focus-within .controls {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.track {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.track::before,
+.fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.35);
+  transition: height var(--motion-fast) var(--ease-standard);
+}
+
+.fill {
+  background: #fff;
+  transform-origin: left;
+}
+
+.track:hover::before,
+.track:hover .fill {
+  height: 5px;
+}
+
+.thumb {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.track:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-shadow);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clock {
+  margin-right: auto;
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.button:focus-visible,
+.bigPlay:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-shadow);
+}
+
+.hint {
+  font-size: var(--font-size-label);
+  color: rgb(255 255 255 / 0.75);
+}
+
+@media (max-width: 720px) {
+  .stage {
+    height: auto;
+    width: min(100%, 56dvh);
+    margin: 0 auto;
+  }
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash {
+    animation: none;
+    opacity: 0;
+  }
+  .controls {
+    transition: none;
+  }
+}
