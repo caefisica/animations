@@ -14,12 +14,13 @@ from pathlib import Path
 
 import numpy as np
 
-SAMPLE_FPS = 5
+SAMPLE_FPS = 10
 SAMPLE_SIZE = (135, 240)
 # A frame pair counts as still below this mean pixel change (0 to 255).
 STILL_LEVEL = 0.05
-# A still stretch shorter than this is a pause, not dead air.
-DEAD_SECONDS = 2.0
+# A still stretch this long reads as a stop. A scene that fades in before its
+# motion starts, or ends on a static wait, stops for about a second.
+DEAD_SECONDS = 0.5
 SHEET_FRAMES = 10
 SHEET_COLUMNS = 5
 TILE_WIDTH, TILE_HEIGHT = 270, 480

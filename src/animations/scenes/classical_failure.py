@@ -30,16 +30,19 @@ TOTAL_SECONDS = SECONDS + HOLD_SECONDS
 T_MAX = 300.0
 ELECTRONS = 125
 CHART = Chart(x_max=T_MAX, y_max=14.0)
+MIN_SPEED = 0.25  # at T = 0 the electrons still drift on screen, never freeze
 MEASURED = metals.COPPER_GAMMA_MEASURED * 1e-3  # J / (mol K^2)
 
 
 def playback_frames(ramp: int, total: int) -> np.ndarray:
-    """Frame index to show at each output frame: thermal speed grows as sqrt(T).
+    """Fractional sim frame to show at each output frame: thermal speed grows as sqrt(T)
+    from a floor, so the first frames already move.
 
     The ramp covers the first `ramp` frames; after it the speed stays at its top.
     """
     temperature = np.minimum(T_MAX * np.arange(total) / ramp, T_MAX)
-    return np.cumsum(np.sqrt(temperature / T_MAX)).astype(int)
+    speed = MIN_SPEED + (1 - MIN_SPEED) * np.sqrt(temperature / T_MAX)
+    return np.cumsum(speed)
 
 
 class ClassicalFailure(Scene):
@@ -48,7 +51,7 @@ class ClassicalFailure(Scene):
         shown = playback_frames(int(SECONDS * FPS), frames)
         run = simulate(
             ELECTRONS,
-            int(shown[-1]) + 1,
+            int(shown[-1]) + 2,
             1 / FPS,
             tau=0.6,
             accel=0.0,
@@ -98,7 +101,11 @@ class ClassicalFailure(Scene):
 
         def step(group):
             i = min(int(clock.get_value() * FPS), frames - 1)
-            group.points3d = run.positions[shown[i]]
+            lo = int(shown[i])
+            blend = shown[i] - lo
+            group.points3d = (1 - blend) * run.positions[lo] + blend * run.positions[
+                lo + 1
+            ]
             place(group)
 
         def temperature() -> float:
