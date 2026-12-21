@@ -24,7 +24,7 @@ B_ON = 2.0  # the magnet turns on
 FLIP = 9.0  # the carriers become positive
 SLAB = Slab()
 CENTER = UP * theme.SCENE_Y
-CARRIERS = 110
+CARRIERS = 260
 TAU = 0.6
 CHART = Chart(x_max=SECONDS, y_min=-1.3, y_max=1.3)
 HOLE_COLOR = theme.FIELD
@@ -85,7 +85,7 @@ class Hall(Scene):
             b_on_at=B_ON,
             flip_at=FLIP,
         )
-        hall = np.convolve(run.hall_field, np.ones(9) / 9, mode="same")
+        hall = np.convolve(run.hall_field, np.ones(15) / 15, mode="same")
 
         heading = theme.title("Efecto Hall")
         formula = theme.formula("R_H = -1 \\/ (n e)")
@@ -101,7 +101,7 @@ class Hall(Scene):
 
         ions = BallCloud(ion_lattice(), 0.15, theme.SPHERE_DARK).view(0, 0)
         ions.shift(CENTER)
-        carriers = BallCloud(points(0), 0.13, theme.ACCENT, z_offset=1000)
+        carriers = BallCloud(points(0), 0.1, theme.ACCENT, z_offset=1000)
         outline = Rectangle(
             width=2 * SLAB.half_width + 0.3,
             height=2 * SLAB.half_height + 0.3,
@@ -115,6 +115,16 @@ class Hall(Scene):
         )
         b_label = Typst("$ B times $", color=theme.FIELD, font_size=theme.LABEL_SIZE)
         b_label.move_to([theme.RIGHT_EDGE - b_label.width / 2, theme.CORNER_Y, 0])
+
+        # The pile-up shows as signs on the walls: the sign follows V_H.
+        edge = SLAB.half_height + 0.4
+        signs = {
+            (side, sign): Typst(
+                f'$ {" ".join([sign] * 7)} $', color=theme.INK, font_size=theme.TICK_SIZE
+            ).move_to(CENTER + UP * side * edge)
+            for side in (1, -1)
+            for sign in ("+", "-")
+        }
 
         zero = DashedLine(
             CHART.point(0, 0), CHART.point(SECONDS, 0), color=theme.MUTED, stroke_width=2
@@ -135,6 +145,12 @@ class Hall(Scene):
             t = now()
             for note, (start, end, _) in zip(notes, NOTES):
                 note.set_opacity(note_opacity(t, start, end))
+            level = float(np.clip(abs(hall[min(int(t * FPS), frames - 1)]), 0, 1))
+            positive_up = hall[min(int(t * FPS), frames - 1)] < 0
+            for (side, sign), row in signs.items():
+                row.set_opacity(
+                    level if (sign == "+") == (positive_up == (side > 0)) else 0
+                )
             on = 1.0 if t >= B_ON else 0.0
             b_label.set_opacity(on)
             for mark in crosses:
@@ -146,7 +162,7 @@ class Hall(Scene):
         driver = VGroup().add_updater(refresh_text)
 
         self.add(heading, formula, driver, *notes, outline, crosses, ions, carriers)
-        self.add(field_label, b_label, zero, axes, curve)
+        self.add(field_label, b_label, zero, axes, curve, *signs.values())
         self.play(
             clock.animate.set_value(SECONDS - 1 / FPS),
             run_time=SECONDS,
