@@ -100,6 +100,16 @@ export const catalog: Animation[] = [
     poster: "argon.png",
     seconds: 27,
   },
+  {
+    slug: "chua",
+    title: "Atractor de Chua",
+    topic: "Sistemas dinámicos",
+    summary:
+      "El circuito de Chua con una resistencia lineal por tramos: una sola órbita dibuja dos espirales. El color marca la rapidez. El exponente de Lyapunov λ₁ ≈ 0,43 da la dimensión de Kaplan-Yorke 2,10, y la suma de los exponentes coincide con la divergencia media del campo.",
+    video: "chua.mp4",
+    poster: "chua.png",
+    seconds: 8,
+  },
 ];
 
 export function mediaUrl(file: string, base: string = import.meta.env.BASE_URL): string {
