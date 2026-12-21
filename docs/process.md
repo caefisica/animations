@@ -9,7 +9,8 @@ Hulse-Taylor pulsar) against our three scenes, on 2026-12-20.
 1. **Brief.** Put it in the pull request before any code: the one question the
    viewer asks, the answer in one sentence, the beats with seconds, and where
    each number comes from.
-2. **Preview.** Render at 540×960, 15 fps (see the README).
+2. **Preview.** Render at 540×960, 15 fps (see the README). An attractor reel
+   has no preview size: look at single frames.
 3. **Review.** `mise run review VIDEO` writes `VIDEO.sheet.png` and prints
    length, audio, and stretches where nothing moves. Open the sheet and check
    it against the list below. Fix, render, review again. After three rounds,
@@ -47,8 +48,8 @@ Hulse-Taylor pulsar) against our three scenes, on 2026-12-20.
 - Every number on screen comes from code that computes it, with a test, and
   the source line names the method.
 - Text is 30 Typst points or larger and does not touch an edge.
-- The last frame is a held answer that keeps moving, not a fade of the whole
-  page and not a freeze.
+- The end keeps moving, never a freeze. A reel with beats ends on its answer. A
+  reel of one idea may fade while the scene still turns.
 
 ## Decisions
 
