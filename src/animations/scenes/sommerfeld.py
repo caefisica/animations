@@ -5,10 +5,9 @@ from manim import (
     LEFT,
     RIGHT,
     UP,
+    AnimationGroup,
     DashedLine,
     Dot,
-    FadeIn,
-    FadeOut,
     Scene,
     Typst,
     ValueTracker,
@@ -25,7 +24,7 @@ HALF = 3  # k-points run from -HALF to HALF along each axis
 RADIUS = 3.05  # Fermi radius in grid units: the sphere just fits the cube
 SPACING = 0.5
 FILL_SECONDS = 10.0
-HOLD_SECONDS = 2.5
+HOLD_SECONDS = 1.5  # the sphere keeps turning after it is full
 E_FERMI = metals.fermi_energy(metals.COPPER_DENSITY)
 CHART = Chart(x_max=1.3, y_max=12.0)
 
@@ -133,16 +132,16 @@ class Sommerfeld(Scene):
         counter.add_updater(refresh_counter)
 
         self.add(heading, rule, caption, axes, parabola, fermi_line, fermi_label)
-        self.add(counter)
-        self.play(FadeIn(empty), FadeIn(full), run_time=0.8)
-        self.add(states)
+        self.add(counter, empty, full, states)
         self.play(
-            progress.animate.set_value(1.0),
-            angle.animate.set_value(1.2),
-            run_time=FILL_SECONDS,
-            rate_func=linear,
+            AnimationGroup(
+                progress.animate(run_time=FILL_SECONDS, rate_func=linear)
+                .set_value(1.0)
+                .build(),
+                angle.animate(run_time=FILL_SECONDS + HOLD_SECONDS, rate_func=linear)
+                .set_value(1.2 + 0.1 * HOLD_SECONDS)
+                .build(),
+            )
         )
-        self.wait(HOLD_SECONDS)
         for mob in (empty, full, states, counter):
             mob.clear_updaters()
-        self.play(FadeOut(*self.mobjects), run_time=0.6)

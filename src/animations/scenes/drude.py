@@ -2,13 +2,10 @@
 
 import numpy as np
 from manim import (
-    DOWN,
     RIGHT,
     UP,
     Arrow,
     DashedLine,
-    FadeIn,
-    FadeOut,
     Scene,
     Typst,
     ValueTracker,
@@ -114,8 +111,6 @@ class DrudeGas(Scene):
         )
         smooth = np.convolve(run.drift, np.ones(30) / 30, mode="same")
 
-        self.title_card()
-
         heading = theme.title("Drude: la conductividad")
         caption = theme.caption(
             "rho = m \\/ (n e^2 tau)", "cobre: $tau = 2,4 times 10^(-14)$ s"
@@ -163,8 +158,7 @@ class DrudeGas(Scene):
         driver = VGroup().add_updater(refresh_field)
 
         self.add(heading, caption, driver, backdrop, label_on, label_off)
-        self.play(FadeIn(ions), FadeIn(electrons))
-        self.add(frame, curve)
+        self.add(ions, electrons, frame, curve)
         self.play(
             clock.animate.set_value(SIM_SECONDS - 1 / FPS),
             angle.animate.set_value(1.6),
@@ -173,12 +167,3 @@ class DrudeGas(Scene):
         )
         for mob in (ions, electrons, curve, driver):
             mob.clear_updaters()
-        self.play(FadeOut(*self.mobjects), run_time=0.6)
-
-    def title_card(self):
-        name = Typst("Drude", color=theme.INK, font_size=120)
-        sub = Typst("¿por qué un cable resiste?", color=theme.ACCENT, font_size=48)
-        sub.next_to(name, DOWN, buff=0.5)
-        self.play(FadeIn(name), FadeIn(sub), run_time=0.8)
-        self.wait(1.4)
-        self.play(FadeOut(name), FadeOut(sub), run_time=0.6)

@@ -4,14 +4,16 @@ import numpy as np
 from manim import (
     LEFT,
     UP,
+    AnimationGroup,
     DashedLine,
     Dot,
     DoubleArrow,
     FadeIn,
-    FadeOut,
     Scene,
+    Succession,
     Typst,
     ValueTracker,
+    Wait,
     linear,
 )
 
@@ -22,23 +24,28 @@ from animations.drude_sim import simulate
 from animations.scenes.drude import CENTER, PHI, ZOOM, cubic_lattice
 
 FPS = 30
-SECONDS = 14.0
+SECONDS = 14.0  # the temperature ramp
+HOLD_SECONDS = 2.0  # the gap stays up while the electrons keep moving
+TOTAL_SECONDS = SECONDS + HOLD_SECONDS
 T_MAX = 300.0
 ELECTRONS = 125
 CHART = Chart(x_max=T_MAX, y_max=14.0)
 MEASURED = metals.COPPER_GAMMA_MEASURED * 1e-3  # J / (mol K^2)
 
 
-def playback_frames(frames: int) -> np.ndarray:
-    """Frame index to show at each output frame: thermal speed grows as sqrt(T)."""
-    temperature = T_MAX * np.arange(frames) / frames
+def playback_frames(ramp: int, total: int) -> np.ndarray:
+    """Frame index to show at each output frame: thermal speed grows as sqrt(T).
+
+    The ramp covers the first `ramp` frames; after it the speed stays at its top.
+    """
+    temperature = np.minimum(T_MAX * np.arange(total) / ramp, T_MAX)
     return np.cumsum(np.sqrt(temperature / T_MAX)).astype(int)
 
 
 class ClassicalFailure(Scene):
     def construct(self):
-        frames = int(SECONDS * FPS)
-        shown = playback_frames(frames)
+        frames = int(TOTAL_SECONDS * FPS)
+        shown = playback_frames(int(SECONDS * FPS), frames)
         run = simulate(
             ELECTRONS,
             int(shown[-1]) + 1,
@@ -95,7 +102,7 @@ class ClassicalFailure(Scene):
             place(group)
 
         def temperature() -> float:
-            return T_MAX * clock.get_value() / SECONDS
+            return min(T_MAX * clock.get_value() / SECONDS, T_MAX)
 
         electrons.add_updater(step)
         ions.add_updater(place)
@@ -114,8 +121,7 @@ class ClassicalFailure(Scene):
             lambda d: d.move_to(CHART.point(temperature(), MEASURED * temperature()))
         )
 
-        self.add(heading, caption, axes, drude_line, drude_label)
-        self.play(FadeIn(ions), FadeIn(electrons))
+        self.add(heading, caption, axes, drude_line, drude_label, ions, electrons)
         readout = Typst("", color=theme.ACCENT, font_size=theme.LABEL_SIZE)
         shown_value = {"text": None}
 
@@ -134,12 +140,15 @@ class ClassicalFailure(Scene):
         readout.add_updater(refresh_readout)
         self.add(measured, marker, readout)
         self.play(
-            clock.animate.set_value(SECONDS - 1 / FPS),
-            run_time=SECONDS,
-            rate_func=linear,
+            AnimationGroup(
+                clock.animate(run_time=TOTAL_SECONDS, rate_func=linear)
+                .set_value(TOTAL_SECONDS - 1 / FPS)
+                .build(),
+                Succession(
+                    Wait(SECONDS),
+                    AnimationGroup(FadeIn(bracket), FadeIn(gap), run_time=0.6),
+                ),
+            )
         )
         for mob in (ions, electrons, measured, marker, readout):
             mob.clear_updaters()
-        self.play(FadeIn(bracket), FadeIn(gap), run_time=0.6)
-        self.wait(2.0)
-        self.play(FadeOut(*self.mobjects), run_time=0.6)
