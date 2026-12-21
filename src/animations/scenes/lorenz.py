@@ -21,7 +21,7 @@ RATE = 2.5  # simulated time units per second of video
 DT = 0.005
 STEPS = round(SECONDS * RATE / DT)
 CHUNK = 6  # orbit points per stroke segment, each one colour
-TRAIL_WIDTH = 6.5
+TRAIL_WIDTH = 8
 
 TITLE = ManimColor("#1A0F4D")
 TEXT = ManimColor("#2A2255")
@@ -43,6 +43,22 @@ def scale_color(share: float) -> ManimColor:
 
 def text(markup: str, color, width: float, x: float, y: float) -> Typst:
     return Typst(markup, color=color, font_size=40).scale_to_fit_width(width).move_to([x, y, 0])
+
+
+def equations() -> list[Typst]:
+    lines = [
+        Typst(f"$ {math} $", color=TEXT, font_size=40)
+        for math in (
+            "dot(x) = sigma (y - x)",
+            "dot(y) = x (rho - z) - y",
+            "dot(z) = x y - beta z",
+        )
+    ]
+    factor = 2.75 / max(line.width for line in lines)
+    return [
+        line.scale(factor).move_to([0, y, 0])
+        for line, y in zip(lines, (6.31, 5.91, 5.54))
+    ]
 
 
 def comma(value: float, digits: int) -> str:
@@ -106,11 +122,7 @@ class Lorenz(Scene):
         page = VGroup(
             text("*Atractor de Lorenz*", TITLE, 5.25, 0, 7.525),
             text("E. N. Lorenz, _J. Atmos. Sci._ *20*, 130 (1963)", CITE, 5.35, 0, 7.025),
-            text(
-                "$ dot(x) = sigma (y - x) \\ dot(y) = x (rho - z) - y"
-                " \\ dot(z) = x y - beta z $",
-                TEXT, 2.75, 0, 5.925,
-            ),
+            *equations(),
             text(
                 "$ sigma = 10, quad rho = 28, quad beta = 8\\/3 $",
                 SOFT, 3.5, 0, 5.1,
@@ -120,11 +132,11 @@ class Lorenz(Scene):
             text(comma(speeds.min(), 2), SOFT, 0.5, -1.875, -4.225),
             text(comma(speeds.max(), 1), SOFT, 0.5, 1.875, -4.225),
             text(
-                f"$ lambda_1 = {comma(l1, 4)}, quad D_(K Y) = {comma(dimension, 4)} $",
+                f'$lambda_1 = "{comma(l1, 4)}", quad D_(K Y) = "{comma(dimension, 4)}"$',
                 TEXT, 4.9, 0, -4.85,
             ),
             text(
-                f"$ sum_i lambda_i = -{comma(total, 3)} = chevron.l nabla dot f chevron.r $:"
+                f'$sum_i lambda_i = minus "{comma(total, 3)}" = chevron.l nabla dot f chevron.r$:'
                 " el volumen se contrae",
                 TEXT, 6.06, 0, -5.35,
             ),
