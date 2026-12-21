@@ -126,7 +126,7 @@ class ClassicalFailure(Scene):
                 return
             shown_value["text"] = text
             fresh = Typst(
-                f'$ "medido: " {text} $', color=theme.ACCENT, font_size=theme.LABEL_SIZE
+                f'$ "medido: {text}" $', color=theme.ACCENT, font_size=theme.LABEL_SIZE
             )
             fresh.move_to(CHART.point(T_MAX * 0.5, 2.2))
             readout.become(fresh)
