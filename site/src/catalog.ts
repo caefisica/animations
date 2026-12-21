@@ -110,6 +110,16 @@ export const catalog: Animation[] = [
     poster: "chua.png",
     seconds: 8,
   },
+  {
+    slug: "sprott",
+    title: "El flujo caótico más simple",
+    topic: "Sistemas dinámicos",
+    summary:
+      "La ecuación de tercer orden de Sprott, con un solo término no lineal y A = 2,017. El color marca la rapidez. El exponente λ₁ ≈ 0,056 da la dimensión de Kaplan-Yorke 2,03, y la suma de los exponentes es −A: el volumen se contrae a ritmo constante.",
+    video: "sprott.mp4",
+    poster: "sprott.png",
+    seconds: 8,
+  },
 ];
 
 export function mediaUrl(file: string, base: string = import.meta.env.BASE_URL): string {
