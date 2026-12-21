@@ -60,6 +60,16 @@ export const catalog: Animation[] = [
     poster: "lorenz.png",
     seconds: 8,
   },
+  {
+    slug: "thomas",
+    title: "Atractor de Thomas",
+    topic: "Sistemas dinámicos",
+    summary:
+      "Una sola órbita del sistema de Thomas con b = 0,1998, pintada por su rapidez. El exponente λ₁ ≈ 0,036 es pequeño y la suma de los tres exponentes es −3b: el volumen se contrae.",
+    video: "thomas.mp4",
+    poster: "thomas.png",
+    seconds: 8,
+  },
 ];
 
 export function mediaUrl(file: string, base: string = import.meta.env.BASE_URL): string {
