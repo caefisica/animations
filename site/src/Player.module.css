@@ -121,6 +121,13 @@
   cursor: pointer;
 }
 
+/* A finger needs a 44 px target; the drawn line stays 3 px. */
+@media (pointer: coarse) {
+  .track {
+    height: 44px;
+  }
+}
+
 .track::before,
 .fill {
   content: "";
