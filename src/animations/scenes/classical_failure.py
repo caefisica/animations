@@ -71,11 +71,6 @@ class ClassicalFailure(Scene):
             color=theme.INK,
             font_size=theme.LABEL_SIZE,
         ).next_to(drude_line, UP, buff=0.1)
-        measured_label = Typst(
-            '$ "medido a 300 K: " 0","21 $',
-            color=theme.ACCENT,
-            font_size=theme.LABEL_SIZE,
-        ).move_to(CHART.point(T_MAX * 0.45, 2.0))
         gap_x = T_MAX * 0.8
         bracket = DoubleArrow(
             CHART.point(gap_x, MEASURED * T_MAX),
@@ -121,14 +116,30 @@ class ClassicalFailure(Scene):
 
         self.add(heading, caption, axes, drude_line, drude_label)
         self.play(FadeIn(ions), FadeIn(electrons))
-        self.add(measured, marker)
+        readout = Typst("", color=theme.ACCENT, font_size=theme.LABEL_SIZE)
+        shown_value = {"text": None}
+
+        def refresh_readout(_):
+            """Rebuild the label only when its text changes: Typst compiles are slow."""
+            text = f"{MEASURED * temperature():.2f}".replace(".", ",")
+            if text == shown_value["text"]:
+                return
+            shown_value["text"] = text
+            fresh = Typst(
+                f'$ "medido: " {text} $', color=theme.ACCENT, font_size=theme.LABEL_SIZE
+            )
+            fresh.move_to(CHART.point(T_MAX * 0.5, 2.2))
+            readout.become(fresh)
+
+        readout.add_updater(refresh_readout)
+        self.add(measured, marker, readout)
         self.play(
             clock.animate.set_value(SECONDS - 1 / FPS),
             run_time=SECONDS,
             rate_func=linear,
         )
-        for mob in (ions, electrons, measured, marker):
+        for mob in (ions, electrons, measured, marker, readout):
             mob.clear_updaters()
-        self.play(FadeIn(measured_label), FadeIn(bracket), FadeIn(gap), run_time=0.6)
+        self.play(FadeIn(bracket), FadeIn(gap), run_time=0.6)
         self.wait(2.0)
         self.play(FadeOut(*self.mobjects), run_time=0.6)
