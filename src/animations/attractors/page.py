@@ -1,14 +1,12 @@
-"""The still page around the attractor, set with Typst in pixels of 1080x1920."""
+"""The still page around the attractor."""
 
-import io
 from dataclasses import dataclass
 
 import numpy as np
-import typst
-from PIL import Image
 
-from animations import palette
+from animations import palette, typeset
 from animations.palette import comma
+from animations.typeset import line
 
 EQUATIONS = ((203, 43), (249.5, 43), (296, 43), (342.5, 41.5))  # baseline, size
 
@@ -30,23 +28,12 @@ class Numbers:
     contraction: float  # the sum of the three exponents
 
 
-def line(y: float, size: float, color: str, body: str, x: float = 540) -> str:
-    return (
-        f"#place(top + left, dx: {x - 1000}pt, dy: {y}pt, box(width: 2000pt, "
-        f'align(center, text(size: {size}pt, fill: rgb("{color}"))[{body}])))\n'
-    )
-
-
 def source(copy: Copy, numbers: Numbers) -> str:
     n = numbers
     parameters_y = EQUATIONS[len(copy.equations) - 1][0] + 51
     stops = ", ".join(f'rgb("{color}")' for color in palette.SCALE)
     return "".join(
         [
-            f'#set page(width: 1080pt, height: 1920pt, margin: 0pt, fill: rgb("{palette.PAPER}"))\n',
-            '#set text(font: "New Computer Modern", lang: "es", hyphenate: false,\n',
-            '  top-edge: "baseline", bottom-edge: "baseline")\n',
-            '#show math.equation: set text(font: "New Computer Modern Math")\n',
             line(78, 69, palette.TITLE, f"#scale(x: 95.2%, reflow: true)[*{copy.title}*]"),
             line(129, 33.4, palette.CITE, copy.citation),
             *(
@@ -84,6 +71,4 @@ def source(copy: Copy, numbers: Numbers) -> str:
 
 
 def draw(copy: Copy, numbers: Numbers) -> np.ndarray:
-    """The page as (1920, 1080, 3) bytes."""
-    png = typst.compile(source(copy, numbers).encode(), format="png", ppi=72)
-    return np.asarray(Image.open(io.BytesIO(png)).convert("RGB"))
+    return typeset.draw(source(copy, numbers))

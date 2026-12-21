@@ -12,9 +12,11 @@ import numpy as np
 M1, M2 = 1.438, 1.390  # solar masses
 PERIOD_HOURS = 7.75
 ECCENTRICITY = 0.617
-LAMBDA_AU = 55.9  # c P in astronomical units
 HALF_SIDE = 3.0  # the grid reaches this many wavelengths along x and y
-HOLE = 0.8  # the field is cut out inside this radius
+# The far-field formula does not hold near the binary, so the field grows from
+# zero to its full size between these radii.
+NEAR = (0.6, 0.8)
+PEAK = 180.0  # strain, in the units of `strain`, where the drawn height is cut
 
 _C = 299792458.0
 _AU = 1.495978707e11
@@ -53,10 +55,11 @@ def strain(rho: np.ndarray, phi: np.ndarray, t: float) -> np.ndarray:
 
 
 def height_field(size: int, t: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Grid x, y (in wavelengths) and the compressed field on it."""
+    """Grid x, y (in wavelengths) and the field on it, from -1 to 1."""
     axis = np.linspace(-HALF_SIDE, HALF_SIDE, size)
-    x, y = np.meshgrid(axis, axis)
+    x, y = np.meshgrid(axis, axis, indexing="ij")
     rho = np.hypot(x, y)
-    field = strain(np.maximum(rho, 1e-3), np.arctan2(y, x), t)
-    scale = np.percentile(np.abs(field[np.hypot(x, y) > HOLE]), 75) * 2
-    return x, y, np.tanh(field / scale)
+    start, full = NEAR
+    ease = np.clip((rho - start) / (full - start), 0, 1)
+    field = np.clip(strain(rho, np.arctan2(y, x), t) / PEAK, -1, 1)
+    return x, y, field * ease**2 * (3 - 2 * ease)

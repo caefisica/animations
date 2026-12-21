@@ -1,7 +1,6 @@
 """Render attractor reels: `python -m animations.attractors.render NAME... [--out DIR]`."""
 
 import argparse
-import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -11,8 +10,8 @@ from animations import chaos
 from animations.attractors import page
 from animations.attractors.reels import REELS, Reel
 from animations.attractors.tube import TubeScene
+from animations.video import FPS, encode
 
-FPS = 30
 FRAMES = 240
 FADE = 20  # frames the page takes to fade to paper at the end
 SPACING = 1  # pixels between the points of the drawn tube; wider ones crease tight bends
@@ -69,23 +68,6 @@ def frames(reel: Reel) -> Iterator[np.ndarray]:
         inked = np.minimum(paper, scene.frame(index / FRAMES))
         yield (blank - (blank - inked) * visibility(index)).astype(np.uint8)
     scene.close()
-
-
-def encode(images: Iterator[np.ndarray], video: Path) -> None:
-    command = [
-        "ffmpeg", "-v", "error", "-y",
-        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-",
-        "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-        "-c:v", "libx264", "-preset", "slow", "-crf", "18",
-        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-        "-movflags", "+faststart", str(video),
-    ]  # fmt: skip
-    process = subprocess.Popen(command, stdin=subprocess.PIPE)
-    for image in images:
-        process.stdin.write(image.tobytes())
-    process.stdin.close()
-    if process.wait():
-        raise RuntimeError(f"ffmpeg failed on {video}")
 
 
 def main() -> None:
