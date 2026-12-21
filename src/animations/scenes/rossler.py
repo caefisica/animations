@@ -42,7 +42,8 @@ class Rossler(Scene):
         dimension = ro.chaos.kaplan_yorke(exponents)
         total = ro.divergence(ro.orbit(attractor, 200000, DT))
 
-        low, high = np.percentile(ro.speed(ro.orbit(attractor, 200000, DT)), [1, 99])
+        long_speeds = ro.speed(ro.orbit(attractor, 200000, DT))
+        low, high = long_speeds.min(), long_speeds.max()
         shares = np.clip((speeds - low) / (high - low), 0, 1)
         points = ro.page(orbit)
         layers = [
