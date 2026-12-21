@@ -26,7 +26,7 @@ def render(t: float, width: int = 720, height: int = 1280, grid: int = 1100) -> 
     step = 2 * sim.HALF_SIDE / (grid - 1)
     gy, gx = np.gradient(field, step)
     slope = np.hypot(gx, gy)
-    steep = np.clip(slope / 5.0, 0, 1)
+    steep = np.clip(slope / 8.0, 0, 1)
 
     hue = np.where(field[..., None] >= 0, PINK, CYAN)
     pale = np.where(field[..., None] >= 0, PALE_PINK, PALE_CYAN)
@@ -34,7 +34,7 @@ def render(t: float, width: int = 720, height: int = 1280, grid: int = 1100) -> 
     pale = 1 - (1 - pale) * fade
     mix = (0.05 + 0.95 * steep)[..., None]
     colour = pale * (1 - mix) + hue * mix
-    colour = colour * (1 - 0.35 * steep[..., None] ** 2)
+    colour = colour * (1 - 0.12 * steep[..., None] ** 2)
 
     u = PIXELS_PER_WAVE * (x + y) / np.sqrt(2)
     v = PIXELS_PER_WAVE * (y - x) / 2 + LIFT * field
