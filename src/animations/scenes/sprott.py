@@ -18,7 +18,7 @@ from animations.page import (
 
 FPS = 30
 SECONDS = 8.0
-FADE = 0.5  # the whole page fades out over the last half second
+FADE = 0.5  # the whole page fades in over the first half second and out over the last
 RATE = 20.0  # simulated time units per second of video
 DT = 0.004
 LEAD = 1.0  # seconds of orbit already drawn at the first frame
@@ -81,7 +81,7 @@ class Sprott(Scene):
             ),
             text(
                 f'$ A = "{comma(ro.A, 3)}" $',
-                SOFT, 2.6, 0, 5.11,
+                SOFT, 1.1, 0, 5.11,
             ),
             text("$ |bold(dot(x))| $", TEXT, 0.4, -2.3, -3.875),
             bar(-1.875, 1.875, -3.875, 0.15),
@@ -106,7 +106,8 @@ class Sprott(Scene):
 
         def fade(rect):
             left = SECONDS - clock.get_value()
-            rect.set_fill(opacity=float(np.clip(1 - left / FADE, 0, 1)) * 0.92)
+            gone = max(1 - left / FADE, 1 - clock.get_value() / FADE)
+            rect.set_fill(opacity=float(np.clip(gone, 0, 1)) * 0.92)
 
         veil.add_updater(fade)
 

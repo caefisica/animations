@@ -39,9 +39,9 @@ def lyapunov(start: np.ndarray, duration: float, dt: float, every: int = 10):
 
 # The camera zooms out and turns during the reel. A pose is the angles in
 # degrees (see chaos.rotation), the scene units per state unit, and where the
-# state origin lands. The early pose extends the fits of seconds 3 to 7 back to
-# the start; the late one is the fit near the end. Between them it moves linearly.
-EARLY = (122.5, 82.0, 203.4, 1.2725, -3.5, 0.425)
+# state origin lands. The early pose is the fit at 2.5 s, held back to the start; the
+# late one is the fit near the end. Between them it moves linearly.
+EARLY = (121.2, 81.5, 214.3, 1.09, -2.91, 0.725)
 LATE = (117.2, 83.0, 230.4, 0.8775, -1.875, 1.375)
 LATE_AT = 7.4 / 8.0
 
