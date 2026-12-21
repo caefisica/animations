@@ -19,7 +19,8 @@ def test_wavelength_is_55_9_au():
     assert abs(sim.wavelength_au() - 55.9) < 0.1
 
 
-def test_height_field_is_finite_and_squashed():
-    _, _, field = sim.height_field(200, 0.3)
+def test_height_field_is_bounded_and_flat_at_the_binary():
+    x, y, field = sim.height_field(201, 0.3)
     assert np.isfinite(field).all()
     assert np.abs(field).max() <= 1.0
+    assert (field[np.hypot(x, y) < 0.5] == 0).all()
