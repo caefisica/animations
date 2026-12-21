@@ -28,6 +28,7 @@ function Viewer(props: { item: Animation; onClose: () => void }) {
         role="dialog"
         aria-label={props.item.title}
         onClick={(event) => event.stopPropagation()}
+        onKeyDown={(event) => event.key === "Escape" && props.onClose()}
       >
         <Player
           src={mediaUrl(props.item.video)}
