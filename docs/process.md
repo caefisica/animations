@@ -35,14 +35,20 @@ Hulse-Taylor pulsar) against our three scenes, on 2026-12-20.
 - The subject is visible in the first 0.5 s. The sheet's first tile must not be
   an empty page.
 - The scene fills the page width. Nothing but the title sits above it.
-- Something moves at every tile. The report lists stretches of 2 s or more
-  with no change. The final hold of 1 to 2 s is the only one allowed.
+- Something moves at every moment. The report lists any stretch of 0.5 s or
+  more with no change, and none is allowed.
+- Motion starts on frame 0. A scene starts complete and moving: no fade-in
+  with a stopped clock, no title card, no `wait()`. Run every fade in the same
+  `play` as the clock, and keep the sphere turning through the final hold.
+- A value that starts at zero still moves: give a speed a floor, and
+  interpolate between simulation frames instead of repeating one.
 - Each beat has a caption in plain words. The formula appears when the beat
   earns it, not from the first frame.
 - Every number on screen comes from code that computes it, with a test, and
   the source line names the method.
 - Text is 30 Typst points or larger and does not touch an edge.
-- The last frame is a held answer, not a fade of the whole page.
+- The last frame is a held answer that keeps moving, not a fade of the whole
+  page and not a freeze.
 
 ## Decisions
 
@@ -51,5 +57,5 @@ Hulse-Taylor pulsar) against our three scenes, on 2026-12-20.
 - **Audio:** the reels render silent. Pick a track in Instagram's library when
   publishing, so the licence stays with the platform.
 - **Review tool:** `animations.review` uses ffmpeg only. It reads the sheet's
-  frames at even times and compares frames at 5 fps. It cannot judge a layout,
+  frames at even times and compares frames at 10 fps. It cannot judge a layout,
   so reading the sheet stays the gate.
