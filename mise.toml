@@ -17,6 +17,10 @@ run = "uv run --no-group manim python -m animations.attractors.render"
 description = "Render the binary pulsar reel"
 run = "uv run --no-group manim python -m animations.pulsar"
 
+[tasks.argon]
+description = "Render the liquid argon reel"
+run = "uv run --no-group manim python -m animations.argon"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

@@ -9,8 +9,8 @@ Hulse-Taylor pulsar) against our three scenes, on 2026-12-20.
 1. **Brief.** Put it in the pull request before any code: the one question the
    viewer asks, the answer in one sentence, the beats with seconds, and where
    each number comes from.
-2. **Preview.** Render at 540×960, 15 fps (see the README). An attractor reel
-   has no preview size: look at single frames.
+2. **Preview.** Render at 540×960, 15 fps (see the README). The reels
+   without Manim have no preview size: look at single frames.
 3. **Review.** `mise run review VIDEO` writes `VIDEO.sheet.png` and prints
    length, audio, and stretches where nothing moves. Open the sheet and check
    it against the list below. Fix, render, review again. After three rounds,
