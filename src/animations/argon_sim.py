@@ -117,7 +117,7 @@ def lag_grid(frames: int, count: int = 36) -> np.ndarray:
     return np.unique(np.round(np.logspace(0, np.log10(frames - 1), count)).astype(int))
 
 
-def displacement_density(path: np.ndarray, frame: int, lag: int, bins: int = 30, top: float = 3.0):
+def displacement_density(path: np.ndarray, frame: int, lag: int, bins: int = 38, top: float = 3.04):
     """Density of |dr| / rms(dr) over `lag` frames ending at `frame`, as bin centres and values."""
     start = max(frame - lag, 0)
     stop = max(frame, start + 1)

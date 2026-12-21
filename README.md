@@ -1,9 +1,9 @@
 # animations
 
 Vertical physics reels. Each one is a 9:16 video. The attractor and pulsar
-reels are drawn with [PyVista](https://pyvista.org/) and the others with
-[Manim](https://www.manim.community/). [Typst](https://typst.app/) sets the text
-in both.
+reels are drawn with [PyVista](https://pyvista.org/), the argon reel with NumPy
+and the electron reels with [Manim](https://www.manim.community/).
+[Typst](https://typst.app/) sets the text in all of them.
 
 ## Run
 
@@ -12,12 +12,15 @@ mise install
 mise run setup
 mise run attractors lorenz --out reels   # one or more names
 mise run pulsar --out reels
+mise run argon --out reels             # add --stills 0 90 600 to look at single frames
 uv run manim render -r 540,960 --frame_rate 15 src/animations/scenes/drude.py DrudeGas   # preview
 uv run manim render -r 1080,1920 --frame_rate 30 src/animations/scenes/drude.py DrudeGas   # final
 ```
 
-The attractor and pulsar reels do not need Manim: `uv sync --no-group manim` is enough on
-a machine that cannot build it. They need `ffmpeg` on the path.
+The attractor, pulsar and argon reels do not need Manim: `uv sync --no-group manim` is
+enough on a machine that cannot build it. They need `ffmpeg` on the path. The
+first argon render also runs the simulation, about 6 minutes, and keeps it in
+`argon_traj.npy` beside the video.
 
 `manim.cfg` sets the 1080×1920 page. Do not pass `-ql`, `-qm` or `-qh` when
 previewing: they override the page with a 16:9 size. Use `-r WIDTH,HEIGHT`.
@@ -33,7 +36,8 @@ sheet it writes.
 | `src/animations/attractors/reels.py` | One entry per attractor: start, time span, camera and text |
 | `src/animations/attractors/` | Their page, turning camera and lit tube |
 | `src/animations/pulsar*.py` | The binary pulsar: wave field, lit surface, page |
-| `src/animations/typeset.py`, `video.py` | Still Typst page and encoder of the PyVista reels |
+| `src/animations/argon*.py` | Liquid argon: molecular dynamics, box of translucent balls, page and charts |
+| `src/animations/typeset.py`, `video.py` | Typst page and encoder of the reels without Manim |
 | `src/animations/*_sim.py` | The systems and the numbers printed on screen |
 | `src/animations/theme.py` | Palette and layout of the electron reels: title, scene, formula, note |
 | `src/animations/balls.py` | `BallCloud`, shaded spheres drawn as 2D circles |
@@ -48,6 +52,10 @@ sheet it writes.
   crest that hides the trough behind it, needs a depth buffer, and both need
   light to read as solid. VTK draws both without a
   window. The text is a still page, so Manim had nothing left to animate.
+- **NumPy balls and Typst charts for argon.** A ball seen without perspective
+  is a disc, so 864 translucent ones are painted back to front with no 3D
+  engine. Its charts are flat curves, and Typst sets a whole page in 0.1 s, so
+  it draws them again on every frame.
 - **No 3D engine in Manim.** Manim's Cairo 3D meshes each sphere and took about 2 s per
   frame for 64 spheres. Its OpenGL renderer fails on Typst text
   (`set_stroke() got an unexpected keyword argument 'family'`, manim 0.22.1).
