@@ -73,14 +73,14 @@ class Chua(Scene):
                     "dot(x) = alpha [y - x - g(x)]",
                     "dot(y) = x - y + z",
                     "dot(z) = -beta y",
-                    "g(x) = m_1 x + 1/2 (m_0 - m_1) (|x+1| - |x-1|)",
+                    "g(x) = m_1 x + (m_0 - m_1) (|x+1| - |x-1|) slash 2",
                 ],
                 (6.35, 5.925, 5.55, 5.15),
                 6.43,
             ),
             text(
                 f'$ alpha = "{comma(ch.ALPHA, 1)}", quad beta = "{comma(ch.BETA, 0)}", '
-                'quad m_0 = -8/7, quad m_1 = -5/7 $',
+                'quad m_0 = "−8/7", quad m_1 = "−5/7" $',
                 SOFT, 5.56, 0, 4.71,
             ),
             text("$ |bold(dot(x))| $", TEXT, 0.4, -2.3, -3.875),
