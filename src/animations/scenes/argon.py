@@ -90,6 +90,10 @@ def right_text(markup: str, color: str, x: float, y: float, scale: float) -> Typ
     return mob.move_to([0, y, 0]).align_to([x, 0, 0], [1, 0, 0])
 
 
+def centred(markup: str, color: str, x: float, y: float, scale: float) -> Typst:
+    return Typst(markup, color=color, font_size=40).scale(scale).move_to([x, y, 0])
+
+
 class Argon(Scene):
     def construct(self):
         path = sim.trajectory(RUN_FRAMES, CACHE)
@@ -177,8 +181,7 @@ class Argon(Scene):
         axis1 = Line(px(H0, HBASE), px(H1, HBASE), stroke_width=1.2, color=INK)
         ticks1 = VGroup(
             *(Line(px(hist_x(v), HBASE), px(hist_x(v), HBASE + 7), stroke_width=1.2, color=INK) for v in range(4)),
-            *(text(f"{v}", "#444444", 0.2, px(hist_x(v), 0)[0], px(0, 946)[1]) for v in range(1, 4)),
-            text("0", "#444444", 0.2, px(H0, 0)[0], px(0, 946)[1]),
+            *(centred(f"{v}", "#444444", px(hist_x(v), 0)[0], px(0, 946)[1], 0.45) for v in range(4)),
         )
 
         # Chart 2: how far they stray, against time on a log axis.
@@ -211,13 +214,13 @@ class Argon(Scene):
             Line(px(A0, 1022), px(A0 - 7, 1022), stroke_width=1.2, color=INK),
         )
         labels2 = VGroup(
-            text("0,1", "#333333", 0.38, px(70, 0)[0], px(0, 1022)[1]),
-            text("0 = azar", "#333333", 0.88, px(50, 0)[0], px(0, 1090)[1]),
+            right_text("0,1", "#333333", px(84, 0)[0], px(0, 1022)[1], 0.45),
+            right_text("0 = azar", "#333333", px(84, 0)[0], px(0, 1090)[1], 0.45),
             *(
-                text(label, "#333333", w, px(alpha_x(v), 0)[0], px(0, 1112)[1])
-                for label, v, w in (("0,1", 0.1, 0.38), ("1", 1, 0.1), ("10", 10, 0.2), ("100", 100, 0.3))
+                centred(label, "#333333", px(alpha_x(v), 0)[0], px(0, 1112)[1], 0.45)
+                for label, v in (("0,1", 0.1), ("1", 1), ("10", 10), ("100", 100))
             ),
-            text("picosegundos", "#A8A8A8", 1.0, 0, px(0, 1136)[1]),
+            centred("picosegundos", "#A8A8A8", 0, px(0, 1136)[1], 0.42),
         )
         marker = Circle(radius=0.14, stroke_width=2.4, color=ManimColor(RED), fill_opacity=0)
         marker.move_to(curve[peak])
