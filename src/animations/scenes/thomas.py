@@ -19,7 +19,7 @@ from animations.page import (
 FPS = 30
 SECONDS = 8.0
 FADE = 0.5  # the whole page fades out over the last half second
-RATE = 28.0  # simulated time units per second of video
+RATE = 50.0  # simulated time units per second of video
 DT = 0.02
 STEPS = round(SECONDS * RATE / DT)
 CHUNK = 8  # orbit points per stroke segment, each one colour
@@ -43,7 +43,8 @@ class Thomas(Scene):
         dimension = th.chaos.kaplan_yorke(exponents)
         total = 3 * th.B
 
-        shares = (speeds - speeds.min()) / (speeds.max() - speeds.min())
+        low, high = np.percentile(speeds, [1, 99])
+        shares = np.clip((speeds - low) / (high - low), 0, 1)
         points = th.page(orbit)
         layers = [
             segments(points, shares, width, CHUNK, shade) for width, shade in LAYERS
@@ -74,8 +75,8 @@ class Thomas(Scene):
             text(f'$ b = "{comma(th.B, 4)}" $', SOFT, 1.25, 0, 5.11),
             text("$ |bold(dot(x))| $", TEXT, 0.4, -2.3, -3.875),
             bar(-1.875, 1.875, -3.875, 0.15),
-            text(comma(speeds.min(), 2), SOFT, 0.5, -1.875, -4.225),
-            text(comma(speeds.max(), 1), SOFT, 0.5, 1.875, -4.225),
+            text(comma(low, 2), SOFT, 0.5, -1.875, -4.225),
+            text(comma(high, 1), SOFT, 0.375, 1.875, -4.225),
             text(
                 f'$lambda_1 = "{comma(l1, 4)}", quad D_(K Y) = "{comma(dimension, 4)}"$',
                 TEXT, 4.88, 0, -4.85,
