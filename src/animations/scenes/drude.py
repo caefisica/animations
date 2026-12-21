@@ -23,7 +23,7 @@ from animations.drude_sim import simulate
 
 FPS = 30
 PHI = 0.9  # camera tilt
-ZOOM = 1.3  # the lattice fills the page width and clears the title and formula
+ZOOM = 1.1  # the lattice is as large as the title and formula bands allow
 CENTER = UP * theme.SCENE_Y
 ELECTRONS = 125  # one free electron per ion, as in copper
 TAU = 0.6  # seconds of animation time; the chart axis is in units of tau
@@ -79,8 +79,8 @@ def field_backdrop() -> VGroup:
     E points against the electrons' drift. Every arrow has the same length: the
     field is uniform.
     """
-    columns = np.linspace(-3.0, 3.0, FIELD_COLUMNS)
-    rows = theme.SCENE_Y + np.linspace(-2.3, 2.3, FIELD_ROWS)
+    columns = np.linspace(-2.8, 2.8, FIELD_COLUMNS)
+    rows = theme.SCENE_Y + np.linspace(-2.0, 2.0, FIELD_ROWS)
     return VGroup(
         *[
             Arrow(
