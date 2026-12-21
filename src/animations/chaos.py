@@ -77,3 +77,16 @@ def lyapunov(
 def kaplan_yorke(exponents: np.ndarray) -> float:
     """Dimension from the first two exponents: 2 + (l1 + l2) / |l3|."""
     return 2.0 + (exponents[0] + exponents[1]) / abs(exponents[2])
+
+
+def rotation(az: float, el: float, roll: float) -> np.ndarray:
+    """Rotation about z by `az`, then about x by `el`, then about the screen
+    axis by `roll`, all in degrees. Its first two rows are screen right and up."""
+    az, el, roll = np.radians([az, el, roll])
+    ca, sa = np.cos(az), np.sin(az)
+    ce, se = np.cos(el), np.sin(el)
+    cr, sr = np.cos(roll), np.sin(roll)
+    about_z = np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]])
+    about_x = np.array([[1, 0, 0], [0, ce, -se], [0, se, ce]])
+    about_screen = np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]])
+    return about_screen @ about_x @ about_z

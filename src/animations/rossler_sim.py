@@ -18,17 +18,6 @@ LATE = (202.35, 62.38, -220.28, 0.24875, -1.469, -0.7225)
 LATE_AT = 7.4 / 8.0  # share of the reel at which the camera reaches LATE
 
 
-def _rotation(az: float, el: float, roll: float) -> np.ndarray:
-    az, el, roll = np.radians([az, el, roll])
-    ca, sa = np.cos(az), np.sin(az)
-    ce, se = np.cos(el), np.sin(el)
-    cr, sr = np.cos(roll), np.sin(roll)
-    about_z = np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]])
-    about_x = np.array([[1, 0, 0], [0, ce, -se], [0, se, ce]])
-    about_screen = np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]])
-    return about_screen @ about_x @ about_z
-
-
 def pose(share: float) -> np.ndarray:
     mix = min(max(share / LATE_AT, 0.0), 1.0)
     return np.array(EARLY) * (1 - mix) + np.array(LATE) * mix
@@ -36,7 +25,7 @@ def pose(share: float) -> np.ndarray:
 
 def view(share: float) -> np.ndarray:
     """The 2 by 3 projection at a share of the reel."""
-    return _rotation(*pose(share)[:3])[:2]
+    return chaos.rotation(*pose(share)[:3])[:2]
 
 
 VIEW = view(1.0)
