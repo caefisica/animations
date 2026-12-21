@@ -75,7 +75,7 @@ class Pulsar(Scene):
             text("$ Q_(i j) = mu (x_i x_j - 1/3 delta_(i j) r^2) $", TEXT, 3.5, 0, px(360, 242)[1]),
             text(
                 "PSR B1913+16: #h(0.6em) "
-                f'$m_1 = "{comma(sim.M1, 3)}" M_dot.circle, quad m_2 = "{comma(sim.M2, 3)}" M_dot.circle, '
+                f'$m_1 = "{comma(sim.M1, 3)}" M_⊙, quad m_2 = "{comma(sim.M2, 3)}" M_⊙, '
                 f'quad P = "{comma(sim.PERIOD_HOURS, 2)}" "h", quad e = "{comma(sim.ECCENTRICITY, 3)}"$',
                 SOFT, 8.3, 0, px(360, 291)[1],
             ),
