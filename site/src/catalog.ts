@@ -90,6 +90,16 @@ export const catalog: Animation[] = [
     poster: "pulsar.png",
     seconds: 6,
   },
+  {
+    slug: "argon",
+    title: "Argón líquido",
+    topic: "Física estadística",
+    summary:
+      "864 átomos de argón a 94,4 K, simulados con Lennard-Jones y sin termóstato. Un átomo rojo deja su camino. El histograma compara cuánto se mueven con el azar, y el parámetro no gaussiano α₂ llega a su máximo cerca de 2 ps y vuelve a 0.",
+    video: "argon.mp4",
+    poster: "argon.png",
+    seconds: 27,
+  },
 ];
 
 export function mediaUrl(file: string, base: string = import.meta.env.BASE_URL): string {
