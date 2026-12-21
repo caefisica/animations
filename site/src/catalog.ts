@@ -80,6 +80,16 @@ export const catalog: Animation[] = [
     poster: "rossler.png",
     seconds: 8,
   },
+  {
+    slug: "pulsar",
+    title: "Ondas gravitacionales",
+    topic: "Relatividad",
+    summary:
+      "El campo r·h₊ que emite el púlsar binario PSR B1913+16 (Hulse y Taylor) en el plano de la órbita, con e = 0,617 y P = 7,75 h. La onda llega con retardo r/c y el patrón se repite cada período.",
+    video: "pulsar.mp4",
+    poster: "pulsar.png",
+    seconds: 6,
+  },
 ];
 
 export function mediaUrl(file: string, base: string = import.meta.env.BASE_URL): string {
