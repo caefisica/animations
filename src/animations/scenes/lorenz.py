@@ -136,7 +136,7 @@ class Lorenz(Scene):
                 TEXT, 4.9, 0, -4.85,
             ),
             text(
-                f'$sum_i lambda_i = minus "{comma(total, 3)}" = chevron.l nabla dot f chevron.r$:'
+                f'$sum_i lambda_i = "−{comma(total, 3)}" = chevron.l nabla dot f chevron.r$:'
                 " el volumen se contrae",
                 TEXT, 6.06, 0, -5.35,
             ),
