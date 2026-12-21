@@ -53,7 +53,7 @@ class Pulsar(Scene):
 
         half = sim.HALF_SIDE * view.PIXELS_PER_WAVE
         corners = [
-            px(360 - half * 2**0.5 / 2 * 2**0.5, 641),
+            px(360 - half * 2**0.5, 641),
             px(360, 641 - half),
             px(360 + half * 2**0.5, 641),
             px(360, 641 + half),
@@ -79,8 +79,8 @@ class Pulsar(Scene):
                 f'quad P = "{comma(sim.PERIOD_HOURS, 2)}" "h", quad e = "{comma(sim.ECCENTRICITY, 3)}"$',
                 SOFT, 8.3, 0, px(360, 291)[1],
             ),
-            text("$ y\\/lambda $", TEXT, 0.5, *px(197, 492)[:2]),
-            text("$ x\\/lambda $", TEXT, 0.5, *px(237, 777)[:2]),
+            text("$ y\\/lambda $", TEXT, 0.5, *px(180, 478)[:2]),
+            text("$ x\\/lambda $", TEXT, 0.5, *px(222, 795)[:2]),
             text("$ r h_+ > 0 $", TEXT, 1.2, *px(310, 929)[:2]),
             text("$ r h_+ < 0 $", TEXT, 1.2, *px(480, 929)[:2]),
             text(
