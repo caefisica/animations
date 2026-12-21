@@ -54,7 +54,13 @@ class Rossler(Scene):
         def reveal(_):
             share = clock.get_value() / SECONDS
             count = max(1, int(share * len(layers[0])))
+            xy = ro.page(orbit[: count * CHUNK + 1], share)
+            flat = np.column_stack([xy, np.zeros(len(xy))])
             for group, chunks in zip(trail.submobjects, layers):
+                for index in range(count):
+                    chunks[index].set_points_as_corners(
+                        flat[index * CHUNK : index * CHUNK + CHUNK + 1]
+                    )
                 group.submobjects = chunks[:count]
 
         trail.add_updater(reveal)
