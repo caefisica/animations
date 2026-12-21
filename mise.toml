@@ -9,6 +9,10 @@ _.python.venv = { path = ".venv", create = true }
 description = "Install Python dependencies"
 run = "uv sync"
 
+[tasks.attractors]
+description = "Render attractor reels by name: lorenz thomas rossler chua sprott"
+run = "uv run --no-group manim python -m animations.attractors.render"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

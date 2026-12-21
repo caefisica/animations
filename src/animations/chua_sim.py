@@ -1,4 +1,4 @@
-"""Chua's double-scroll attractor and the reel's view of it."""
+"""Chua's double-scroll attractor."""
 
 import numpy as np
 
@@ -44,21 +44,5 @@ def orbit(start: np.ndarray, steps: int, dt: float) -> np.ndarray:
     return chaos.orbit(flow, start, steps, dt)
 
 
-def speed(points: np.ndarray) -> np.ndarray:
-    return chaos.speed(flow, points)
-
-
 def lyapunov(start: np.ndarray, duration: float, dt: float, every: int = 10):
     return chaos.lyapunov(flow, jacobian, start, duration, dt, every)
-
-
-# The view is fixed. Angles in degrees (see chaos.rotation), scene units per
-# state unit, and where the state origin lands. Fitted to the last frame's
-# silhouette (mean distance 2.5 px at 720 px wide).
-POSE = (314.74, 79.91, 1.40, 0.994, 0.0055, 0.436)
-VIEW = chaos.rotation(*POSE[:3])[:2]
-
-
-def page(points: np.ndarray) -> np.ndarray:
-    """Map orbit points to scene units: (n, 2) of x and y."""
-    return points @ VIEW.T * POSE[3] + np.array(POSE[4:])

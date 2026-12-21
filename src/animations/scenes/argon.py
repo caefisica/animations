@@ -186,7 +186,6 @@ class Argon(Scene):
 
         # Chart 2: how far they stray, against time on a log axis.
         curve = [px(alpha_x(t), ABASE - A_PX * a) for t, a in zip(lag_ps, alpha)]
-        reach = np.array([point[0] for point in curve])
         ghost = stroke(curve, "#C6C6C6", 2.2)
         drawn = VMobject()
         dot = Circle(radius=0.075, stroke_width=0, fill_color=ManimColor(RED), fill_opacity=1)

@@ -110,7 +110,7 @@ export const catalog: Animation[] = [
     title: "Atractor de Chua",
     topic: "Sistemas dinámicos",
     summary:
-      "El circuito de Chua con una resistencia lineal por tramos: una sola órbita dibuja dos espirales. El color marca la rapidez. El exponente de Lyapunov λ₁ ≈ 0,43 da la dimensión de Kaplan-Yorke 2,10, y la suma de los exponentes coincide con la divergencia media del campo.",
+      "El circuito de Chua con una resistencia lineal por tramos: una sola órbita dibuja dos espirales. El color marca la rapidez. El exponente de Lyapunov λ₁ ≈ 0,42 da la dimensión de Kaplan-Yorke 2,10, y la suma de los exponentes coincide con la divergencia media del campo.",
     source: "T. Matsumoto, IEEE Trans. Circuits Syst. 31, 1055 (1984)",
     video: "chua.mp4",
     poster: "chua.png",
@@ -121,7 +121,7 @@ export const catalog: Animation[] = [
     title: "El flujo caótico más simple",
     topic: "Sistemas dinámicos",
     summary:
-      "La ecuación de tercer orden de Sprott, con un solo término no lineal y A = 2,017. El color marca la rapidez. El exponente λ₁ ≈ 0,056 da la dimensión de Kaplan-Yorke 2,03, y la suma de los exponentes es −A: el volumen se contrae a ritmo constante.",
+      "La ecuación de tercer orden de Sprott, con un solo término no lineal y A = 2,017. El color marca la rapidez. El exponente λ₁ ≈ 0,057 da la dimensión de Kaplan-Yorke 2,03, y la suma de los exponentes es −A: el volumen se contrae a ritmo constante.",
     source: "J. C. Sprott, Phys. Lett. A 228, 271 (1997)",
     video: "sprott.mp4",
     poster: "sprott.png",
