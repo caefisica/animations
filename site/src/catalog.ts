@@ -70,6 +70,16 @@ export const catalog: Animation[] = [
     poster: "thomas.png",
     seconds: 8,
   },
+  {
+    slug: "rossler",
+    title: "Atractor de Rössler",
+    topic: "Sistemas dinámicos",
+    summary:
+      "Una sola órbita del sistema de Rössler con a = b = 0,2 y c = 5,7, pintada por su rapidez. El exponente λ₁ ≈ 0,073 es positivo, D_KY ≈ 2,01 y el volumen se contrae.",
+    video: "rossler.mp4",
+    poster: "rossler.png",
+    seconds: 8,
+  },
 ];
 
 export function mediaUrl(file: string, base: string = import.meta.env.BASE_URL): string {
