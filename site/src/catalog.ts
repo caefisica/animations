@@ -50,6 +50,16 @@ export const catalog: Animation[] = [
     poster: "hall.png",
     seconds: 16,
   },
+  {
+    slug: "lorenz",
+    title: "Atractor de Lorenz",
+    topic: "Sistemas dinámicos",
+    summary:
+      "Una sola órbita de σ = 10, ρ = 28, β = 8/3, pintada por su rapidez. El exponente λ₁ ≈ 0,90 mide el caos y la dimensión de Kaplan-Yorke da D ≈ 2,06.",
+    video: "lorenz.mp4",
+    poster: "lorenz.png",
+    seconds: 8,
+  },
 ];
 
 export function mediaUrl(file: string, base: string = import.meta.env.BASE_URL): string {
