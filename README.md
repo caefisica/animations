@@ -9,7 +9,7 @@ Vertical physics reels, built with [Manim](https://www.manim.community/) and
 mise install
 mise run setup
 uv run manim render -r 540,960 --frame_rate 15 src/animations/scenes/drude.py DrudeGas   # preview
-uv run manim render -qh src/animations/scenes/drude.py DrudeGas                          # final
+uv run manim render -r 1080,1920 --frame_rate 30 src/animations/scenes/drude.py DrudeGas   # final
 ```
 
 `manim.cfg` sets the 1080×1920 page. Do not pass `-ql`, `-qm` or `-qh` when
