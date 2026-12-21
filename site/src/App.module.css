@@ -141,6 +141,12 @@
   line-height: var(--line-height-lg);
 }
 
+.source {
+  margin: 0;
+  color: var(--foreground-tertiary);
+  font-size: var(--font-size-label);
+}
+
 .close {
   margin-top: auto;
   align-self: start;

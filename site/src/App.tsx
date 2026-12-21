@@ -39,6 +39,9 @@ function Viewer(props: { item: Animation; onClose: () => void }) {
           <p class={styles.topic}>{props.item.topic}</p>
           <h2 class={styles.captionTitle}>{props.item.title}</h2>
           <p class={styles.summary}>{props.item.summary}</p>
+          <Show when={props.item.source}>
+            {(source) => <p class={styles.source}>{source()}</p>}
+          </Show>
           <button class={styles.close} onClick={props.onClose}>
             Cerrar
           </button>
