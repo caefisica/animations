@@ -1,5 +1,6 @@
 import { For, Show, createSignal } from "solid-js";
 import { catalog, mediaUrl, type Animation } from "./catalog";
+import { Player } from "./Player";
 import styles from "./App.module.css";
 
 function Tile(props: { item: Animation; onOpen: (item: Animation) => void }) {
@@ -28,14 +29,10 @@ function Viewer(props: { item: Animation; onClose: () => void }) {
         aria-label={props.item.title}
         onClick={(event) => event.stopPropagation()}
       >
-        <video
-          class={styles.video}
+        <Player
           src={mediaUrl(props.item.video)}
           poster={mediaUrl(props.item.poster)}
-          controls
-          autoplay
-          loop
-          playsinline
+          label={props.item.title}
         />
         <div class={styles.caption}>
           <p class={styles.topic}>{props.item.topic}</p>

@@ -113,13 +113,6 @@
   overflow: hidden;
 }
 
-.video {
-  height: min(86dvh, 760px);
-  aspect-ratio: 9 / 16;
-  background: #000;
-  display: block;
-}
-
 .caption {
   display: flex;
   flex-direction: column;
@@ -169,10 +162,5 @@
   .viewer {
     grid-template-columns: 1fr;
     overflow-y: auto;
-  }
-  .video {
-    height: auto;
-    width: min(100%, 56dvh);
-    margin: 0 auto;
   }
 }
