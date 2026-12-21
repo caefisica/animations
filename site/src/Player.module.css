@@ -8,6 +8,42 @@
   cursor: pointer;
 }
 
+.stage:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring-shadow);
+}
+
+.mini {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: rgb(0 0 0 / 0.15);
+  pointer-events: none;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+}
+
+.miniFill {
+  height: 100%;
+  background: var(--foreground);
+  transform-origin: left;
+}
+
+.stage[data-awake="true"] .mini {
+  opacity: 0;
+}
+
+.preview {
+  position: absolute;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: rgb(0 0 0 / 0.75);
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
 .stage:fullscreen {
   height: 100dvh;
   width: auto;
@@ -78,7 +114,7 @@
 
 .track {
   position: relative;
-  height: 20px;
+  height: 28px;
   display: flex;
   align-items: center;
   touch-action: none;

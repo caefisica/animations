@@ -37,12 +37,15 @@ export function Player(props: PlayerProps) {
   const [scrubbing, setScrubbing] = createSignal(false);
   const [flash, setFlash] = createSignal<"play" | "pause" | null>(null);
   const [fullscreen, setFullscreen] = createSignal(false);
+  const [hover, setHover] = createSignal<number | null>(null);
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const visible = () => paused() || awake() || scrubbing();
   const fraction = () => (duration() > 0 ? time() / duration() : 0);
 
   onSettled(() => {
+    // Keys only reach a focused element, so the player takes focus when it opens.
+    stage.focus({ preventScroll: true });
     // timeupdate fires about four times a second: too coarse for a smooth bar.
     let frame = requestAnimationFrame(function tick() {
       if (!scrubbing()) setTime(video.currentTime);
@@ -92,6 +95,12 @@ export function Player(props: PlayerProps) {
     else void stage.requestFullscreen?.();
   }
 
+  function hoverAt(event: PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    const box = track.getBoundingClientRect();
+    setHover(fractionAt(event.clientX, box.left, box.width));
+  }
+
   function scrubTo(event: PointerEvent) {
     const box = track.getBoundingClientRect();
     seek(fractionAt(event.clientX, box.left, box.width) * duration());
@@ -123,8 +132,15 @@ export function Player(props: PlayerProps) {
       ref={stage}
       class={styles.stage}
       data-awake={visible()}
+      tabindex="0"
+      role="group"
+      aria-label={props.label}
+      onFocusIn={wake}
       onPointerMove={wake}
-      onPointerDown={wake}
+      onPointerDown={(event) => {
+        wake();
+        if (!(event.target as HTMLElement).closest("button, [role=slider]")) stage.focus({ preventScroll: true });
+      }}
       onKeyDown={onKeyDown}
     >
       <video
@@ -154,6 +170,9 @@ export function Player(props: PlayerProps) {
           ▶
         </button>
       </Show>
+      <div class={styles.mini} aria-hidden="true">
+        <div class={styles.miniFill} style={{ transform: `scaleX(${fraction()})` }} />
+      </div>
       <div class={styles.controls}>
         <div
           ref={track}
@@ -170,12 +189,21 @@ export function Player(props: PlayerProps) {
             setScrubbing(true);
             scrubTo(event);
           }}
-          onPointerMove={(event) => scrubbing() && scrubTo(event)}
+          onPointerMove={(event) => {
+            hoverAt(event);
+            if (scrubbing()) scrubTo(event);
+          }}
+          onPointerLeave={() => setHover(null)}
           onPointerUp={() => setScrubbing(false)}
           onPointerCancel={() => setScrubbing(false)}
         >
           <div class={styles.fill} style={{ transform: `scaleX(${fraction()})` }} />
           <div class={styles.thumb} style={{ left: `${fraction() * 100}%` }} />
+          <Show when={hover() !== null}>
+            <span class={styles.preview} style={{ left: `${(hover() ?? 0) * 100}%` }}>
+              {formatTime((hover() ?? 0) * duration())}
+            </span>
+          </Show>
         </div>
         <div class={styles.row}>
           <button
