@@ -85,7 +85,8 @@ class Hall(Scene):
             b_on_at=B_ON,
             flip_at=FLIP,
         )
-        hall = np.convolve(run.hall_field, np.ones(15) / 15, mode="same")
+        padded = np.pad(run.hall_field, 7, mode="edge")
+        hall = np.convolve(padded, np.ones(15) / 15, mode="valid")
 
         heading = theme.title("Efecto Hall")
         formula = theme.formula("R_H = -1 \\/ (n e)")
@@ -120,8 +121,8 @@ class Hall(Scene):
         edge = SLAB.half_height + 0.4
         signs = {
             (side, sign): Typst(
-                f'$ {" ".join([sign] * 7)} $', color=theme.INK, font_size=theme.TICK_SIZE
-            ).move_to(CENTER + UP * side * edge)
+                f'$ {" ".join([sign] * 7)} $', color=theme.INK, font_size=theme.LABEL_SIZE
+            ).move_to(CENTER + UP * side * (edge + 0.1))
             for side in (1, -1)
             for sign in ("+", "-")
         }
