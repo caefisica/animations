@@ -40,6 +40,16 @@ export const catalog: Animation[] = [
     poster: "sommerfeld.png",
     seconds: 12,
   },
+  {
+    slug: "hall",
+    title: "Efecto Hall",
+    topic: "Física del estado sólido",
+    summary:
+      "Un campo B desvía los portadores hacia un borde y aparece un voltaje V_H. Su signo dice la carga de los portadores: R_H = −1/(ne) = −7,4 × 10⁻¹¹ m³/C en el cobre.",
+    video: "hall.mp4",
+    poster: "hall.png",
+    seconds: 16,
+  },
 ];
 
 export function mediaUrl(file: string, base: string = import.meta.env.BASE_URL): string {

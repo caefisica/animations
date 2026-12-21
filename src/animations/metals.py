@@ -8,6 +8,12 @@ HBAR2_2M = 3.80998212  # hbar^2 / 2 m_e in eV Angstrom^2
 
 COPPER_DENSITY = 8.47e28  # free electrons per m^3, one per atom
 COPPER_GAMMA_MEASURED = 0.695  # mJ / (mol K^2)
+ELEMENTARY_CHARGE = 1.602176634e-19  # C
+
+
+def hall_coefficient(density: float) -> float:
+    """Drude R_H = -1 / (n e) for electrons, in m^3 / C."""
+    return -1 / (density * ELEMENTARY_CHARGE)
 
 
 def drude_heat_capacity() -> float:
