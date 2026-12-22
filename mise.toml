@@ -102,6 +102,14 @@ run = [
 description = "Render the 2D argon phonons reel"
 run = "uv run python -m animations.phonons"
 
+[tasks.cluster-data]
+description = "Simulate 100 argon atoms heated from a crystal to a gas"
+run = "uv run python -m animations.cluster_sim"
+
+[tasks.cluster]
+description = "Render the 100 argon atoms reel"
+run = "uv run python -m animations.cluster"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

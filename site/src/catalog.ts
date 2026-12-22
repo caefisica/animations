@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "cluster",
+    title: "Cien átomos de argón, de sólido a gas",
+    topic: "Física estadística",
+    summary:
+      "Cien átomos que se atraen con el potencial de Lennard-Jones forman un cristal a 1 K. Al calentarlos hasta 200 K en un nanosegundo, el cristal se funde en una gota y la gota se evapora átomo por átomo.",
+    video: "cluster.mp4",
+    poster: "cluster.png",
+    seconds: 25,
+  },
+  {
     slug: "phonons",
     title: "Los fonones de un cristal de argón",
     topic: "Física del estado sólido",

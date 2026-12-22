@@ -1,12 +1,15 @@
 """A page set with Typst in pixels of 1080x1920."""
 
 import io
+from pathlib import Path
 
 import numpy as np
 import typst
 from PIL import Image
 
 from animations import palette
+
+FONTS = Path(__file__).parent / "fonts"
 
 HEADER = (
     "#set page(width: 1080pt, height: 1920pt, margin: 0pt, fill: none)\n"
@@ -37,7 +40,9 @@ def level(
 
 def layer(body: str) -> np.ndarray:
     """The ink alone, as (1920, 1080, 4) bytes with straight alpha."""
-    png = typst.compile((HEADER + body).encode(), format="png", ppi=72)
+    png = typst.compile(
+        (HEADER + body).encode(), format="png", ppi=72, font_paths=[FONTS]
+    )
     return np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))
 
 
