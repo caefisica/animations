@@ -27,10 +27,10 @@ export const catalog: Animation[] = [
     title: "Efecto Hall",
     topic: "Física del estado sólido",
     summary:
-      "Un campo B desvía los portadores hacia un borde y aparece un voltaje V_H. Su signo dice la carga de los portadores: R_H = −1/(ne) = −7,4 × 10⁻¹¹ m³/C en el cobre.",
+      "Un campo magnético empuja los electrones hacia un borde de la placa hasta que el campo de Hall los frena. Medir R_H = −1/(ne) cuenta los portadores: los alcalinos cumplen, pero en Be, Mg y Al el signo sale al revés, como si la corriente la llevaran huecos.",
     video: "hall.mp4",
     poster: "hall.png",
-    seconds: 16,
+    seconds: 45,
   },
   {
     slug: "lorenz",
