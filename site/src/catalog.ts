@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "periodic",
+    title: "El electrón en un potencial periódico",
+    topic: "Física del estado sólido",
+    summary:
+      "La red mezcla solo las ondas planas que difieren en un vector G. En el borde de la zona eso abre un gap de 2,76 eV, cerca de 2|V₁| = 2,72 eV, y deja dos ondas estacionarias: una junta la carga sobre los iones y la otra entre ellos.",
+    video: "periodic.mp4",
+    poster: "periodic.png",
+    seconds: 45,
+  },
+  {
     slug: "bands",
     title: "La teoría de bandas",
     topic: "Física del estado sólido",

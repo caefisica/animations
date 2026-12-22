@@ -20,6 +20,7 @@ mise run fermi --out reels             # takes --stills too
 mise run dla-shots                     # copper frames, needed once before dla
 mise run dla --out reels               # takes --stills too
 mise run bands --out reels             # takes --stills too
+mise run periodic --out reels          # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -46,6 +47,7 @@ sheet it writes.
 | `src/animations/fermi*.py` | The Fermi sphere: its scale, its blur with temperature and the heat it stores |
 | `src/animations/dla*.py` | Diffusion-limited aggregation: growth on a lattice, copper frames for Blender, page and chart |
 | `src/animations/bands*.py` | Band theory: the bands of aluminium and silicon, the Brillouin zone and the charts |
+| `src/animations/periodic*.py` | An electron in a periodic potential: the central equation, its gaps and the standing waves |
 | `src/animations/kspace.py` | Allowed states, axes and spheres of k-space |
 | `src/animations/canvas.py` | Solid balls, rods and cones with a depth buffer |
 | `src/animations/film.py` | Captions, cards and render loop the solid-state reels share |

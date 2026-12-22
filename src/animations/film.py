@@ -73,6 +73,7 @@ def axes(
     y_title: str = "",
     title_at: tuple[float, float] = (67, 1507),
     frame: Frame = Frame(),
+    size: float = 27,
 ) -> str:
     """Frame, ticks at page positions, and the two titles."""
     left, right, base = frame.left, frame.right, frame.base
@@ -80,7 +81,7 @@ def axes(
         rule(left, frame.top, left, base, INK, 2),
         rule(left, base, right, base, INK, 2),
         *(rule(x, base, x, base + 8, INK, 2) for x, _ in xs),
-        *(level(base + 33, 27, INK, name, x=x) for x, name in xs),
+        *(level(base + 33, size, INK, name, x=x) for x, name in xs),
         *(rule(left - 8, y, left, y, INK, 2) for y, _ in ys),
         *(level(y + 9, 27, INK, name, x=left - 14, align="right") for y, name in ys),
     ]
