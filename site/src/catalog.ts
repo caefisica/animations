@@ -13,6 +13,18 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "pinn",
+    title: "Redes informadas por la física",
+    topic: "Aprendizaje automático",
+    summary:
+      "Una red neuronal aprende el movimiento de un péndulo con solo doce mediciones. Entrenada solo con datos, falla en cuanto se acaban los puntos. Si además debe cumplir la ecuación de movimiento, acierta también donde nadie midió.",
+    source:
+      "Raissi, Perdikaris y Karniadakis, J. Comput. Phys. 378, 686 (2019)",
+    video: "pinn.mp4",
+    poster: "pinn.png",
+    seconds: 30,
+  },
+  {
     slug: "cascade",
     title: "La cascada de energía",
     topic: "Mecánica de fluidos",
