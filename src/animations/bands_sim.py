@@ -3,7 +3,7 @@
 Wave vectors are in units of 2 pi / a. Energies are in eV.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import pairwise
 
 import numpy as np
@@ -20,12 +20,13 @@ POINTS = {
     "K": (0.75, 0.75, 0),
 }
 PATH = "LΓXWKΓ"
+PRIMITIVE = np.array([(-1, 1, 1), (1, -1, 1), (1, 1, -1)], float)
 
 
 @dataclass(frozen=True)
 class Crystal:
     side: float  # of the cubic cell, angstrom
-    form: dict[int, float]  # potential in rydbergs at each |G|^2
+    form: dict[int, float] = field(hash=False)  # potential in rydbergs at each |G|^2
     basis: int  # atoms per lattice point, 1 for fcc and 2 for diamond
 
 
@@ -73,15 +74,31 @@ def path(per_unit: int = 120) -> tuple[np.ndarray, np.ndarray, list[float]]:
     return np.concatenate(waves), np.concatenate(walked), stops
 
 
+def cell_mesh(mesh: int) -> np.ndarray:
+    """An even mesh over the primitive cell, as shares of its three vectors."""
+    share = (np.arange(mesh) + 0.5) / mesh
+    return np.stack(np.meshgrid(share, share, share, indexing="ij"), -1).reshape(-1, 3)
+
+
+def fold(waves: np.ndarray) -> np.ndarray:
+    """The same states in the first zone, where the plane waves describe them best."""
+    lattice = plane_waves()
+    away = np.linalg.norm(waves[:, None] - lattice, axis=-1)
+    return waves - lattice[away.argmin(axis=1)]
+
+
+def mesh_bands(crystal: Crystal, mesh: int, count: int) -> tuple[np.ndarray, ...]:
+    """Energies at the distinct points of the mesh, and how often each one comes."""
+    # Swapping two axes of the cubic crystal does not change the energies.
+    cell = np.sort(cell_mesh(mesh), axis=1)
+    cell, times = np.unique(cell, axis=0, return_counts=True)
+    parts = np.array_split(fold(cell @ PRIMITIVE), mesh)
+    return np.concatenate([bands(part, crystal, count) for part in parts]), times
+
+
 def fermi_energy(crystal: Crystal, electrons: int, mesh: int = 30) -> float:
     """Above the bottom of the lowest band, with two electrons per state."""
-    share = (np.arange(mesh) + 0.5) / mesh
-    cell = np.stack(np.meshgrid(share, share, share, indexing="ij"), -1).reshape(-1, 3)
-    # Swapping two axes of the cubic crystal does not change the energies.
-    cell, times = np.unique(np.sort(cell, axis=1), axis=0, return_counts=True)
-    waves = cell @ np.array([(-1, 1, 1), (1, -1, 1), (1, 1, -1)], float)
-    parts = np.array_split(waves, mesh)
-    energy = np.concatenate([bands(part, crystal, 8) for part in parts])
+    energy, times = mesh_bands(crystal, mesh, 8)
     order = np.argsort(energy, axis=None)
     held = np.cumsum(2 * np.repeat(times, 8)[order])
     top = energy.flat[order[np.searchsorted(held, electrons * mesh**3)]]

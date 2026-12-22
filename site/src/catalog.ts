@@ -13,6 +13,17 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "dos",
+    title: "La densidad de estados",
+    topic: "Física del estado sólido",
+    summary:
+      "Contar los estados de cada energía basta para llegar de las bandas a lo que se mide. En el aluminio la cuenta sigue la raíz de E de los electrones libres. En el silicio se abre un gap, y a 300 K solo hay unos 2 × 10⁻¹⁰ electrones por celda en la conducción.",
+    source: "M. L. Cohen y T. K. Bergstresser, Phys. Rev. 141, 789 (1966)",
+    video: "dos.mp4",
+    poster: "dos.png",
+    seconds: 45,
+  },
+  {
     slug: "heteronuclear",
     title: "Enlace covalente, polar e iónico",
     topic: "Física del estado sólido",
