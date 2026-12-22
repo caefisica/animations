@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "maghemite",
+    title: "Una nanopartícula magnética que se calienta",
+    topic: "Física estadística",
+    summary:
+      "Cada hierro de una partícula de maghemita de 4 nm es una flecha que tira de sus vecinas. En frío, dos grupos de flechas apuntan en sentidos opuestos y, como uno es mayor, queda un imán. Al calentar, un muestreo Monte Carlo muestra cómo ese orden se pierde cerca de los 850 K.",
+    video: "maghemite.mp4",
+    poster: "maghemite.png",
+    seconds: 24,
+  },
+  {
     slug: "tracer",
     title: "Una bolita a la deriva en argón líquido",
     topic: "Física estadística",
