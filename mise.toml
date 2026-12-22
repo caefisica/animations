@@ -162,6 +162,14 @@ run = "uv run python -m animations.maghemite_sim particle"
 description = "Render the maghemite nanoparticle reel"
 run = "uv run python -m animations.maghemite"
 
+[tasks.hysteresis-data]
+description = "Sweep the field over the nanoparticle at four speeds and turn it at 2 T"
+run = "uv run python -m animations.hysteresis_sim"
+
+[tasks.hysteresis]
+description = "Render the hysteresis reel"
+run = "uv run python -m animations.hysteresis"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

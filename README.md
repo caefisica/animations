@@ -45,6 +45,8 @@ mise run tracer-shots                  # argon frames, needed once before tracer
 mise run tracer --out reels            # takes --stills too
 mise run maghemite-data                # the simulation, needed once before maghemite
 mise run maghemite --out reels         # takes --stills too
+mise run hysteresis-data               # the simulation, needed once before hysteresis
+mise run hysteresis --out reels        # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -94,6 +96,7 @@ sheet it writes.
 | `src/animations/pinn*.py` | The physics-informed network: a pendulum learned from twelve points, with and without its equation, its frames for Blender, page and charts |
 | `src/animations/tracer*.py` | A copper ball adrift in a thin layer of liquid argon: molecular dynamics, frames for Blender, page |
 | `src/animations/maghemite*.py` | A maghemite nanoparticle that loses its magnetism as it warms: Monte Carlo of its spins, page and charts |
+| `src/animations/hysteresis*.py` | The same particle in a field that turns around: spin dynamics at four sweep speeds, page and loops |
 | `src/animations/lab_page.py` | The page, texts and drawings shared by the reels about simulated matter |
 | `src/animations/orbital_view.py` | Translucent surfaces of atomic orbitals and densities |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |

@@ -154,7 +154,17 @@ def sticks(which: int, size: float, grown: float) -> np.ndarray:
     """The spins at one temperature, as arrows through their sites."""
     data = results()
     spins = data["spins"][which]
-    right, up, near = CAMERA.view(data["sites"] - CORNER - 2.5).T
+    return arrows(data["sites"], data["tetrahedral"], spins, size, grown)
+
+
+def arrows(
+    sites: np.ndarray,
+    tetrahedral: np.ndarray,
+    spins: np.ndarray,
+    size: float,
+    grown: float,
+) -> np.ndarray:
+    right, up, near = CAMERA.view(sites - CORNER - 2.5).T
     along = 0.185 * grown * CAMERA.view(spins)
     places = MIDDLE + size * np.column_stack([right, -up])
     half = size * along[:, :2] * (1, -1)
@@ -166,7 +176,7 @@ def sticks(which: int, size: float, grown: float) -> np.ndarray:
     dot = 5.8 * (1 - grown)
     sheet = Sheet(VIEW)
     for i in np.argsort(near):
-        color = reds[i] if data["tetrahedral"][i] else blues[i]
+        color = reds[i] if tetrahedral[i] else blues[i]
         tail, tip = places[i] - half[i], places[i] + half[i]
         sheet.stroke(tail, tip, thick[i] + 2.6, paper)
         sheet.stroke(tail, tip, thick[i], color)

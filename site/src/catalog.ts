@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "hysteresis",
+    title: "Un imán que se resiste a girar",
+    topic: "Física del estado sólido",
+    summary:
+      "Un campo magnético empuja a una partícula de maghemita de 4 nm para que se dé la vuelta. Ella aguanta y luego gira de golpe. Si el campo cambia deprisa, hace falta uno mayor: 1,68 T con 3 ps por escalón y 0,86 T con 100 ps.",
+    video: "hysteresis.mp4",
+    poster: "hysteresis.png",
+    seconds: 24,
+  },
+  {
     slug: "maghemite",
     title: "Una nanopartícula magnética que se calienta",
     topic: "Física estadística",
