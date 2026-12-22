@@ -87,6 +87,10 @@ run = "blender -b --factory-startup -P src/animations/silicon_shots.py -- --data
 description = "Render the silicon bands reel"
 run = "uv run python -m animations.silicon"
 
+[tasks.dft]
+description = "Render the density functional reel"
+run = "uv run python -m animations.dft"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"
