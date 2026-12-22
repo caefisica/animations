@@ -24,6 +24,7 @@ mise run periodic --out reels          # takes --stills too
 mise run bravais --out reels           # takes --stills too
 mise run bonding --out reels           # takes --stills too
 mise run molecule --out reels          # takes --stills too
+mise run heteronuclear --out reels     # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -54,6 +55,7 @@ sheet it writes.
 | `src/animations/bravais*.py` | The Bravais lattices, the reciprocal lattice, and what NaCl, silicon and magnesium diffract |
 | `src/animations/bonding*.py` | Bond types: the Madelung sum of NaCl, solid argon and the cohesive energies |
 | `src/animations/molecule*.py` | The diatomic molecule: bonding and antibonding orbitals, their charge and the energy curves |
+| `src/animations/heteronuclear*.py` | Two unequal atoms: covalent and polar bonds, HeH⁺, and the bond order up to He₂ |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |
 | `src/animations/kspace.py` | Allowed states, axes and spheres of k-space |
 | `src/animations/canvas.py` | Solid balls, rods and cones with a depth buffer |

@@ -66,6 +66,10 @@ run = "uv run python -m animations.bonding"
 description = "Render the diatomic molecule reel"
 run = "uv run python -m animations.molecule"
 
+[tasks.heteronuclear]
+description = "Render the unequal diatomic molecule reel"
+run = "uv run python -m animations.heteronuclear"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

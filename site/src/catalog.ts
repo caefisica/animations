@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "heteronuclear",
+    title: "Enlace covalente, polar e iónico",
+    topic: "Física del estado sólido",
+    summary:
+      "Si los dos átomos son distintos, el electrón del enlace se carga hacia el de menor energía. Un solo número, x = Δ/|β|, lleva del enlace covalente puro al iónico, y el HeH⁺ queda en medio. El orden de enlace dice qué moléculas existen: con cuatro electrones, el He₂ no se forma.",
+    video: "heteronuclear.mp4",
+    poster: "heteronuclear.png",
+    seconds: 45,
+  },
+  {
     slug: "molecule",
     title: "La molécula diatómica",
     topic: "Física del estado sólido",
