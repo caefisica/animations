@@ -13,6 +13,17 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "dla",
+    title: "Agregación limitada por difusión",
+    topic: "Física estadística",
+    summary:
+      "12 000 partículas llegan una a una con un paseo al azar y se pegan al tocar el agregado, como el cobre que se deposita en una electrólisis. El número de partículas crece como N(r) ∝ r^d_f con d_f = 1,68: más que una línea y menos que una superficie.",
+    source: "T. A. Witten y L. M. Sander, Phys. Rev. Lett. 47, 1400 (1981)",
+    video: "dla.mp4",
+    poster: "dla.png",
+    seconds: 34,
+  },
+  {
     slug: "electron-gas",
     title: "El gas de electrones",
     topic: "Física del estado sólido",

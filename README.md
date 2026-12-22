@@ -2,7 +2,9 @@
 
 Vertical physics reels. Each one is a 9:16 video. The attractor and pulsar
 reels are drawn with [PyVista](https://pyvista.org/), the argon and solid-state
-reels with NumPy. [Typst](https://typst.app/) sets the text in all of them.
+reels with NumPy. The diffusion-limited aggregation (DLA) reel opens with
+[Blender](https://www.blender.org/) frames. [Typst](https://typst.app/) sets
+the text in all of them.
 
 ## Run
 
@@ -15,10 +17,16 @@ mise run argon --out reels             # add --stills 0 90 600 to look at single
 mise run electron-gas --out reels      # takes --stills too
 mise run hall --out reels              # takes --stills too
 mise run fermi --out reels             # takes --stills too
+mise run dla-shots                     # copper frames, needed once before dla
+mise run dla --out reels               # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
 simulation, about 6 minutes, and keeps it in `argon_traj.npy` beside the video.
+
+`dla-shots` needs `blender` 5.3 on the path. It renders 272 frames on the CPU,
+30 to 60 seconds each on 8 cores, into `media/dla-shots`. It skips the frames
+already there, so a stopped run resumes.
 
 `docs/process.md` holds the steps from brief to publish and the review
 checklist. After a render, run `mise run review path/to/video.mp4` and read the
@@ -35,6 +43,7 @@ sheet it writes.
 | `src/animations/electron_gas*.py` | The electron gas, from Drude to Sommerfeld: scenes, page and charts |
 | `src/animations/hall*.py` | The Hall effect, from the Lorentz force to positive carriers: scenes, page and charts |
 | `src/animations/fermi*.py` | The Fermi sphere: its scale, its blur with temperature and the heat it stores |
+| `src/animations/dla*.py` | Diffusion-limited aggregation: growth on a lattice, copper frames for Blender, page and chart |
 | `src/animations/kspace.py` | Allowed states, axes and spheres of k-space |
 | `src/animations/canvas.py` | Solid balls, rods and cones with a depth buffer |
 | `src/animations/film.py` | Captions, cards and render loop the solid-state reels share |
@@ -58,6 +67,9 @@ sheet it writes.
   perspective, their balls, rods and cones have exact equations, so each pixel
   is solved with no mesh. The dark outline is a slightly larger copy of each
   shape set behind it.
+- **Blender for the copper aggregate.** Its look is a window mirrored in a
+  glossy plate, soft shadows and a shallow focus, which need a path tracer.
+  Cycles draws the 12 000 balls as one point cloud.
 
 ## Site
 
