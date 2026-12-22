@@ -100,10 +100,12 @@ def dashed(start: Sequence[float], stop: Sequence[float], color: str = INK) -> s
     return curve(np.array([start, stop]), color, 2, "(11pt, 7pt)")
 
 
-def veil(page: np.ndarray, opacity: float) -> None:
-    """A soft white band behind the title."""
+def veil(
+    page: np.ndarray, opacity: float, top: float = 790, bottom: float = 1115
+) -> None:
+    """A soft white band behind words over the scene."""
     rows = np.arange(1920)
-    edge = np.clip(np.minimum(rows - 790, 1115 - rows) / 90, 0, 1)
+    edge = np.clip(np.minimum(rows - top, bottom - rows) / 90, 0, 1)
     cover = 0.86 * opacity * edge * edge * (3 - 2 * edge)
     page += cover[:, None, None] * (canvas.PAPER - page)
 
@@ -114,13 +116,16 @@ def compose(
     title: str,
     cues: list[tuple[float, float, str]],
     moving: list[tuple[float, str]],
+    top: int = canvas.TOP,
+    card: tuple[float, float] = CARD,
+    titled: float = 8.2,
 ) -> np.ndarray:
     """One frame: the scene, its title, and the marks. `cues` are (start, stop, marks)."""
     page = np.broadcast_to(canvas.PAPER, (1920, 1080, 3)).copy()
-    page[canvas.TOP : canvas.TOP + canvas.HEIGHT] = scene
-    if opacity := on_page(second, *CARD):
+    page[top : top + len(scene)] = scene
+    if opacity := on_page(second, *card):
         veil(page, opacity)
-    if opacity := shown(second, 8.2, ramp=SCENE_FADE):
+    if opacity := shown(second, titled, ramp=SCENE_FADE):
         typeset.stamp(page, still(level(82, 53, INK, title)), opacity)
     for start, stop, marks in cues:
         if opacity := on_page(second, start, stop):

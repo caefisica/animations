@@ -45,17 +45,19 @@ class Camera:
 
 
 class Canvas:
-    def __init__(self, camera: Camera, reach: float) -> None:
+    def __init__(
+        self, camera: Camera, reach: float, top: int = TOP, height: int = HEIGHT
+    ) -> None:
         self.camera = camera
         self.reach = reach  # half depth of the scene, for the fade
         self.outline = OUTLINE_WIDTH / np.sqrt(camera.scale * 166.7)
-        self.colour = np.empty((HEIGHT * FINE, WIDTH * FINE, 3), np.float32)
+        self.colour = np.empty((height * FINE, WIDTH * FINE, 3), np.float32)
         self.colour[:] = PAPER
         self.depth = np.full(self.colour.shape[:2], -np.inf, np.float32)
         scale = camera.scale * FINE
-        columns, rows = np.arange(WIDTH * FINE) + 0.5, np.arange(HEIGHT * FINE) + 0.5
+        columns, rows = np.arange(WIDTH * FINE) + 0.5, np.arange(height * FINE) + 0.5
         self.right = (columns - 540 * FINE) / scale
-        self.up = ((camera.centre - TOP) * FINE - rows) / scale
+        self.up = ((camera.centre - top) * FINE - rows) / scale
 
     def window(self, low: np.ndarray, high: np.ndarray) -> tuple[slice, slice] | None:
         """The samples between two corners of view space."""
@@ -206,8 +208,8 @@ class Canvas:
             self.ball(track[-1, i], radius, colour)
 
     def strip(self) -> np.ndarray:
-        """The scene in page pixels, (HEIGHT, WIDTH, 3) in 0..255."""
-        fine = self.colour.reshape(HEIGHT, FINE, WIDTH, FINE, 3)
+        """The scene in page pixels, (height, WIDTH, 3) in 0..255."""
+        fine = self.colour.reshape(-1, FINE, WIDTH, FINE, 3)
         return fine.mean(axis=(1, 3))
 
 
