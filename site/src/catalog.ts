@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "phonons",
+    title: "Los fonones de un cristal de argón",
+    topic: "Física del estado sólido",
+    summary:
+      "Una dinámica molecular de 2304 átomos de argón en una red triangular basta para medir sus fonones. A 1 K, un fonón típico vive 61 ps; a 40 K, los choques con otros fonones lo reducen a 0,8 ps, y sus líneas nítidas se ensanchan hasta mezclarse.",
+    video: "phonons.mp4",
+    poster: "phonons.png",
+    seconds: 30,
+  },
+  {
     slug: "dft",
     title: "La teoría del funcional de la densidad",
     topic: "Física del estado sólido",
