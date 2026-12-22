@@ -46,6 +46,10 @@ run = "blender -b --factory-startup -P src/animations/dla_shots.py -- --runs med
 description = "Render the DLA reel from the copper frames"
 run = "uv run python -m animations.dla"
 
+[tasks.bands]
+description = "Render the band theory reel"
+run = "uv run python -m animations.bands"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"
