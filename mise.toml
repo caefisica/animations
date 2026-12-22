@@ -110,6 +110,10 @@ run = "uv run python -m animations.cluster_sim"
 description = "Render the 100 argon atoms reel"
 run = "uv run python -m animations.cluster"
 
+[tasks.packet]
+description = "Render the free wave packet reel"
+run = "uv run python -m animations.packet"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

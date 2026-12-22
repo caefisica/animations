@@ -13,6 +13,17 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "packet",
+    title: "El paquete de ondas libre",
+    topic: "Mecánica cuántica",
+    summary:
+      "Una onda plana llena todo el espacio; veinte ondas sumadas ya forman un paquete. El paquete viaja a la velocidad de grupo, el doble que sus crestas, y se ensancha con el tiempo. El paquete de Airy no se ensancha: acelera sin que ninguna fuerza actúe sobre él.",
+    source: "M. V. Berry y N. L. Balazs, Am. J. Phys. 47, 264 (1979)",
+    video: "packet.mp4",
+    poster: "packet.png",
+    seconds: 42,
+  },
+  {
     slug: "cluster",
     title: "Cien átomos de argón, de sólido a gas",
     topic: "Física estadística",
