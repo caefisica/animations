@@ -29,6 +29,10 @@ run = "uv run python -m animations.electron_gas"
 description = "Render the Hall effect reel"
 run = "uv run python -m animations.hall"
 
+[tasks.fermi]
+description = "Render the Fermi sphere reel"
+run = "uv run python -m animations.fermi"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

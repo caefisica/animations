@@ -1,9 +1,8 @@
 # animations
 
 Vertical physics reels. Each one is a 9:16 video. The attractor and pulsar
-reels are drawn with [PyVista](https://pyvista.org/), the argon, electron gas
-and Hall reels with NumPy. [Typst](https://typst.app/) sets the text in all of
-them.
+reels are drawn with [PyVista](https://pyvista.org/), the argon and solid-state
+reels with NumPy. [Typst](https://typst.app/) sets the text in all of them.
 
 ## Run
 
@@ -15,6 +14,7 @@ mise run pulsar --out reels
 mise run argon --out reels             # add --stills 0 90 600 to look at single frames
 mise run electron-gas --out reels      # takes --stills too
 mise run hall --out reels              # takes --stills too
+mise run fermi --out reels             # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -34,8 +34,10 @@ sheet it writes.
 | `src/animations/argon*.py` | Liquid argon: molecular dynamics, box of translucent balls, page and charts |
 | `src/animations/electron_gas*.py` | The electron gas, from Drude to Sommerfeld: scenes, page and charts |
 | `src/animations/hall*.py` | The Hall effect, from the Lorentz force to positive carriers: scenes, page and charts |
+| `src/animations/fermi*.py` | The Fermi sphere: its scale, its blur with temperature and the heat it stores |
+| `src/animations/kspace.py` | Allowed states, axes and spheres of k-space |
 | `src/animations/canvas.py` | Solid balls, rods and cones with a depth buffer |
-| `src/animations/film.py` | Captions, cards and render loop the electron gas and Hall reels share |
+| `src/animations/film.py` | Captions, cards and render loop the solid-state reels share |
 | `src/animations/marks.py` | Curves, rules and circles as Typst code, and the easing of a beat |
 | `src/animations/typeset.py`, `video.py` | Typst page and encoder |
 | `src/animations/*_sim.py`, `metals.py` | The systems and the numbers printed on screen |
@@ -52,7 +54,7 @@ sheet it writes.
   is a disc, so 864 translucent ones are painted back to front with no 3D
   engine. Its charts are flat curves, and Typst sets a whole page in 0.1 s, so
   it draws them again on every frame.
-- **A NumPy depth buffer for the electron gas and Hall.** Seen without
+- **A NumPy depth buffer for the solid-state reels.** Seen without
   perspective, their balls, rods and cones have exact equations, so each pixel
   is solved with no mesh. The dark outline is a slightly larger copy of each
   shape set behind it.
