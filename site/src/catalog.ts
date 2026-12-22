@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "molecule",
+    title: "La molécula diatómica",
+    topic: "Física del estado sólido",
+    summary:
+      "Dos átomos iguales comparten un electrón y su nivel se parte en dos. En el de enlace la carga se junta entre los núcleos; en el de antienlace queda un plano sin carga. La curva de energía del H₂⁺ tiene su mínimo en 1,32 Å, y con dos electrones el H₂ se acorta a 0,73 Å.",
+    video: "molecule.mp4",
+    poster: "molecule.png",
+    seconds: 45,
+  },
+  {
     slug: "bonding",
     title: "Tipos de enlace y energía de cohesión",
     topic: "Física del estado sólido",
