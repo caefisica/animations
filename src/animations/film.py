@@ -134,7 +134,10 @@ def compose(
 
 
 def command(
-    name: str, reel: Callable[[Sequence[int]], Iterator[np.ndarray]], about: str
+    name: str,
+    reel: Callable[[Sequence[int]], Iterator[np.ndarray]],
+    about: str,
+    seconds: int = SECONDS,
 ) -> None:
     parser = argparse.ArgumentParser(description=about)
     parser.add_argument("--out", type=Path, default=Path("media"))
@@ -148,5 +151,5 @@ def command(
             Image.fromarray(image).save(args.out / f"{name}-{frame:04d}.png")
         return
     video = args.out / f"{name}.mp4"
-    encode(reel(range(SECONDS * FPS)), video)
+    encode(reel(range(seconds * FPS)), video)
     print(video)

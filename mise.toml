@@ -33,6 +33,19 @@ run = "uv run python -m animations.hall"
 description = "Render the Fermi sphere reel"
 run = "uv run python -m animations.fermi"
 
+[tasks.dla-runs]
+description = "Grow the aggregates of the DLA reel into media/dla.npz"
+run = "uv run python -m animations.dla_sim"
+
+[tasks.dla-shots]
+description = "Render the copper frames of the DLA reel with Blender"
+depends = ["dla-runs"]
+run = "blender -b --factory-startup -P src/animations/dla_shots.py -- --runs media/dla.npz"
+
+[tasks.dla]
+description = "Render the DLA reel from the copper frames"
+run = "uv run python -m animations.dla"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"
