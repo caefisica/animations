@@ -154,6 +154,22 @@ run = "blender -b --factory-startup -P src/animations/tracer_shots.py --"
 description = "Render the reel of the ball adrift in liquid argon"
 run = "uv run python -m animations.tracer"
 
+[tasks.ice-data]
+description = "Simulate ice growing into supercooled water"
+run = "uv run --group md python -m animations.ice_sim"
+
+[tasks.ice-growth]
+description = "Tell ice from liquid in the simulated water"
+run = "uv run python -m animations.ice_growth"
+
+[tasks.ice-shots]
+description = "Render the growing ice frames with Blender"
+run = "blender -b --factory-startup -P src/animations/ice_shots.py --"
+
+[tasks.ice-film]
+description = "Render the reel of ice growing up close"
+run = "uv run python -m animations.ice_film"
+
 [tasks.maghemite-data]
 description = "Simulate the spins of a maghemite nanoparticle at 141 temperatures"
 run = "uv run python -m animations.maghemite_sim particle"

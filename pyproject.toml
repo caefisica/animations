@@ -15,6 +15,9 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
+md = [
+    "openmm>=8.6.1",
+]
 
 [build-system]
 requires = ["hatchling"]
