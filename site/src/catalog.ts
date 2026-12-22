@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "ice-film",
+    title: "Hielo creciendo",
+    topic: "Física estadística",
+    summary:
+      "4800 moléculas de agua a 250 K, unos 20 grados por debajo del punto de fusión de este modelo. El hielo avanza desde los dos lados y las moléculas del líquido se acomodan en anillos de seis.",
+    video: "ice-film.mp4",
+    poster: "ice-film.png",
+    seconds: 32,
+  },
+  {
     slug: "graphene",
     title: "La brecha que el grafeno no tiene",
     topic: "Física del estado sólido",
