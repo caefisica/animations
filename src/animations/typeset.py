@@ -27,10 +27,33 @@ def line(
     )
 
 
+def level(
+    y: float, size: float, color: str, body: str, x: float = 540, align: str = "center"
+) -> str:
+    """Like `line`, for text with maths: a tall subscript cannot move its baseline."""
+    strut = 2 * size
+    return line(y - strut, size, color, f"#box(height: {strut}pt){body}", x, align)
+
+
 def layer(body: str) -> np.ndarray:
     """The ink alone, as (1920, 1080, 4) bytes with straight alpha."""
     png = typst.compile((HEADER + body).encode(), format="png", ppi=72)
     return np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))
+
+
+def formula(y: float, size: float, color: str, body: str, x: float = 540) -> str:
+    """Display maths centred on (x, y)."""
+    return (
+        f"#place(top + left, dx: {x - 1000}pt, dy: {y - 300}pt, box(width: 2000pt, "
+        f"height: 600pt, align(center + horizon, "
+        f'text(size: {size}pt, fill: rgb("{color}"))[$ {body} $])))\n'
+    )
+
+
+def stamp(page: np.ndarray, ink: np.ndarray, opacity: float = 1) -> None:
+    """Lay a layer over a float page, in place."""
+    ink = ink.astype(page.dtype)
+    page += opacity * ink[..., 3:] / 255 * (ink[..., :3] - page)
 
 
 def draw(body: str) -> np.ndarray:
