@@ -40,6 +40,9 @@ mise run cascade --out reels           # takes --stills too
 mise run pinn-data                     # trains both networks, needed once before pinn
 mise run pinn-shots                    # pendulum frames, needed once before pinn
 mise run pinn --out reels              # takes --stills too
+mise run tracer-data                   # the simulation, needed once before tracer
+mise run tracer-shots                  # argon frames, needed once before tracer
+mise run tracer --out reels            # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -53,7 +56,8 @@ frames already there, so a stopped run resumes.
 `cascade-shots` renders 480 frames into `media/cascade-shots` in the same way.
 They take 15 to 40 seconds each on 8 cores. With `--gpu` at the end of the
 command they take about 3 seconds each on an RTX 4070 Ti SUPER. `pinn-shots`
-renders 360 frames into `media/pinn-shots` and takes `--gpu` too.
+renders 360 frames into `media/pinn-shots` and takes `--gpu` too. `tracer-shots`
+renders 800 frames into `media/tracer-shots`, about one second each with `--gpu`.
 
 `docs/process.md` holds the steps from brief to publish and the review
 checklist. After a render, run `mise run review path/to/video.mp4` and read the
@@ -86,6 +90,7 @@ sheet it writes.
 | `src/animations/packet*.py` | The free wave packet: its sum of waves, its two velocities, how it spreads, and the Airy packet |
 | `src/animations/cascade*.py` | The energy cascade: a vortex that breaks, solved from Navier-Stokes, its frames for Blender, the Sabra shell model, page and charts |
 | `src/animations/pinn*.py` | The physics-informed network: a pendulum learned from twelve points, with and without its equation, its frames for Blender, page and charts |
+| `src/animations/tracer*.py` | A copper ball adrift in a thin layer of liquid argon: molecular dynamics, frames for Blender, page |
 | `src/animations/orbital_view.py` | Translucent surfaces of atomic orbitals and densities |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |
 | `src/animations/kspace.py` | Allowed states, axes and spheres of k-space |
