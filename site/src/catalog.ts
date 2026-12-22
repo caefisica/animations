@@ -13,6 +13,17 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "bands",
+    title: "La teoría de bandas",
+    topic: "Física del estado sólido",
+    summary:
+      "Las energías permitidas de un cristal forman bandas. En el aluminio, E_F = 11,62 eV corta las bandas y el metal conduce. En el silicio cae en un gap indirecto: el cálculo da 0,82 eV y la medida 1,12 eV.",
+    source: "M. L. Cohen y T. K. Bergstresser, Phys. Rev. 141, 789 (1966)",
+    video: "bands.mp4",
+    poster: "bands.png",
+    seconds: 45,
+  },
+  {
     slug: "dla",
     title: "Agregación limitada por difusión",
     topic: "Física estadística",
