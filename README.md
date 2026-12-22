@@ -31,6 +31,8 @@ mise run silicon --out reels           # takes --stills too
 mise run dft --out reels               # takes --stills too
 mise run phonons-data                  # the simulation, needed once before phonons
 mise run phonons --out reels           # takes --stills too
+mise run cluster-data                  # the simulation, needed once before cluster
+mise run cluster --out reels           # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -67,6 +69,8 @@ sheet it writes.
 | `src/animations/silicon*.py` | The bands of silicon from a pseudopotential, and the charge of its bonds: crystal frames for Blender, page and charts |
 | `src/animations/dft*.py` | Density functional theory: a Kohn-Sham solver for atoms, page and charts |
 | `src/animations/phonon*.py` | Phonons of a 2D argon crystal: molecular dynamics, the fits of their lines, page and charts |
+| `src/animations/cluster*.py` | One hundred argon atoms heated from a crystal to a gas: molecular dynamics and page |
+| `src/animations/fonts/` | Inter, the font of the cluster reel, with its licence |
 | `src/animations/orbital_view.py` | Translucent surfaces of atomic orbitals and densities |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |
 | `src/animations/kspace.py` | Allowed states, axes and spheres of k-space |
