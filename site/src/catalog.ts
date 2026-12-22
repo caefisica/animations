@@ -13,6 +13,17 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "silicon",
+    title: "Las bandas del silicio",
+    topic: "Física del estado sólido",
+    summary:
+      "Los electrones internos ocupan el pozo profundo del núcleo, y los de valencia sienten un potencial débil. Con solo tres valores de ese potencial salen las bandas del silicio: un gap indirecto de 0,82 eV, frente a 1,12 eV medidos. La misma cuenta muestra la carga acumulada a mitad de cada enlace.",
+    source: "M. L. Cohen y T. K. Bergstresser, Phys. Rev. 141, 789 (1966)",
+    video: "silicon.mp4",
+    poster: "silicon.png",
+    seconds: 30,
+  },
+  {
     slug: "dos",
     title: "La densidad de estados",
     topic: "Física del estado sólido",

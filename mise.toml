@@ -74,6 +74,19 @@ run = "uv run python -m animations.heteronuclear"
 description = "Render the density of states reel"
 run = "uv run python -m animations.dos"
 
+[tasks.silicon-data]
+description = "Compute the valence charge of silicon"
+run = "uv run python -m animations.silicon_sim"
+
+[tasks.silicon-shots]
+description = "Render the silicon crystal frames with Blender"
+depends = ["silicon-data"]
+run = "blender -b --factory-startup -P src/animations/silicon_shots.py -- --data media/silicon.npz"
+
+[tasks.silicon]
+description = "Render the silicon bands reel"
+run = "uv run python -m animations.silicon"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

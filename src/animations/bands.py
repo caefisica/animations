@@ -127,15 +127,8 @@ def lines(
     walked: np.ndarray, energy: np.ndarray, limits: tuple[float, float], style: tuple
 ) -> str:
     """One band, cut where it leaves the chart."""
-    fine = np.linspace(walked[0], walked[-1], 4 * len(walked))
-    y = np.interp(fine, walked, energy)
-    inside = np.flatnonzero((y >= limits[0]) & (y <= limits[1]))
-    runs = np.split(inside, np.flatnonzero(np.diff(inside) > 1) + 1)
-    return "".join(
-        curve(np.column_stack([chart_x(fine[run]), chart_y(y[run], limits)]), *style)
-        for run in runs
-        if len(run) > 1
-    )
+    points = np.column_stack([chart_x(walked), chart_y(energy, limits)])
+    return film.clipped(points, CHART, *style)
 
 
 def empty_lattice() -> str:
