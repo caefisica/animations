@@ -13,6 +13,17 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "dft",
+    title: "La teoría del funcional de la densidad",
+    topic: "Física del estado sólido",
+    summary:
+      "La densidad basta para fijar la energía de un átomo: para el neón, una función de 3 variables en vez de 30. El ciclo de Kohn-Sham la encuentra en 37 vueltas y da −128,227 Ha. La aproximación local tiene un precio: el electrón del hidrógeno siente su propio campo, y sale −0,446 Ha en vez de −0,5.",
+    source: "W. Kohn y L. J. Sham, Phys. Rev. 140, A1133 (1965)",
+    video: "dft.mp4",
+    poster: "dft.png",
+    seconds: 45,
+  },
+  {
     slug: "silicon",
     title: "Las bandas del silicio",
     topic: "Física del estado sólido",
