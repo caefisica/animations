@@ -154,6 +154,14 @@ run = "blender -b --factory-startup -P src/animations/tracer_shots.py --"
 description = "Render the reel of the ball adrift in liquid argon"
 run = "uv run python -m animations.tracer"
 
+[tasks.maghemite-data]
+description = "Simulate the spins of a maghemite nanoparticle at 141 temperatures"
+run = "uv run python -m animations.maghemite_sim particle"
+
+[tasks.maghemite]
+description = "Render the maghemite nanoparticle reel"
+run = "uv run python -m animations.maghemite"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"
