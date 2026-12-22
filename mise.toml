@@ -114,6 +114,22 @@ run = "uv run python -m animations.cluster"
 description = "Render the free wave packet reel"
 run = "uv run python -m animations.packet"
 
+[tasks.cascade-data]
+description = "Simulate the breaking vortex and the shell model of turbulence"
+run = [
+  "uv run python -m animations.cascade_flow",
+  "uv run python -m animations.cascade_shells",
+  "uv run python -m animations.cascade_surfaces",
+]
+
+[tasks.cascade-shots]
+description = "Render the breaking vortex frames with Blender"
+run = "blender -b --factory-startup -P src/animations/cascade_shots.py -- --data media/cascade"
+
+[tasks.cascade]
+description = "Render the energy cascade reel"
+run = "uv run python -m animations.cascade"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "cascade",
+    title: "La cascada de energía",
+    topic: "Mecánica de fluidos",
+    summary:
+      "Un remolino grande se rompe en tubos cada vez más finos y su energía acaba en calor. Un modelo de capas sigue esa energía de escala en escala y muestra la anomalía disipativa: la disipación casi no cambia aunque la viscosidad baje cinco décadas.",
+    video: "cascade.mp4",
+    poster: "cascade.png",
+    seconds: 30,
+  },
+  {
     slug: "packet",
     title: "El paquete de ondas libre",
     topic: "Mecánica cuántica",
