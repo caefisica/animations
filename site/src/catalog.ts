@@ -23,6 +23,16 @@ export const catalog: Animation[] = [
     seconds: 45,
   },
   {
+    slug: "fermi",
+    title: "La esfera de Fermi",
+    topic: "Física del estado sólido",
+    summary:
+      "Los electrones llenan los estados de menor energía hasta el radio k_F = (3π²n)^(1/3). Al calentar el metal solo cambian los que están a unos k_BT de la superficie. Por eso el calor específico crece en proporción a T y queda muy por debajo del valor clásico.",
+    video: "fermi.mp4",
+    poster: "fermi.png",
+    seconds: 45,
+  },
+  {
     slug: "hall",
     title: "Efecto Hall",
     topic: "Física del estado sólido",
