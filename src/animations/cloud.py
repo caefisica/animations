@@ -47,40 +47,89 @@ class Orbital:
         shared = np.exp(-self.apart) * (1 + self.apart + self.apart**2 / 3)
         return float(np.sqrt(upper**2 + lower**2 + 2 * upper * lower * shared))
 
-    def outline(self, level: float) -> tuple[np.ndarray, np.ndarray]:
-        """Places along the axis and the squared radius there of |orbital| = level.
+    @property
+    def colour(self) -> np.ndarray:
+        return RED if np.prod(self.weights) > 0 else BLUE
 
-        The squared radius goes on below zero past the ends of the surface.
-        """
-        along = np.linspace(-self.apart / 2 - 6, self.apart / 2 + 6, 4001)
-        low, high = np.zeros_like(along), np.full_like(along, 36.0)
-        inside = np.abs(sum(self.parts(along, low))) > level
-        for _ in range(40):
-            middle = (low + high) / 2
-            within = np.abs(sum(self.parts(along, middle))) > level
-            low, high = np.where(within, middle, low), np.where(within, high, middle)
-        beyond = np.full_like(along, -np.inf)
-        for end in np.flatnonzero(inside[1:] != inside[:-1]):
-            tip, inner = (end, end - 1) if inside[end] else (end + 1, end + 2)
-            slope = abs((low[tip] - low[inner]) / (along[1] - along[0]))
-            away = np.abs(along - along[tip])
-            beyond = np.maximum(beyond, -slope * away - away**2)
-        return along, np.where(inside, low, np.maximum(beyond, -99))
+    def value(self, along: np.ndarray, square: np.ndarray) -> np.ndarray:
+        return np.abs(sum(self.parts(along, square)))
+
+    def tint(self, along: np.ndarray, square: np.ndarray) -> np.ndarray:
+        """How much of the colour a place on the surface has, from 0 to 1."""
+        first, second = self.parts(along, square)
+        shared = 2 * np.abs(first * second) / (first**2 + second**2 + 1e-30)
+        if np.prod(self.weights) < 0:
+            return np.interp(shared, DIFFERENCE, (0, 1))
+        ends = [np.interp(self.apart, SUM[0], tint) for tint in SUM[1:]]
+        return np.interp(shared, ends, (0, 1))
 
 
-def overlap(orbital: Orbital, along: np.ndarray, square: np.ndarray) -> np.ndarray:
-    """How much of the colour a place on the surface has, from 0 to 1."""
-    first, second = orbital.parts(along, square)
-    shared = 2 * np.abs(first * second) / (first**2 + second**2 + 1e-30)
-    if np.prod(orbital.weights) < 0:
-        return np.interp(shared, DIFFERENCE, (0, 1))
-    ends = [np.interp(orbital.apart, SUM[0], tint) for tint in SUM[1:]]
-    return np.interp(shared, ends, (0, 1))
+@dataclass(frozen=True)
+class Density:
+    """upper A² + lower B² + 2 shared A B, for waves A and B of norm 1.
+
+    A is around the upper nucleus. The surface is where its square root is at
+    the level.
+    """
+
+    apart: float
+    upper: float
+    lower: float
+    shared: float
+    exponents: tuple[float, float] = (1, 1)
+    ends: tuple[float, float] = (0.5, 1)  # the overlaps that begin and fill the colour
+    strength: float = 1
+    blue: bool = False
+    tilt: float = 1  # of the upper wave over the lower, in the colour
+
+    norm = 1.0
+
+    def waves(self, along: np.ndarray, square: np.ndarray) -> tuple[np.ndarray, ...]:
+        half = self.apart / 2
+        return tuple(
+            power**1.5 * np.exp(-power * np.sqrt((along - side * half) ** 2 + square))
+            for power, side in zip(self.exponents, (1, -1), strict=True)
+        )
+
+    @property
+    def colour(self) -> np.ndarray:
+        return 1 + self.strength * ((BLUE if self.blue else RED) - 1)
+
+    def value(self, along: np.ndarray, square: np.ndarray) -> np.ndarray:
+        a, b = self.waves(along, square)
+        density = self.upper * a**2 + self.lower * b**2 + 2 * self.shared * a * b
+        return np.sqrt(np.maximum(density, 0))
+
+    def tint(self, along: np.ndarray, square: np.ndarray) -> np.ndarray:
+        a, b = self.waves(along, square)
+        a = self.tilt * a
+        return np.interp(2 * a * b / (a**2 + b**2 + 1e-30), self.ends, (0, 1))
+
+
+def outline(shape: Orbital | Density, level: float) -> tuple[np.ndarray, np.ndarray]:
+    """Places along the axis and the squared radius there of the shape at `level`.
+
+    The squared radius goes on below zero past the ends of the surface.
+    """
+    along = np.linspace(-shape.apart / 2 - 6, shape.apart / 2 + 6, 4001)
+    low, high = np.zeros_like(along), np.full_like(along, 36.0)
+    inside = shape.value(along, low) > level
+    for _ in range(40):
+        middle = (low + high) / 2
+        within = shape.value(along, middle) > level
+        low, high = np.where(within, middle, low), np.where(within, high, middle)
+    beyond = np.full_like(along, -np.inf)
+    for end in np.flatnonzero(inside[1:] != inside[:-1]):
+        tip, inner = (end, end - 1) if inside[end] else (end + 1, end + 2)
+        slope = abs((low[tip] - low[inner]) / (along[1] - along[0]))
+        away = np.abs(along - along[tip])
+        beyond = np.maximum(beyond, -slope * away - away**2)
+    return along, np.where(inside, low, np.maximum(beyond, -99))
 
 
 def paint(
     page: np.ndarray,
-    orbital: Orbital,
+    orbital: Orbital | Density,
     level: float,
     centre: tuple[float, float],
     turn: float,
@@ -95,7 +144,7 @@ def paint(
     `turn` is the lean of the axis to the right and `rise` that of its upper end
     towards the viewer, both in radians.
     """
-    places, squares = orbital.outline(level * orbital.norm)
+    places, squares = outline(orbital, level * orbital.norm)
     slopes = np.gradient(squares, places)
     full = squares > 0
     half = orbital.apart / 2
@@ -137,7 +186,7 @@ def paint(
                 fall = np.interp(along, places, slopes) * low - 2 * off * long
                 near -= left_over / (side * np.minimum(side * fall, -0.05))
             along, off, _ = shape(near, u, c)
-            shares.append(overlap(orbital, along, c**2 + off**2))
+            shares.append(orbital.tint(along, c**2 + off**2))
         share = (1 - FRONT) * shares[0] + FRONT * shares[1]
         lengthwise = -np.interp(along, places, slopes) / 2
         size = np.sqrt(lengthwise**2 + c**2 + off**2)
@@ -147,9 +196,9 @@ def paint(
         shine = SHINE[0] * (rising * sine + sideways * cosine)
         shine += SHINE[1] * (rising * cosine - sideways * sine) + SHINE[2] * facing
         grey = np.stack([np.interp(facing, FACING, c) for c in GREY.T], axis=-1)
-        full = RED if np.prod(orbital.weights) > 0 else BLUE
         gloss = GLOSS[0] * np.clip(shine, 0, 1) ** GLOSS[1]
-        picture[inside] = grey * (1 + share[:, None] * (full - 1)) + gloss[:, None]
+        coloured = 1 + share[:, None] * (orbital.colour - 1)
+        picture[inside] = grey * coloured + gloss[:, None]
     for side in (-1, 1):
         ux, uy = side * half * long * sine, side * half * long * cosine
         right_of, above = (x - ux) / nucleus, (y - uy) / nucleus
