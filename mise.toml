@@ -91,6 +91,17 @@ run = "uv run python -m animations.silicon"
 description = "Render the density functional reel"
 run = "uv run python -m animations.dft"
 
+[tasks.phonons-data]
+description = "Simulate the 2D argon crystal at 11 temperatures and fit its phonons"
+run = [
+  "for kelvin in 1 2.5 5 7.5 10 15 20 25 30 35 40; do uv run python -m animations.phonon_sim --temperature $kelvin || exit 1; done",
+  "uv run python -m animations.phonon_lines",
+]
+
+[tasks.phonons]
+description = "Render the 2D argon phonons reel"
+run = "uv run python -m animations.phonons"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"
