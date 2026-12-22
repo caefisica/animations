@@ -58,6 +58,10 @@ run = "uv run python -m animations.periodic"
 description = "Render the Bravais lattices reel"
 run = "uv run python -m animations.bravais"
 
+[tasks.bonding]
+description = "Render the bond types reel"
+run = "uv run python -m animations.bonding"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

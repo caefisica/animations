@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "bonding",
+    title: "Tipos de enlace y energía de cohesión",
+    topic: "Física del estado sólido",
+    summary:
+      "Un sólido se mantiene unido por la atracción entre sus átomos, hasta que Pauli los frena. En el NaCl la suma de cargas solo converge por cubos neutros. El argón se une con la fuerza débil de London y el diamante comparte electrones: de 0,02 a 8,9 eV por átomo.",
+    video: "bonding.mp4",
+    poster: "bonding.png",
+    seconds: 45,
+  },
+  {
     slug: "bravais",
     title: "Redes de Bravais y red recíproca",
     topic: "Física del estado sólido",
