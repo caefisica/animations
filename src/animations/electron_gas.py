@@ -1,24 +1,32 @@
 """Render the electron gas reel: `python -m animations.electron_gas [--out DIR]`."""
 
-import argparse
 from collections.abc import Iterator, Sequence
-from functools import lru_cache, partial
-from pathlib import Path
+from functools import partial
 
 import numpy as np
-from PIL import Image
 
-from animations import drude_sim, metals, palette, typeset
+from animations import drude_sim, film, metals, palette
 from animations import electron_gas_view as view
-from animations.marks import circle, curve, rule, shown, smooth
+from animations.film import (
+    BLUE,
+    CARD,
+    GREY,
+    INK,
+    NOTE,
+    RED,
+    SCENE_ENDS,
+    SCENE_FADE,
+    axes,
+    dashed,
+    decimal,
+    high,
+    low,
+    on_page,
+)
+from animations.marks import circle, curve, shown, smooth
 from animations.palette import comma
-from animations.typeset import formula, level
-from animations.video import FPS, encode, paint_all
-
-FRAMES = 45 * FPS
-FADE, SCENE_FADE = 0.28, 0.45  # seconds, for one caption and for a whole scene
-SCENE_ENDS = 18.97, 29.97
-CARD = 6.16, 8.02
+from animations.typeset import level
+from animations.video import FPS, paint_all
 
 ELECTRONS, DRAWN = 4000, 60
 TAU = 1 / 2.2  # seconds of film between collisions
@@ -29,41 +37,14 @@ FIELD_AT = 12  # reading of the chart's clock, in tau, when the field starts
 SUBSTEPS = 4  # keeps the drift within 1% of e E tau / m
 METAL_FRAMES = 30 * FPS
 
-INK, NOTE, GREY = "#111111", "#606060", "#5E5E5E"
-RED, BLUE = "#8F2A20", "#1F4E9E"
-
-LEFT, RIGHT, CHART_TOP, BASE = 165, 952, 1282, 1732
+CHART = film.Frame()
+LEFT, RIGHT, CHART_TOP, BASE = CHART.left, CHART.right, CHART.top, CHART.base
 
 COPPER = metals.COPPER_DENSITY
 FERMI_T = metals.fermi_energy(COPPER) / metals.K_B
 MEASURED_300 = metals.COPPER_GAMMA_MEASURED * 1e-3 * 300  # J / (mol K)
 FEWER = metals.drude_heat_capacity() / (metals.sommerfeld_gamma(COPPER) * 0.3)
 DENSITIES = {"Na": 2.65e28, "Cu": COPPER, "Mg": 8.61e28, "Al": 18.1e28}  # per m^3
-
-
-def decimal(value: float, digits: int) -> str:
-    """A number inside Typst maths, where a bare comma would add a space."""
-    return comma(value, digits).replace(",", '","')
-
-
-def on_page(second: float, start: float, stop: float) -> float:
-    """Opacity of a mark that comes alone and goes alone or with its scene."""
-    ramp = SCENE_FADE if stop in SCENE_ENDS else FADE
-    return min(shown(second, start, ramp=FADE), smooth((stop - second) / ramp))
-
-
-def low(
-    equation: str, size: float, note: str, y: float = 1581, note_y: float = 1722
-) -> str:
-    """Words under the scene when it fills the page."""
-    return formula(y, size, RED, equation) + level(note_y, 32, NOTE, note)
-
-
-def high(
-    equation: str, size: float, note: str, y: float = 1090, note_y: float = 1208
-) -> str:
-    """Words between the small scene and the chart."""
-    return formula(y, size, RED, equation) + level(note_y, 32, NOTE, note)
 
 
 def words() -> list[tuple[float, float, str]]:
@@ -112,34 +93,10 @@ def words() -> list[tuple[float, float, str]]:
 def title(second: float) -> str:
     """The name of the scene, which changes on the cut."""
     if second < 19:
-        name = "Drude: la conductividad"
-    elif second < 30:
-        name = "La falla clásica"
-    else:
-        name = "Sommerfeld: ondas en una caja"
-    return level(82, 53, INK, name)
-
-
-def axes(
-    xs: list[tuple[float, str]],
-    ys: list[tuple[float, str]],
-    x_title: str,
-    y_title: str,
-    title_at: tuple[float, float] = (67, 1507),
-) -> str:
-    """Frame, ticks at page positions, and the two titles."""
-    return "".join([
-        rule(LEFT, CHART_TOP, LEFT, BASE, INK, 2),
-        rule(LEFT, BASE, RIGHT, BASE, INK, 2),
-        *(rule(x, BASE, x, BASE + 8, INK, 2) for x, _ in xs),
-        *(level(1765, 27, INK, name, x=x) for x, name in xs),
-        *(rule(LEFT - 8, y, LEFT, y, INK, 2) for y, _ in ys),
-        *(level(y + 9, 27, INK, name, x=LEFT - 14, align="right") for y, name in ys),
-        level(1810, 36, INK, f"*{x_title}*", x=(LEFT + RIGHT) / 2),
-        (f"#place(top + left, dx: {title_at[0] - 600}pt, dy: {title_at[1] - 600}pt, box(width: 1200pt, "
-        "height: 1200pt, align(center + horizon, rotate(-90deg, "
-        f'text(size: 36pt, fill: rgb("{INK}"))[*{y_title}*]))))\n'),
-    ])  # fmt: skip
+        return "Drude: la conductividad"
+    if second < 30:
+        return "La falla clásica"
+    return "Sommerfeld: ondas en una caja"
 
 
 def drift_at(clock: np.ndarray | float, speed: np.ndarray | float) -> np.ndarray:
@@ -161,7 +118,7 @@ def drift_axes() -> str:
         axes(xs, ys, "$bold(t\\/tau)$", title)
         + curve(np.array([(on, BASE), (on, CHART_TOP)]), BLUE, 1.8, "(3pt, 5pt)")
         + level(1331, 25, BLUE, "campo encendido", x=on + 9, align="left")
-        + curve(np.array([(LEFT, limit), (RIGHT, limit)]), INK, 2, "(11pt, 7pt)")
+        + dashed((LEFT, limit), (RIGHT, limit))
         + level(limit - 26, 31, INK, "$e E tau\\/m$", x=RIGHT - 10, align="right")
     )
 
@@ -217,16 +174,13 @@ def energy_chart() -> str:
     marks = [
         axes(xs, [(level, "$E_F$")], "$bold(k)$", "$bold(E = planck^2 k^2 \\/ 2m)$"),
         curve(energy_at(np.linspace(-1.5, 1.5, 121)), "#B4B4B4", 2.6),
-        curve(np.array([(LEFT, level), (RIGHT, level)]), INK, 2, "(11pt, 7pt)"),
+        dashed((LEFT, level), (RIGHT, level)),
     ]
     for k in np.arange(-20, 21) / 13.7:
         fill, edge = (RED, INK) if abs(k) <= 1 else (palette.PAPER, "#8E8E8E")
         style = f'fill: rgb("{fill}"), stroke: 1.6pt + rgb("{edge}")'
         marks.append(circle(energy_at(k), 7, style))
     return "".join(marks)
-
-
-still = lru_cache(maxsize=16)(typeset.layer)
 
 
 def drift_curve(second: float, drift: np.ndarray) -> str:
@@ -253,15 +207,7 @@ def moving(second: float, drift: np.ndarray) -> list[tuple[float, str]]:
             for axis, (x, y) in view.axis_labels(second).items()
         ]
         parts.append((1, "".join(names)))
-    return [(opacity, marks) for opacity, marks in parts if marks]
-
-
-def veil(page: np.ndarray, opacity: float) -> None:
-    """A soft white band behind the title."""
-    rows = np.arange(1920)
-    edge = np.clip(np.minimum(rows - 790, 1115 - rows) / 90, 0, 1)
-    cover = 0.86 * opacity * edge * edge * (3 - 2 * edge)
-    page += cover[:, None, None] * (view.PAPER - page)
+    return parts
 
 
 def render(
@@ -271,26 +217,14 @@ def render(
     images = []
     for frame in frames:
         second = frame / FPS
-        page = np.broadcast_to(view.PAPER, (1920, 1080, 3)).copy()
         if frame < METAL_FRAMES:
             recent = path[max(frame - view.TRAIL_FRAMES, 0) : frame + 1]
             field = second < 19 and shown(second, FIELD_ON - 0.05, ramp=SCENE_FADE)
             scene = view.metal(second, recent, field)
         else:
             scene = view.states(second)
-        page[view.TOP : view.TOP + view.HEIGHT] = scene
-        if opacity := on_page(second, *CARD):
-            veil(page, opacity)
-        if opacity := shown(second, 8.2, ramp=SCENE_FADE):
-            typeset.stamp(page, still(title(second)), opacity)
-        for start, stop, marks in cues:
-            if opacity := on_page(second, start, stop):
-                typeset.stamp(page, still(marks), opacity)
-        for opacity, marks in moving(second, drift):
-            typeset.stamp(page, typeset.layer(marks), opacity)
-        gone = smooth((second - (FRAMES - 1) / FPS + 0.45) / 0.45)
-        page += gone * (view.PAPER - page)
-        images.append(np.rint(page).astype(np.uint8))
+        marks = moving(second, drift)
+        images.append(film.compose(second, scene, title(second), cues, marks))
     return images
 
 
@@ -316,22 +250,5 @@ def reel(frames: Sequence[int]) -> Iterator[np.ndarray]:
     return paint_all(partial(render, *electrons()), frames)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=Path("media"))
-    parser.add_argument(
-        "--stills", type=int, nargs="*", help="write these frames as PNG instead"
-    )
-    args = parser.parse_args()
-    args.out.mkdir(parents=True, exist_ok=True)
-    if args.stills:
-        for frame, image in zip(args.stills, reel(args.stills), strict=True):
-            Image.fromarray(image).save(args.out / f"electron-gas-{frame:04d}.png")
-        return
-    video = args.out / "electron-gas.mp4"
-    encode(reel(range(FRAMES)), video)
-    print(video)
-
-
 if __name__ == "__main__":
-    main()
+    film.command("electron-gas", reel, __doc__)

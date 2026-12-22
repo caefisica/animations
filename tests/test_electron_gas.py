@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from animations import electron_gas_view as view
+from animations.canvas import TOP, Camera, Canvas
 
 
 def test_filled_states_fill_the_fermi_sphere_in_energy_order():
@@ -14,8 +15,8 @@ def test_filled_states_fill_the_fermi_sphere_in_energy_order():
 
 
 def test_a_near_ball_hides_a_far_one():
-    canvas = view.Canvas(view.Camera(0, 100, 958), 2)
+    canvas = Canvas(Camera(0, 100, 958, 0), 2)
     canvas.ball(np.array([0, 0, 1.0]), 0.2, view.ELECTRON)
     canvas.ball(np.array([0, 0, -1.0]), 0.2, view.FIELD)
-    red, _, blue = canvas.strip()[958 - view.TOP, 540]
+    red, _, blue = canvas.strip()[958 - TOP, 540]
     assert red > blue

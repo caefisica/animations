@@ -9,8 +9,7 @@ Hulse-Taylor pulsar) against our three scenes, on 2026-12-20.
 1. **Brief.** Put it in the pull request before any code: the one question the
    viewer asks, the answer in one sentence, the beats with seconds, and where
    each number comes from.
-2. **Preview.** Render at 540×960, 15 fps (see the README). The reels
-   without Manim have no preview size: look at single frames.
+2. **Preview.** Look at single frames with `--stills` before a full render.
 3. **Review.** `mise run review VIDEO` writes `VIDEO.sheet.png` and prints
    length, audio, and stretches where nothing moves. Open the sheet and check
    it against the list below. Fix, render, review again. After three rounds,
@@ -39,8 +38,8 @@ Hulse-Taylor pulsar) against our three scenes, on 2026-12-20.
 - Something moves at every moment. The report lists any stretch of 0.5 s or
   more with no change, and none is allowed.
 - Motion starts on frame 0. A scene starts complete and moving: no fade-in
-  with a stopped clock, no title card, no `wait()`. Run every fade in the same
-  `play` as the clock, and keep the sphere turning through the final hold.
+  with a stopped clock, no title card. Run every fade while the clock
+  runs, and keep the scene turning through the final hold.
 - A value that starts at zero still moves: give a speed a floor, and
   interpolate between simulation frames instead of repeating one.
 - Each beat has a caption in plain words. The formula appears when the beat

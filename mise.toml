@@ -11,19 +11,23 @@ run = "uv sync"
 
 [tasks.attractors]
 description = "Render attractor reels by name: lorenz thomas rossler chua sprott"
-run = "uv run --no-group manim python -m animations.attractors.render"
+run = "uv run python -m animations.attractors.render"
 
 [tasks.pulsar]
 description = "Render the binary pulsar reel"
-run = "uv run --no-group manim python -m animations.pulsar"
+run = "uv run python -m animations.pulsar"
 
 [tasks.argon]
 description = "Render the liquid argon reel"
-run = "uv run --no-group manim python -m animations.argon"
+run = "uv run python -m animations.argon"
 
 [tasks.electron-gas]
 description = "Render the electron gas reel"
-run = "uv run --no-group manim python -m animations.electron_gas"
+run = "uv run python -m animations.electron_gas"
+
+[tasks.hall]
+description = "Render the Hall effect reel"
+run = "uv run python -m animations.hall"
 
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"

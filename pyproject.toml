@@ -1,7 +1,7 @@
 [project]
 name = "animations"
 version = "0.2.0"
-description = "Physics animations in Python, rendered with VTK and Manim"
+description = "Physics animations in Python, rendered with VTK, NumPy and Typst"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -14,10 +14,6 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
-manim = ["manim[typst]>=0.19"]
-
-[tool.uv]
-default-groups = ["dev", "manim"]
 
 [build-system]
 requires = ["hatchling"]
