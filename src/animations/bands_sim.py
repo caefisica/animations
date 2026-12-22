@@ -18,6 +18,7 @@ POINTS = {
     "X": (1, 0, 0),
     "W": (1, 0.5, 0),
     "K": (0.75, 0.75, 0),
+    "U": (1, 0.25, 0.25),
 }
 PATH = "LΓXWKΓ"
 PRIMITIVE = np.array([(-1, 1, 1), (1, -1, 1), (1, 1, -1)], float)
@@ -45,8 +46,8 @@ def plane_waves() -> np.ndarray:
     return grid[same & ((grid**2).sum(axis=1) <= CUTOFF)]
 
 
-def bands(waves: np.ndarray, crystal: Crystal, count: int) -> np.ndarray:
-    """The lowest `count` energies at each wave vector, (vectors, count)."""
+def hamiltonian(waves: np.ndarray, crystal: Crystal) -> np.ndarray:
+    """One matrix over the plane waves per wave vector, in rydbergs."""
     lattice = plane_waves()
     step = lattice[:, None] - lattice[None]
     square = (step**2).sum(axis=-1)
@@ -57,13 +58,19 @@ def bands(waves: np.ndarray, crystal: Crystal, count: int) -> np.ndarray:
         potential *= np.cos(np.pi / 4 * step.sum(axis=-1))
     unit = (2 * np.pi * BOHR / crystal.side) ** 2
     kinetic = unit * ((waves[:, None] + lattice[None]) ** 2).sum(axis=-1)
-    diagonal = np.eye(len(lattice)) * kinetic[:, None, :]
-    return RYDBERG * np.linalg.eigvalsh(potential + diagonal)[:, :count]
+    return potential + np.eye(len(lattice)) * kinetic[:, None, :]
 
 
-def path(per_unit: int = 120) -> tuple[np.ndarray, np.ndarray, list[float]]:
-    """Wave vectors along PATH, their distance walked, and where each point falls."""
-    corners = [np.array(POINTS[name], float) for name in PATH]
+def bands(waves: np.ndarray, crystal: Crystal, count: int) -> np.ndarray:
+    """The lowest `count` energies at each wave vector, (vectors, count)."""
+    return RYDBERG * np.linalg.eigvalsh(hamiltonian(waves, crystal))[:, :count]
+
+
+def path(
+    names: str = PATH, per_unit: int = 120
+) -> tuple[np.ndarray, np.ndarray, list[float]]:
+    """Wave vectors through the points, their distance walked, and where each falls."""
+    corners = [np.array(POINTS[name], float) for name in names]
     waves, walked, stops = [corners[0][None]], [np.zeros(1)], [0.0]
     for start, stop in pairwise(corners):
         length = np.linalg.norm(stop - start)

@@ -26,14 +26,17 @@ mise run bonding --out reels           # takes --stills too
 mise run molecule --out reels          # takes --stills too
 mise run heteronuclear --out reels     # takes --stills too
 mise run dos --out reels               # takes --stills too
+mise run silicon-shots                 # crystal frames, needed once before silicon
+mise run silicon --out reels           # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
 simulation, about 6 minutes, and keeps it in `argon_traj.npy` beside the video.
 
-`dla-shots` needs `blender` 5.3 on the path. It renders 272 frames on the CPU,
-30 to 60 seconds each on 8 cores, into `media/dla-shots`. It skips the frames
-already there, so a stopped run resumes.
+`dla-shots` and `silicon-shots` need `blender` 5.3 on the path. They render on
+the CPU: 272 frames of 30 to 60 seconds each on 8 cores into `media/dla-shots`,
+and 546 frames of about 15 seconds into `media/silicon-shots`. They skip the
+frames already there, so a stopped run resumes.
 
 `docs/process.md` holds the steps from brief to publish and the review
 checklist. After a render, run `mise run review path/to/video.mp4` and read the
@@ -58,6 +61,7 @@ sheet it writes.
 | `src/animations/molecule*.py` | The diatomic molecule: bonding and antibonding orbitals, their charge and the energy curves |
 | `src/animations/heteronuclear*.py` | Two unequal atoms: covalent and polar bonds, HeH⁺, and the bond order up to He₂ |
 | `src/animations/dos*.py` | The density of states of aluminium and silicon, their carriers and effective masses |
+| `src/animations/silicon*.py` | The bands of silicon from a pseudopotential, and the charge of its bonds: crystal frames for Blender, page and charts |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |
 | `src/animations/kspace.py` | Allowed states, axes and spheres of k-space |
 | `src/animations/canvas.py` | Solid balls, rods and cones with a depth buffer |

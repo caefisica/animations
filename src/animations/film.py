@@ -74,6 +74,8 @@ def axes(
     title_at: tuple[float, float] = (67, 1507),
     frame: Frame = Frame(),
     size: float = 27,
+    y_size: float = 27,
+    title_size: float = 36,
 ) -> str:
     """Frame, ticks at page positions, and the two titles."""
     left, right, base = frame.left, frame.right, frame.base
@@ -83,12 +85,16 @@ def axes(
         *(rule(x, base, x, base + 8, INK, 2) for x, _ in xs),
         *(level(base + 33, size, INK, name, x=x) for x, name in xs),
         *(rule(left - 8, y, left, y, INK, 2) for y, _ in ys),
-        *(level(y + 9, 27, INK, name, x=left - 14, align="right") for y, name in ys),
+        *(
+            level(y + y_size / 3, y_size, INK, name, x=left - 14, align="right")
+            for y, name in ys
+        ),
     ]
     if x_title:
-        marks.append(level(base + 78, 36, INK, f"*{x_title}*", x=(left + right) / 2))
+        title = level(base + 78, title_size, INK, f"*{x_title}*", x=(left + right) / 2)
+        marks.append(title)
     if y_title:
-        marks.append(vertical(title_at, 36, f"*{y_title}*"))
+        marks.append(vertical(title_at, title_size, f"*{y_title}*"))
     return "".join(marks)
 
 
@@ -98,6 +104,19 @@ def vertical(at: tuple[float, float], size: float, text: str) -> str:
         f"#place(top + left, dx: {at[0] - 600}pt, dy: {at[1] - 600}pt, box(width: 1200pt, "
         "height: 1200pt, align(center + horizon, rotate(-90deg, "
         f'text(size: {size}pt, fill: rgb("{INK}"))[{text}]))))\n'
+    )
+
+
+def clipped(points: np.ndarray, frame: Frame, color: str, width: float, *dash) -> str:
+    """A curve that goes from left to right, cut where it leaves the chart."""
+    x = np.linspace(points[0, 0], points[-1, 0], 4 * len(points))
+    y = np.interp(x, *points.T)
+    inside = np.flatnonzero((y >= frame.top) & (y <= frame.base))
+    runs = np.split(inside, np.flatnonzero(np.diff(inside) > 1) + 1)
+    return "".join(
+        curve(np.column_stack([x[run], y[run]]), color, width, *dash)
+        for run in runs
+        if len(run) > 1
     )
 
 
