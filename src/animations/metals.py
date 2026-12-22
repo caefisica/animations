@@ -1,4 +1,4 @@
-"""Free-electron numbers for the Drude and Sommerfeld scenes, in SI units."""
+"""Free-electron numbers for the electron reels, in SI units."""
 
 import numpy as np
 
@@ -8,7 +8,10 @@ HBAR2_2M = 3.80998212  # hbar^2 / 2 m_e in eV Angstrom^2
 
 COPPER_DENSITY = 8.47e28  # free electrons per m^3, one per atom
 COPPER_GAMMA_MEASURED = 0.695  # mJ / (mol K^2)
+COPPER_RESISTIVITY = 1.725e-8  # ohm m, at 300 K
 ELEMENTARY_CHARGE = 1.602176634e-19  # C
+ELECTRON_MASS = 9.1093837e-31  # kg
+HBAR = 1.054571817e-34  # J s
 
 
 def hall_coefficient(density: float) -> float:
@@ -36,3 +39,18 @@ def sommerfeld_gamma(density: float) -> float:
     """Electronic heat capacity C = gamma T for free electrons, in mJ / (mol K^2)."""
     t_fermi = fermi_energy(density) / K_B
     return 1e3 * (np.pi**2 / 2) * R / t_fermi
+
+
+def relaxation_time(density: float, resistivity: float) -> float:
+    """Drude tau = m / (n e^2 rho), in s."""
+    return ELECTRON_MASS / (density * ELEMENTARY_CHARGE**2 * resistivity)
+
+
+def thermal_speed(kelvin: float) -> float:
+    """Classical root mean square speed of an electron, in m/s."""
+    return np.sqrt(3 * K_B * ELEMENTARY_CHARGE * kelvin / ELECTRON_MASS)
+
+
+def fermi_speed(density: float) -> float:
+    """v_F = hbar k_F / m, in m/s."""
+    return HBAR * fermi_wavevector(density) / ELECTRON_MASS

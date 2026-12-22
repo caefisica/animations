@@ -17,3 +17,12 @@ def test_drude_overshoots_the_measured_heat_capacity_sixtyfold():
     measured_at_300k = metals.COPPER_GAMMA_MEASURED * 1e-3 * 300
     ratio = metals.drude_heat_capacity() / measured_at_300k
     assert 55 < ratio < 65
+
+
+def test_copper_relaxation_time_and_mean_free_paths():
+    tau = metals.relaxation_time(metals.COPPER_DENSITY, metals.COPPER_RESISTIVITY)
+    classical = tau * metals.thermal_speed(300)
+    quantum = tau * metals.fermi_speed(metals.COPPER_DENSITY)
+    assert tau == pytest.approx(2.5e-14, rel=0.05)
+    assert classical == pytest.approx(2.8e-9, rel=0.05)
+    assert quantum == pytest.approx(39e-9, rel=0.05)

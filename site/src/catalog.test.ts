@@ -8,11 +8,11 @@ describe("catalog", () => {
   });
 
   it("finds an animation by slug", () => {
-    expect(findAnimation("drude")?.title).toContain("Drude");
+    expect(findAnimation("hall")?.title).toContain("Hall");
     expect(findAnimation("missing")).toBeUndefined();
   });
 
   it("builds media urls under the base path", () => {
-    expect(mediaUrl("drude.mp4", "/animations/")).toBe("/animations/media/drude.mp4");
+    expect(mediaUrl("hall.mp4", "/animations/")).toBe("/animations/media/hall.mp4");
   });
 });

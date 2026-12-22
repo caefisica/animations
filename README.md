@@ -1,8 +1,9 @@
 # animations
 
 Vertical physics reels. Each one is a 9:16 video. The attractor and pulsar
-reels are drawn with [PyVista](https://pyvista.org/), the argon reel with NumPy
-and the electron reels with [Manim](https://www.manim.community/).
+reels are drawn with [PyVista](https://pyvista.org/), the argon and
+electron gas reels with NumPy and the Hall reel with
+[Manim](https://www.manim.community/).
 [Typst](https://typst.app/) sets the text in all of them.
 
 ## Run
@@ -13,12 +14,13 @@ mise run setup
 mise run attractors lorenz --out reels   # one or more names
 mise run pulsar --out reels
 mise run argon --out reels             # add --stills 0 90 600 to look at single frames
-uv run manim render -r 540,960 --frame_rate 15 src/animations/scenes/drude.py DrudeGas   # preview
-uv run manim render -r 1080,1920 --frame_rate 30 src/animations/scenes/drude.py DrudeGas   # final
+mise run electron-gas --out reels      # takes --stills too
+uv run manim render -r 540,960 --frame_rate 15 src/animations/scenes/hall.py Hall   # preview
+uv run manim render -r 1080,1920 --frame_rate 30 src/animations/scenes/hall.py Hall   # final
 ```
 
-The attractor, pulsar and argon reels do not need Manim: `uv sync --no-group manim` is
-enough on a machine that cannot build it. They need `ffmpeg` on the path. The
+Only the Hall reel needs Manim: `uv sync --no-group manim` is enough for the
+others on a machine that cannot build it. They need `ffmpeg` on the path. The
 first argon render also runs the simulation, about 6 minutes, and keeps it in
 `argon_traj.npy` beside the video.
 
@@ -37,9 +39,11 @@ sheet it writes.
 | `src/animations/attractors/` | Their page, turning camera and lit tube |
 | `src/animations/pulsar*.py` | The binary pulsar: wave field, lit surface, page |
 | `src/animations/argon*.py` | Liquid argon: molecular dynamics, box of translucent balls, page and charts |
+| `src/animations/electron_gas*.py` | The electron gas, from Drude to Sommerfeld: solid balls and arrows, page and charts |
+| `src/animations/marks.py` | Curves, rules and circles as Typst code, and the easing of a beat |
 | `src/animations/typeset.py`, `video.py` | Typst page and encoder of the reels without Manim |
 | `src/animations/*_sim.py` | The systems and the numbers printed on screen |
-| `src/animations/theme.py` | Palette and layout of the electron reels: title, scene, formula, note |
+| `src/animations/theme.py` | Palette and layout of the Hall reel: title, scene, formula, note |
 | `src/animations/balls.py` | `BallCloud`, shaded spheres drawn as 2D circles |
 | `src/animations/scenes/` | One module per Manim animation |
 
@@ -56,6 +60,9 @@ sheet it writes.
   is a disc, so 864 translucent ones are painted back to front with no 3D
   engine. Its charts are flat curves, and Typst sets a whole page in 0.1 s, so
   it draws them again on every frame.
+- **A NumPy depth buffer for the electron gas.** Seen without perspective, its
+  balls, rods and cones have exact equations, so each pixel is solved with no
+  mesh. The dark outline is a slightly larger copy of each shape set behind it.
 - **No 3D engine in Manim.** Manim's Cairo 3D meshes each sphere and took about 2 s per
   frame for 64 spheres. Its OpenGL renderer fails on Typst text
   (`set_stroke() got an unexpected keyword argument 'family'`, manim 0.22.1).

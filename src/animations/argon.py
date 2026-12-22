@@ -1,9 +1,7 @@
 """Render the liquid argon reel: `python -m animations.argon [--out DIR]`."""
 
 import argparse
-import os
 from collections.abc import Iterator
-from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
 
@@ -13,9 +11,10 @@ from PIL import Image
 from animations import argon_sim as sim
 from animations import argon_view as view
 from animations import palette, typeset
+from animations.marks import area, band, circle, curve, faded, rule, shown, smooth
 from animations.palette import comma
 from animations.typeset import line
-from animations.video import FPS, encode
+from animations.video import FPS, encode, paint_all
 
 FRAMES = 800
 RUN_FRAMES = 3 * FRAMES  # a longer run steadies the averages of the second chart
@@ -33,7 +32,6 @@ HIST_BASE, HIST_UNIT = 1394, 198
 ALPHA_ZERO, ALPHA_UNIT, ALPHA_BASE, ALPHA_TOP = 1636, 1044, 1649.5, 1488
 DECADE = 263.7
 
-RAMP = 0.5  # seconds a text takes to come or go
 CAPTIONS = [  # seconds, with both ramps inside
     (0.8, 5.2, "cada bola es un átomo de argón, y se mueve como se movió de verdad"),
     (5.5, 10.2, "el rojo es uno cualquiera; detrás lleva su camino"),
@@ -42,49 +40,6 @@ CAPTIONS = [  # seconds, with both ramps inside
 PEAK_NOTE = (0.6, 7.3)
 RETURN_NOTE = 19.3
 FADE_FRAMES = 18
-
-
-def smooth(x: float) -> float:
-    x = min(max(x, 0), 1)
-    return x * x * (3 - 2 * x)
-
-
-def shown(second: float, start: float, stop: float = np.inf) -> float:
-    return smooth(min(second - start, stop - second) / RAMP)
-
-
-def faded(color: str, opacity: float) -> str:
-    return f"{color}{round(255 * opacity):02X}"
-
-
-def curve(points: np.ndarray, color: str, width: float, dash: str = '"solid"') -> str:
-    steps = ", ".join(f"curve.line(({x:.2f}pt, {y:.2f}pt))" for x, y in points[1:])
-    x, y = points[0]
-    return (
-        f'#place(top + left, curve(stroke: (paint: rgb("{color}"), thickness: {width}pt, '
-        f'join: "round", dash: {dash}), curve.move(({x:.2f}pt, {y:.2f}pt)), {steps}))\n'
-    )
-
-
-def area(points: np.ndarray, color: str) -> str:
-    corners = ", ".join(f"({x:.2f}pt, {y:.2f}pt)" for x, y in points)
-    return f'#place(top + left, polygon(fill: rgb("{color}"), {corners}))\n'
-
-
-def rule(x0: float, y0: float, x1: float, y1: float, color: str) -> str:
-    return curve(np.array([(x0, y0), (x1, y1)]), color, 1.6)
-
-
-def circle(at: np.ndarray, radius: float, style: str) -> str:
-    x, y = at - radius
-    return f"#place(top + left, dx: {x:.2f}pt, dy: {y:.2f}pt, circle(radius: {radius}pt, {style}))\n"
-
-
-def band(x0: float, y0: float, x1: float, y1: float, opacity: float) -> str:
-    return (
-        f"#place(top + left, dx: {x0}pt, dy: {y0}pt, rect(width: {x1 - x0}pt, "
-        f'height: {y1 - y0}pt, fill: rgb("{faded(palette.PAPER, opacity)}")))\n'
-    )
 
 
 def histogram_points(s: np.ndarray, density: np.ndarray) -> np.ndarray:
@@ -204,8 +159,8 @@ def render(
             + histogram(path, frame)
             + straying(ps, alpha, frame)
             + credits_line()
-        ).astype(float)
-        page += ink[..., 3:] / 255 * (ink[..., :3] - page)
+        )
+        typeset.stamp(page, ink)
         gone = smooth((frame - (FRAMES - 1 - FADE_FRAMES)) / FADE_FRAMES)
         page += gone * (paper - page)
         images.append(np.rint(page).astype(np.uint8))
@@ -216,12 +171,7 @@ def reel(path: np.ndarray, frames: range) -> Iterator[np.ndarray]:
     lags = sim.lag_grid(FRAMES)
     alpha = sim.non_gaussian(path, lags)
     ps = lags * sim.FRAME_PS
-    chunks = [frames[i : i + CHUNK] for i in range(0, len(frames), CHUNK)]
-    paint = partial(render, path[:FRAMES], ps, alpha)
-    workers = max(os.cpu_count() // 2, 1)
-    with ProcessPoolExecutor(workers) as pool:
-        for images in pool.map(paint, chunks, buffersize=workers):
-            yield from images
+    return paint_all(partial(render, path[:FRAMES], ps, alpha), frames, CHUNK)
 
 
 def main() -> None:
