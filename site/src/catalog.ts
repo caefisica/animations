@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "bravais",
+    title: "Redes de Bravais y red recíproca",
+    topic: "Física del estado sólido",
+    summary:
+      "Solo hay 14 redes en tres dimensiones, repartidas en 7 sistemas. Cada una tiene su red recíproca, y la difracción la muestra. Al sumar una base salen el NaCl, el silicio y el magnesio; en el silicio la base apaga la reflexión 200.",
+    video: "bravais.mp4",
+    poster: "bravais.png",
+    seconds: 45,
+  },
+  {
     slug: "periodic",
     title: "El electrón en un potencial periódico",
     topic: "Física del estado sólido",
