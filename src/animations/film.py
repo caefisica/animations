@@ -88,12 +88,17 @@ def axes(
     if x_title:
         marks.append(level(base + 78, 36, INK, f"*{x_title}*", x=(left + right) / 2))
     if y_title:
-        marks.append(
-            f"#place(top + left, dx: {title_at[0] - 600}pt, dy: {title_at[1] - 600}pt, box(width: 1200pt, "
-            "height: 1200pt, align(center + horizon, rotate(-90deg, "
-            f'text(size: 36pt, fill: rgb("{INK}"))[*{y_title}*]))))\n'
-        )
+        marks.append(vertical(title_at, 36, f"*{y_title}*"))
     return "".join(marks)
+
+
+def vertical(at: tuple[float, float], size: float, text: str) -> str:
+    """Words that read upwards, centred on a point of the page."""
+    return (
+        f"#place(top + left, dx: {at[0] - 600}pt, dy: {at[1] - 600}pt, box(width: 1200pt, "
+        "height: 1200pt, align(center + horizon, rotate(-90deg, "
+        f'text(size: {size}pt, fill: rgb("{INK}"))[{text}]))))\n'
+    )
 
 
 def dashed(start: Sequence[float], stop: Sequence[float], color: str = INK) -> str:
