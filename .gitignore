@@ -1,4 +1,6 @@
 .venv/
 /media/
+/site/.light/
+/site/public/media/light/
 references/
 __pycache__/

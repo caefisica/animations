@@ -117,3 +117,8 @@ bun run typecheck && bun run test && bun run build
 
 Add an animation by putting `<slug>.mp4` and `<slug>.png` in `site/public/media/`
 and a row in `site/src/catalog.ts`.
+
+The deploy also publishes a light copy of each one, 720 pixels wide, for other
+pages to embed: `media/light/<slug>.mp4` and its poster
+`media/light/<slug>.webp`. `bun run light` makes them with ffmpeg; git ignores
+them.
