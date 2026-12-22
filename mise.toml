@@ -170,6 +170,14 @@ run = "uv run python -m animations.hysteresis_sim"
 description = "Render the hysteresis reel"
 run = "uv run python -m animations.hysteresis"
 
+[tasks.graphene-data]
+description = "Fetch and reduce the published bands of graphene on boron carbides"
+run = "uv run python -m animations.graphene_data"
+
+[tasks.graphene]
+description = "Render the graphene reel"
+run = "uv run python -m animations.graphene"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

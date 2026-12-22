@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "graphene",
+    title: "La brecha que el grafeno no tiene",
+    topic: "Física del estado sólido",
+    summary:
+      "El grafeno no tiene brecha, pero un cálculo publicado muestra 22,6 meV. La causa es un redondeo: el camino pasa por 0,333 y no por 1/3, así que no toca el punto donde se unen las bandas. Con esa corrección, la brecha del grafeno sobre BC₃ baja de 59,9 a 58,9 meV y sobre B₄C₃, de 21,5 a 17,9 meV. Datos de Nanomaterials 14, 1659 (2024).",
+    video: "graphene.mp4",
+    poster: "graphene.png",
+    seconds: 30,
+  },
+  {
     slug: "hysteresis",
     title: "Un imán que se resiste a girar",
     topic: "Física del estado sólido",
