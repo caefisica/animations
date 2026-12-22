@@ -194,6 +194,14 @@ run = "uv run python -m animations.graphene_data"
 description = "Render the graphene reel"
 run = "uv run python -m animations.graphene"
 
+[tasks.alanine-data]
+description = "Map the energy of alanine dipeptide over two torsions and run it at 300 K"
+run = "uv run --group md python -m animations.alanine_sim"
+
+[tasks.alanine]
+description = "Render the alanine dipeptide reel"
+run = "uv run python -m animations.alanine"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

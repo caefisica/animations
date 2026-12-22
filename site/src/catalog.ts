@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "alanine",
+    title: "Superficie de energía potencial",
+    topic: "Física estadística",
+    summary:
+      "El dipéptido de alanina gira sobre dos enlaces y su energía dibuja un relieve con tres valles. Pasar entre los dos más hondos cuesta 8,2 kJ/mol y ocurre a cada rato a 300 K. Llegar al tercero cuesta 36 kJ/mol, una travesía cada 345 ns, y por eso queda vacío en una corrida de 20 ns.",
+    video: "alanine.mp4",
+    poster: "alanine.png",
+    seconds: 30,
+  },
+  {
     slug: "ice-film",
     title: "Hielo creciendo",
     topic: "Física estadística",

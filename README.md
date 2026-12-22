@@ -53,6 +53,8 @@ mise run hysteresis-data               # the simulation, needed once before hyst
 mise run hysteresis --out reels        # takes --stills too
 mise run graphene-data                 # fetches 190 MB, needed once before graphene
 mise run graphene --out reels          # takes --stills too
+mise run alanine-data                  # about 5 minutes, needed once before alanine
+mise run alanine --out reels           # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -98,7 +100,7 @@ sheet it writes.
 | `src/animations/dft*.py` | Density functional theory: a Kohn-Sham solver for atoms, page and charts |
 | `src/animations/phonon*.py` | Phonons of a 2D argon crystal: molecular dynamics, the fits of their lines, page and charts |
 | `src/animations/cluster*.py` | One hundred argon atoms heated from a crystal to a gas: molecular dynamics and page |
-| `src/animations/fonts/` | Inter, the font of the cluster reel, with its licence |
+| `src/animations/fonts/` | Inter and a DejaVu Sans cut to the letters in use, with their licences |
 | `src/animations/packet*.py` | The free wave packet: its sum of waves, its two velocities, how it spreads, and the Airy packet |
 | `src/animations/cascade*.py` | The energy cascade: a vortex that breaks, solved from Navier-Stokes, its frames for Blender, the Sabra shell model, page and charts |
 | `src/animations/pinn*.py` | The physics-informed network: a pendulum learned from twelve points, with and without its equation, its frames for Blender, page and charts |
@@ -108,6 +110,7 @@ sheet it writes.
 | `src/animations/maghemite*.py` | A maghemite nanoparticle that loses its magnetism as it warms: Monte Carlo of its spins, page and charts |
 | `src/animations/hysteresis*.py` | The same particle in a field that turns around: spin dynamics at four sweep speeds, page and loops |
 | `src/animations/graphene*.py` | A false gap in graphene and the real ones on boron carbides: the [published bands](https://github.com/Photonico/Graphene-BC_20230622) (MIT) of [Nanomaterials 14, 1659](https://doi.org/10.3390/nano14201659), page and charts |
+| `src/animations/alanine*.py` | The energy of alanine dipeptide over its two torsions: relaxed scan, wells, passes and a run at 300 K, page and charts |
 | `src/animations/lab_page.py` | The page, texts and drawings shared by the reels about simulated matter |
 | `src/animations/orbital_view.py` | Translucent surfaces of atomic orbitals and densities |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |
