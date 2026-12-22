@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "tracer",
+    title: "Una bolita a la deriva en argón líquido",
+    topic: "Física estadística",
+    summary:
+      "Unos 3800 átomos de argón a 94,4 K empujan sin parar a una bolita casi dos veces más ancha que ellos. Ningún golpe la lleva lejos, pero la suma de todos la hace vagar al azar. La línea naranja es el camino que recorre en 96 ps, y la cámara la sigue.",
+    video: "tracer.mp4",
+    poster: "tracer.png",
+    seconds: 27,
+  },
+  {
     slug: "pinn",
     title: "Redes informadas por la física",
     topic: "Aprendizaje automático",
