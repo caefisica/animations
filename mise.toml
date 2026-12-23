@@ -278,6 +278,30 @@ run = "uv run --group proteins python -m animations.lipase_shots"
 description = "Render the cPLA2 reel"
 run = "uv run python -m animations.lipase"
 
+[tasks.c2-data]
+description = "Read the C2 domain in the 15 published cPLA2 runs: give it their folder"
+run = "uv run python -m animations.c2_data"
+
+[tasks.c2-shots]
+description = "Render the frames of the C2 reel with PyMOL"
+run = "uv run --group proteins python -m animations.c2_shots"
+
+[tasks.c2]
+description = "Render the reel on the C2 domain"
+run = "uv run python -m animations.c2"
+
+[tasks.modes-data]
+description = "Find the main motions in the 15 published cPLA2 runs: give it their folder"
+run = "uv run python -m animations.modes_data"
+
+[tasks.modes-shots]
+description = "Render the frames of the first mode with PyMOL"
+run = "uv run --group proteins python -m animations.modes_shots"
+
+[tasks.modes]
+description = "Render the reel on the first mode of cPLA2"
+run = "uv run python -m animations.modes"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

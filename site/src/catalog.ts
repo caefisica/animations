@@ -13,6 +13,28 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "modes",
+    title: "Un solo lazo lleva el modo 1",
+    topic: "Biofísica",
+    summary:
+      "El análisis de componentes principales separa los movimientos de la cPLA₂ en modos. El primero reúne el 26,4 % de la varianza, y casi todo está en un lazo de 46 residuos. Su distribución no es gaussiana: las 15 simulaciones se reparten entre varias posiciones del lazo.",
+    source: "Braza, Dennis y Amaro, J. Phys. Chem. Lett. 2025",
+    video: "modes.mp4",
+    poster: "modes.png",
+    seconds: 18,
+  },
+  {
+    slug: "c2",
+    title: "Estabilización del dominio C2 por Ca²⁺",
+    topic: "Biofísica",
+    summary:
+      "El dominio C2 ancla la cPLA₂ a la membrana. Con calcio y PIP₂ fluctúa un 37 % menos que en agua, porque se mece menos contra el resto de la proteína. La diferencia es de 2,1 σ con tres réplicas.",
+    source: "Braza, Dennis y Amaro, J. Phys. Chem. Lett. 2025",
+    video: "c2.mp4",
+    poster: "c2.png",
+    seconds: 18,
+  },
+  {
     slug: "lipase",
     title: "cPLA₂ en una membrana del retículo endoplasmático",
     topic: "Biofísica",
