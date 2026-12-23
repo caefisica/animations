@@ -55,6 +55,9 @@ mise run graphene-data                 # fetches 190 MB, needed once before grap
 mise run graphene --out reels          # takes --stills too
 mise run alanine-data                  # about 5 minutes, needed once before alanine
 mise run alanine --out reels           # takes --stills too
+mise run learner-data                  # about 13 minutes, after alanine-data
+mise run learner-shots                 # Blender frames, needed once before learner
+mise run learner --out reels           # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -71,7 +74,8 @@ command they take about 3 seconds each on an RTX 4070 Ti SUPER. `pinn-shots`
 renders 360 frames into `media/pinn-shots` and takes `--gpu` too. `tracer-shots`
 renders 800 frames into `media/tracer-shots`, about one second each with `--gpu`.
 `ice-shots` renders 960 frames into `media/ice-shots`: 106 seconds each on 8
-cores, 6 to 14 with `--gpu` on a card shared with other work.
+cores, 6 to 14 with `--gpu` on a card shared with other work. `learner-shots`
+renders 583 frames into `media/learner/shots`, about 3 seconds each with `--gpu`.
 
 `docs/process.md` holds the steps from brief to publish and the review
 checklist. After a render, run `mise run review path/to/video.mp4` and read the
@@ -111,6 +115,7 @@ sheet it writes.
 | `src/animations/hysteresis*.py` | The same particle in a field that turns around: spin dynamics at four sweep speeds, page and loops |
 | `src/animations/graphene*.py` | A false gap in graphene and the real ones on boron carbides: the [published bands](https://github.com/Photonico/Graphene-BC_20230622) (MIT) of [Nanomaterials 14, 1659](https://doi.org/10.3390/nano14201659), page and charts |
 | `src/animations/alanine*.py` | The energy of alanine dipeptide over its two torsions: relaxed scan, wells, passes and a run at 300 K, page and charts |
+| `src/animations/learner*.py` | Five neural networks that learn that energy from the run: where they fail, how they give it away and what 200 new shapes mend; frames for Blender, page and charts |
 | `src/animations/lab_page.py` | The page, texts and drawings shared by the reels about simulated matter |
 | `src/animations/orbital_view.py` | Translucent surfaces of atomic orbitals and densities |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |

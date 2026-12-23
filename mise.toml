@@ -202,6 +202,18 @@ run = "uv run --group md python -m animations.alanine_sim"
 description = "Render the alanine dipeptide reel"
 run = "uv run python -m animations.alanine"
 
+[tasks.learner-data]
+description = "Train five networks on the energies of a run of alanine dipeptide"
+run = "uv run --group learn python -m animations.learner_sim"
+
+[tasks.learner-shots]
+description = "Render the energy relief frames of the neural network reel with Blender"
+run = "blender -b --factory-startup -P src/animations/learner_shots.py --"
+
+[tasks.learner]
+description = "Render the neural network reel"
+run = "uv run python -m animations.learner"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

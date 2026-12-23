@@ -34,15 +34,21 @@ def scan() -> tuple[np.ndarray, np.ndarray, list[str]]:
 
 @lru_cache(maxsize=1)
 def spline() -> np.ndarray:
-    """Coefficients of the periodic cubic spline through the scan."""
-    energy, *_ = scan()
-    wave = 2 * np.pi * np.fft.fftfreq(len(energy))
+    return coefficients(scan()[0])
+
+
+def coefficients(level: np.ndarray) -> np.ndarray:
+    """Of the periodic cubic spline through the points of a map."""
+    wave = 2 * np.pi * np.fft.fftfreq(len(level))
     damp = (4 + 2 * np.cos(wave)) / 6
-    return np.fft.ifft2(np.fft.fft2(energy) / damp[:, None] / damp).real
+    return np.fft.ifft2(np.fft.fft2(level) / damp[:, None] / damp).real
 
 
-def energy(at: np.ndarray) -> np.ndarray:
-    """kJ/mol above the lowest point of the scan, at φ and ψ in degrees."""
+def energy(at: np.ndarray, table: np.ndarray | None = None) -> np.ndarray:
+    """kJ/mol above the lowest point of the scan, at φ and ψ in degrees.
+
+    `table` holds the coefficients of another map to read instead.
+    """
     place = (np.asarray(at, float) + 180) / STEP
     cell = np.floor(place).astype(int)
     t = place - cell
@@ -55,7 +61,7 @@ def energy(at: np.ndarray) -> np.ndarray:
         ]
     )
     weights /= 6
-    table = spline()
+    table = spline() if table is None else table
     count = len(table)
     total = 0
     for i in range(4):
