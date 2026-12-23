@@ -182,6 +182,18 @@ run = "uv run --group md python -m animations.salt_sim"
 description = "Render the dissolving salt reel"
 run = "uv run python -m animations.salt"
 
+[tasks.dppc-data]
+description = "Simulate a DPPC membrane that is cooled and heated"
+run = "uv run python -m animations.dppc_sim"
+
+[tasks.dppc-shots]
+description = "Render the DPPC membrane frames with Blender"
+run = "blender -b --factory-startup -P src/animations/dppc_shots.py --"
+
+[tasks.dppc]
+description = "Render the melting membrane reel"
+run = "uv run python -m animations.dppc"
+
 [tasks.tube-data]
 description = "Simulate water in carbon nanotubes"
 run = "uv run --group md python -m animations.tube_sim"
