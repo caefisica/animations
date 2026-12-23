@@ -151,6 +151,16 @@ export const catalog: Animation[] = [
     seconds: 30,
   },
   {
+    slug: "dppc",
+    title: "La membrana se derrite",
+    topic: "Física estadística",
+    summary:
+      "Una bicapa de 242 lípidos se enfría de 330 a 270 K y se calienta de vuelta. En frío las colas se estiran y cada lípido ocupa 0,460 nm² en lugar de 0,633. Se ordena a 289 K y se derrite a 321 K, porque en 250 ns no alcanza a seguir el cambio de temperatura.",
+    video: "dppc.mp4",
+    poster: "dppc.png",
+    seconds: 30,
+  },
+  {
     slug: "tube",
     title: "Agua dentro de un nanotubo",
     topic: "Física estadística",
