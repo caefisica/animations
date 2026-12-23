@@ -226,6 +226,58 @@ run = "blender -b --factory-startup -P src/animations/helix_shots.py --"
 description = "Render the RNA and DNA reel"
 run = "uv run python -m animations.helix"
 
+[tasks.exon-data]
+description = "Read the published nsp14 trajectory: give it the PSF and DCD files"
+run = "uv run python -m animations.exon_data"
+
+[tasks.exon-shots]
+description = "Render the frames of one nsp14 reel with PyMOL: catalysis or hinge"
+run = "uv run --group proteins python -m animations.exon_shots"
+
+[tasks.exon]
+description = "Render the nsp14 catalysis reel"
+run = "uv run python -m animations.exon"
+
+[tasks.hinge]
+description = "Render the nsp14 hinge reel"
+run = "uv run python -m animations.hinge"
+
+[tasks.protease-data]
+description = "Read the published main protease run: give it the folder 6LU7_dimer_2N3"
+run = "uv run python -m animations.protease_data"
+
+[tasks.protease-shots]
+description = "Render the frames of the main protease reel with PyMOL"
+run = "uv run --group proteins python -m animations.protease_shots"
+
+[tasks.protease]
+description = "Render the main protease reel"
+run = "uv run python -m animations.protease"
+
+[tasks.spike-data]
+description = "Read the published spike potentials: give it their folder"
+run = "uv run python -m animations.spike_data"
+
+[tasks.spike-shots]
+description = "Render the turning spike of one variant: wt, alpha, beta or delta"
+run = "uv run python -m animations.spike_shots"
+
+[tasks.spike]
+description = "Render the reel on the electric field of the spike"
+run = "uv run python -m animations.spike"
+
+[tasks.lipase-data]
+description = "Read the published cPLA2 run: give it the folder of one replica"
+run = "uv run python -m animations.lipase_data"
+
+[tasks.lipase-shots]
+description = "Render the frames of the cPLA2 reel with PyMOL"
+run = "uv run --group proteins python -m animations.lipase_shots"
+
+[tasks.lipase]
+description = "Render the cPLA2 reel"
+run = "uv run python -m animations.lipase"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"

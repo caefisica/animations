@@ -61,6 +61,20 @@ mise run learner --out reels           # takes --stills too
 mise run helix-data                    # fetches two crystal structures
 mise run helix-shots                   # Blender frames, needed once before helix
 mise run helix --out reels             # takes --stills too
+mise run exon-data TOP.psf RUN.dcd     # needed once before exon and hinge
+mise run exon-shots catalysis          # PyMOL frames, needed once before exon
+mise run exon --out reels              # takes --stills too
+mise run exon-shots hinge              # PyMOL frames, needed once before hinge
+mise run hinge --out reels             # takes --stills too
+mise run protease-data 6LU7_dimer_2N3  # needed once before protease-shots
+mise run protease-shots                # PyMOL frames, needed once before protease
+mise run protease --out reels          # takes --stills too
+mise run spike-data FOLDER             # needed once before spike-shots
+mise run spike-shots wt                # also alpha, beta and delta, before spike
+mise run spike --out reels             # takes --stills too
+mise run lipase-data FOLDER            # needed once before lipase-shots
+mise run lipase-shots                  # PyMOL frames, needed once before lipase
+mise run lipase --out reels            # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -81,6 +95,14 @@ cores, 6 to 14 with `--gpu` on a card shared with other work. `learner-shots`
 renders 583 frames into `media/learner/shots`, about 3 seconds each with `--gpu`.
 `helix-shots` renders 300 frames into `media/helix-shots`, about 10 seconds
 each on 8 cores.
+
+`exon-data` reads two files of the
+[Amaro Lab data sets](https://amarolab.ucsd.edu/data.php), unpacked: the nsp14
+topology with segment names and the NAMD trajectory (2.7 GB to download).
+`exon-shots` renders 750 or 840 frames into `media/exon`. `protease-data`,
+`spike-data` and `lipase-data` read three more archives of that page, each named
+at the top of its module. `lipase-data` takes the first replica of
+`05_withCal_withPIP2`.
 
 `docs/process.md` holds the steps from brief to publish and the review
 checklist. After a render, run `mise run review path/to/video.mp4` and read the
@@ -122,6 +144,11 @@ sheet it writes.
 | `src/animations/alanine*.py` | The energy of alanine dipeptide over its two torsions: relaxed scan, wells, passes and a run at 300 K, page and charts |
 | `src/animations/learner*.py` | Five neural networks that learn that energy from the run: where they fail, how they give it away and what 200 new shapes mend; frames for Blender, page and charts |
 | `src/animations/helix*.py` | A hybrid of RNA and DNA beside a DNA duplex, from the crystal structures [1FIX](https://www.rcsb.org/structure/1FIX) and [1D23](https://www.rcsb.org/structure/1D23): frames for Blender and page |
+| `src/animations/exon*.py`, `src/animations/hinge.py` | The enzyme that corrects the RNA of SARS-CoV-2, from the simulations of [Moeller et al.](https://doi.org/10.1073/pnas.2106379119): how it cuts and how it bends; frames for PyMOL, pages and charts |
+| `src/animations/protease*.py` | The main protease of SARS-CoV-2 with an inhibitor for 200 ns, from the run of [Sztain et al.](https://doi.org/10.1021/acs.jcim.1c00140): reader, frames for PyMOL and page |
+| `src/animations/spike*.py` | The electric potential on the spike of SARS-CoV-2 and three variants, from the grids of [Kim et al.](https://doi.org/10.1021/acscentsci.1c01080): surface, frames and page |
+| `src/animations/lipase*.py` | Cytosolic phospholipase A2 under a membrane for 500 ns, from the run of [Braza et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12183713): reader, frames for PyMOL and page |
+| `src/animations/raytrace.py` | Ray traced pictures of molecules with PyMOL, placed on the page |
 | `src/animations/lab_page.py` | The page, texts and drawings shared by the reels about simulated matter |
 | `src/animations/orbital_view.py` | Translucent surfaces of atomic orbitals and densities |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |
