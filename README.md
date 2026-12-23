@@ -58,6 +58,9 @@ mise run alanine --out reels           # takes --stills too
 mise run learner-data                  # about 13 minutes, after alanine-data
 mise run learner-shots                 # Blender frames, needed once before learner
 mise run learner --out reels           # takes --stills too
+mise run helix-data                    # fetches two crystal structures
+mise run helix-shots                   # Blender frames, needed once before helix
+mise run helix --out reels             # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -76,6 +79,8 @@ renders 800 frames into `media/tracer-shots`, about one second each with `--gpu`
 `ice-shots` renders 960 frames into `media/ice-shots`: 106 seconds each on 8
 cores, 6 to 14 with `--gpu` on a card shared with other work. `learner-shots`
 renders 583 frames into `media/learner/shots`, about 3 seconds each with `--gpu`.
+`helix-shots` renders 300 frames into `media/helix-shots`, about 10 seconds
+each on 8 cores.
 
 `docs/process.md` holds the steps from brief to publish and the review
 checklist. After a render, run `mise run review path/to/video.mp4` and read the
@@ -116,6 +121,7 @@ sheet it writes.
 | `src/animations/graphene*.py` | A false gap in graphene and the real ones on boron carbides: the [published bands](https://github.com/Photonico/Graphene-BC_20230622) (MIT) of [Nanomaterials 14, 1659](https://doi.org/10.3390/nano14201659), page and charts |
 | `src/animations/alanine*.py` | The energy of alanine dipeptide over its two torsions: relaxed scan, wells, passes and a run at 300 K, page and charts |
 | `src/animations/learner*.py` | Five neural networks that learn that energy from the run: where they fail, how they give it away and what 200 new shapes mend; frames for Blender, page and charts |
+| `src/animations/helix*.py` | A hybrid of RNA and DNA beside a DNA duplex, from the crystal structures [1FIX](https://www.rcsb.org/structure/1FIX) and [1D23](https://www.rcsb.org/structure/1D23): frames for Blender and page |
 | `src/animations/lab_page.py` | The page, texts and drawings shared by the reels about simulated matter |
 | `src/animations/orbital_view.py` | Translucent surfaces of atomic orbitals and densities |
 | `src/animations/cloud.py` | Translucent surface of an orbital shared by two atoms |

@@ -13,6 +13,17 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "helix",
+    title: "Híbrido de ARN y ADN",
+    topic: "Biofísica",
+    summary:
+      "Una hebra de ARN unida a una de ADN gira junto a un dúplex de ADN. Las esferas verdes son el oxígeno que el azúcar del ARN tiene de más. Con él la hélice se acorta y sus pares de bases se inclinan. Son dos estructuras medidas con rayos X, de diez pares cada una.",
+    source: "Horton y Finzel, 1996 (1FIX) · Grzeskowiak et al., 1991 (1D23)",
+    video: "helix.mp4",
+    poster: "helix.png",
+    seconds: 10,
+  },
+  {
     slug: "learner",
     title: "Qué aprende una red neuronal",
     topic: "Física estadística",

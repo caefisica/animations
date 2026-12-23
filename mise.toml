@@ -214,6 +214,18 @@ run = "blender -b --factory-startup -P src/animations/learner_shots.py --"
 description = "Render the neural network reel"
 run = "uv run python -m animations.learner"
 
+[tasks.helix-data]
+description = "Fetch the crystal structures of the RNA and DNA reel"
+run = "uv run python -m animations.helix_data"
+
+[tasks.helix-shots]
+description = "Render the helix frames with Blender"
+run = "blender -b --factory-startup -P src/animations/helix_shots.py --"
+
+[tasks.helix]
+description = "Render the RNA and DNA reel"
+run = "uv run python -m animations.helix"
+
 [tasks.review]
 description = "Write a contact sheet for a rendered video and report still stretches"
 run = "uv run python -m animations.review"
