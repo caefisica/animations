@@ -174,6 +174,22 @@ run = "blender -b --factory-startup -P src/animations/ice_shots.py --"
 description = "Render the reel of ice growing up close"
 run = "uv run python -m animations.ice_film"
 
+[tasks.salt-data]
+description = "Simulate a crystal of salt that dissolves in water"
+run = "uv run --group md python -m animations.salt_sim"
+
+[tasks.salt]
+description = "Render the dissolving salt reel"
+run = "uv run python -m animations.salt"
+
+[tasks.tube-data]
+description = "Simulate water in carbon nanotubes"
+run = "uv run --group md python -m animations.tube_sim"
+
+[tasks.tube]
+description = "Render the reel on water in nanotubes"
+run = "uv run python -m animations.tube"
+
 [tasks.maghemite-data]
 description = "Simulate the spins of a maghemite nanoparticle at 141 temperatures"
 run = "uv run python -m animations.maghemite_sim particle"
