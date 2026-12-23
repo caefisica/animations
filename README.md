@@ -75,6 +75,12 @@ mise run spike --out reels             # takes --stills too
 mise run lipase-data FOLDER            # needed once before lipase-shots
 mise run lipase-shots                  # PyMOL frames, needed once before lipase
 mise run lipase --out reels            # takes --stills too
+mise run c2-data FOLDER                # needed once before c2-shots
+mise run c2-shots                      # PyMOL frames, needed once before c2
+mise run c2 --out reels                # takes --stills too
+mise run modes-data FOLDER             # needed once before modes-shots
+mise run modes-shots                   # PyMOL frames, needed once before modes
+mise run modes --out reels             # takes --stills too
 ```
 
 They need `ffmpeg` on the path. The first argon render also runs the
@@ -102,7 +108,7 @@ topology with segment names and the NAMD trajectory (2.7 GB to download).
 `exon-shots` renders 750 or 840 frames into `media/exon`. `protease-data`,
 `spike-data` and `lipase-data` read three more archives of that page, each named
 at the top of its module. `lipase-data` takes the first replica of
-`05_withCal_withPIP2`.
+`05_withCal_withPIP2`; `c2-data` and `modes-data` take the whole archive.
 
 `docs/process.md` holds the steps from brief to publish and the review
 checklist. After a render, run `mise run review path/to/video.mp4` and read the
@@ -131,7 +137,7 @@ sheet it writes.
 | `src/animations/dft*.py` | Density functional theory: a Kohn-Sham solver for atoms, page and charts |
 | `src/animations/phonon*.py` | Phonons of a 2D argon crystal: molecular dynamics, the fits of their lines, page and charts |
 | `src/animations/cluster*.py` | One hundred argon atoms heated from a crystal to a gas: molecular dynamics and page |
-| `src/animations/fonts/` | Inter and a DejaVu Sans cut to the letters in use, with their licences |
+| `src/animations/fonts/` | Inter, New Computer Modern Sans and a DejaVu Sans cut to the letters in use, with their licences |
 | `src/animations/packet*.py` | The free wave packet: its sum of waves, its two velocities, how it spreads, and the Airy packet |
 | `src/animations/cascade*.py` | The energy cascade: a vortex that breaks, solved from Navier-Stokes, its frames for Blender, the Sabra shell model, page and charts |
 | `src/animations/pinn*.py` | The physics-informed network: a pendulum learned from twelve points, with and without its equation, its frames for Blender, page and charts |
@@ -148,6 +154,8 @@ sheet it writes.
 | `src/animations/protease*.py` | The main protease of SARS-CoV-2 with an inhibitor for 200 ns, from the run of [Sztain et al.](https://doi.org/10.1021/acs.jcim.1c00140): reader, frames for PyMOL and page |
 | `src/animations/spike*.py` | The electric potential on the spike of SARS-CoV-2 and three variants, from the grids of [Kim et al.](https://doi.org/10.1021/acscentsci.1c01080): surface, frames and page |
 | `src/animations/lipase*.py` | Cytosolic phospholipase A2 under a membrane for 500 ns, from the run of [Braza et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12183713): reader, frames for PyMOL and page |
+| `src/animations/c2*.py` | The C2 domain of phospholipase A2 in five conditions, from the 15 runs of the same authors: RMSF over replicas, frames for PyMOL and page |
+| `src/animations/modes*.py` | The first mode of phospholipase A2: principal components of the same 15 runs, frames for PyMOL and page |
 | `src/animations/raytrace.py` | Ray traced pictures of molecules with PyMOL, placed on the page |
 | `src/animations/lab_page.py` | The page, texts and drawings shared by the reels about simulated matter |
 | `src/animations/orbital_view.py` | Translucent surfaces of atomic orbitals and densities |
