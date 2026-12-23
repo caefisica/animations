@@ -151,6 +151,16 @@ export const catalog: Animation[] = [
     seconds: 30,
   },
   {
+    slug: "salt-film",
+    title: "La sal se disuelve",
+    topic: "Física estadística",
+    summary:
+      "El cristal de 216 iones visto de cerca durante 6 ns en agua a 300 K. Los iones se sueltan de uno en uno desde la superficie y se alejan entre las moléculas de agua, mientras el cubo pierde sus esquinas y se redondea.",
+    video: "salt-film.mp4",
+    poster: "salt-film.png",
+    seconds: 10,
+  },
+  {
     slug: "dppc",
     title: "La membrana se derrite",
     topic: "Física estadística",
@@ -158,6 +168,36 @@ export const catalog: Animation[] = [
       "Una bicapa de 242 lípidos se enfría de 330 a 270 K y se calienta de vuelta. En frío las colas se estiran y cada lípido ocupa 0,460 nm² en lugar de 0,633. Se ordena a 289 K y se derrite a 321 K, porque en 250 ns no alcanza a seguir el cambio de temperatura.",
     video: "dppc.mp4",
     poster: "dppc.png",
+    seconds: 30,
+  },
+  {
+    slug: "trpcage",
+    title: "Desplegamiento térmico de una proteína",
+    topic: "Biofísica",
+    summary:
+      "La proteína Trp-cage a 300 K junto a la misma a la que se le sube la temperatura a 500 K. La que se calienta aguanta 2,3 ns y luego se despliega: su parte en hélice baja de 50 a 1 % y sus puentes de hidrógeno de 7,4 a 1,9.",
+    video: "trpcage.mp4",
+    poster: "trpcage.png",
+    seconds: 30,
+  },
+  {
+    slug: "surface",
+    title: "El agua tira hacia dentro",
+    topic: "Física estadística",
+    summary:
+      "Una placa de 2165 moléculas de agua con vacío arriba y abajo. La diferencia entre las presiones da la tensión superficial: 68,1 mN/m con TIP4P/2005 a 300 K, contra 71,7 del agua real. Entre cinco modelos de agua va de 50,6 a 76,0, y al calentar hasta 550 K cae a 19,5.",
+    video: "surface.mp4",
+    poster: "surface.png",
+    seconds: 36,
+  },
+  {
+    slug: "drop",
+    title: "Una gota sobre grafito",
+    topic: "Física estadística",
+    summary:
+      "Una gota de 2201 moléculas de agua sobre tres láminas de grafito. El círculo ajustado a su perfil toca la pared a 84°. Si la pared atrae menos, el ángulo sube a 124°; si atrae más, la gota se extiende hasta volverse una película.",
+    video: "drop.mp4",
+    poster: "drop.png",
     seconds: 30,
   },
   {

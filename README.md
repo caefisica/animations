@@ -50,9 +50,19 @@ mise run ice-shots                     # water frames, needed once before ice-fi
 mise run ice-film --out reels          # takes --stills too
 mise run salt-data                     # the simulation, needed once before salt
 mise run salt --out reels              # takes --stills too
+mise run salt-data --film              # another run, needed once before salt-shots
+mise run salt-shots                    # Blender frames, needed once before salt-film
+mise run salt-film --out reels         # takes --stills too
 mise run dppc-data --forcefield FOLDER # needs GROMACS, once before dppc-shots
 mise run dppc-shots                    # Blender frames, needed once before dppc
 mise run dppc --out reels              # takes --stills too
+mise run trpcage-data --pdb 1L2Y.pdb   # needs GROMACS, once before trpcage-shots
+mise run trpcage-shots                 # PyMOL frames, needed once before trpcage
+mise run trpcage --out reels           # takes --stills too
+mise run surface-data                  # eleven runs on a GPU, once before surface
+mise run surface --out reels           # takes --stills too
+mise run drop-data                     # six runs on a GPU, needed once before drop
+mise run drop --out reels              # takes --stills too
 mise run tube-data                     # six simulations, needed once before tube
 mise run tube --out reels              # takes --stills too
 mise run maghemite-data                # the simulation, needed once before maghemite
@@ -151,9 +161,12 @@ sheet it writes.
 | `src/animations/pinn*.py` | The physics-informed network: a pendulum learned from twelve points, with and without its equation, its frames for Blender, page and charts |
 | `src/animations/tracer*.py` | A copper ball adrift in a thin layer of liquid argon: molecular dynamics, frames for Blender, page |
 | `src/animations/ice*.py` | Ice growing into supercooled water: molecular dynamics, the test that tells ice from liquid, a page on its speed at four temperatures, and a second reel with frames for Blender |
+| `src/animations/surface*.py` | The surface tension of water: slabs in five water models and from 250 to 550 K, density, pressure, page and charts |
+| `src/animations/drop*.py` | A drop of water on graphite: its contact angle as the wall attracts more, page and charts |
 | `src/animations/water.py` | Rigid water models for OpenMM |
-| `src/animations/salt*.py` | A crystal of salt that dissolves: molecular dynamics, when each ion leaves, page and charts |
+| `src/animations/salt*.py` | A crystal of salt that dissolves: molecular dynamics, when each ion leaves, page and charts, and a second reel with frames for Blender |
 | `src/animations/dppc*.py` | A membrane of DPPC that freezes and melts in [Martini 3](https://github.com/marrink-lab/martini-forcefields): molecular dynamics, its area and heat capacity, frames for Blender, page and charts |
+| `src/animations/trpcage*.py` | A small protein, [1L2Y](https://www.rcsb.org/structure/1L2Y), at 300 K and after a jump to 500 K: molecular dynamics, its folds and bonds, frames for PyMOL, page and charts |
 | `src/animations/gromacs.py` | Runs of GROMACS, their paths and energies as arrays |
 | `src/animations/tube*.py` | Water in carbon nanotubes: a sheet that rolls up, molecular dynamics, how the row turns over and empties, page and charts |
 | `src/animations/maghemite*.py` | A maghemite nanoparticle that loses its magnetism as it warms: Monte Carlo of its spins, page and charts |
