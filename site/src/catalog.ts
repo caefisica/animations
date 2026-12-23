@@ -13,6 +13,61 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "lipase",
+    title: "cPLA₂ en una membrana del retículo endoplasmático",
+    topic: "Biofísica",
+    summary:
+      "La fosfolipasa A₂ citosólica se apoya en la membrana con su dominio C2, que sujeta dos iones de calcio. Una simulación publicada la sigue durante 500 ns: el cuerpo de la proteína gira mientras el dominio C2 sigue junto a la membrana.",
+    source: "Braza, Dennis y Amaro, J. Phys. Chem. Lett. 2025",
+    video: "lipase.mp4",
+    poster: "lipase.png",
+    seconds: 17,
+  },
+  {
+    slug: "spike",
+    title: "El campo eléctrico de la espiga del SARS-CoV-2",
+    topic: "Biofísica",
+    summary:
+      "El potencial eléctrico en la superficie de la espiga: rojo donde es negativo y azul donde es positivo. La carga neta pasa de −39 e en el virus original a −24 e en la variante Delta.",
+    source: "Kim et al., ACS Cent. Sci. 2022",
+    video: "spike.mp4",
+    poster: "spike.png",
+    seconds: 30,
+  },
+  {
+    slug: "protease",
+    title: "La proteasa principal del SARS-CoV-2 y su inhibidor",
+    topic: "Biofísica",
+    summary:
+      "La proteasa principal corta las proteínas del virus. El inhibidor N3 ocupa el sitio donde ocurre el corte. Una simulación publicada sigue a los dos durante 200 ns, con el inhibidor sin enlace químico a la proteína.",
+    source: "Sztain, Amaro y McCammon, J. Chem. Inf. Model. 2021",
+    video: "protease.mp4",
+    poster: "protease.png",
+    seconds: 17,
+  },
+  {
+    slug: "exon",
+    title: "Cómo corrige su ARN el SARS-CoV-2",
+    topic: "Biofísica",
+    summary:
+      "La proteína nsp14 retira los nucleótidos erróneos del ARN del virus. Dos iones de magnesio sostienen el enlace que se corta. En tres simulaciones publicadas, la distancia entre un ion y ese enlace casi no cambia: 3,32 Å.",
+    source: "Moeller et al., PNAS 2022 · Riccio et al., J. Biol. Chem. 2022",
+    video: "exon.mp4",
+    poster: "exon.png",
+    seconds: 25,
+  },
+  {
+    slug: "hinge",
+    title: "La bisagra de nsp14",
+    topic: "Biofísica",
+    summary:
+      "La proteína nsp14 del SARS-CoV-2 tiene dos partes unidas por una bisagra. Con una parte fija, la otra oscila entera y el ángulo entre ellas va de 115° a 150°. El sitio que corta el ARN apenas se mueve.",
+    source: "Moeller et al., PNAS 2022",
+    video: "hinge.mp4",
+    poster: "hinge.png",
+    seconds: 28,
+  },
+  {
     slug: "helix",
     title: "Híbrido de ARN y ADN",
     topic: "Biofísica",

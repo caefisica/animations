@@ -19,6 +19,9 @@ md = [
     "openmm>=8.6.1",
 ]
 learn = [{ include-group = "md" }, "torch>=2.9"]
+proteins = [
+    "pymol-open-source>=3.2.0a0.post5918",
+]
 
 [build-system]
 requires = ["hatchling"]

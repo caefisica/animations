@@ -31,6 +31,9 @@ learn = [
 md = [
     { name = "openmm" },
 ]
+proteins = [
+    { name = "pymol-open-source" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -52,6 +55,7 @@ learn = [
     { name = "torch", specifier = ">=2.9" },
 ]
 md = [{ name = "openmm", specifier = ">=8.6.1" }]
+proteins = [{ name = "pymol-open-source", specifier = ">=3.2.0a0.post5918" }]
 
 [[package]]
 name = "attrs"
@@ -1268,6 +1272,25 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c", size = 5005329, upload-time = "2026-08-17T08:02:48.824Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9", size = 1250147, upload-time = "2026-08-17T08:02:44.912Z" },
+]
+
+[[package]]
+name = "pymol-open-source"
+version = "3.2.0a0.post5918"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/40/0d/d3482010166408ecaecc7f2c7a31530d9393a5b5c6c864954bf20a30bb72/pymol_open_source-3.2.0a0.post5918-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:88c5eea0359a11f4a8ed55289791ef027465c2cfaafa10f7bfebb027e1092172", size = 18380056, upload-time = "2026-12-22T13:59:32.774Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/98/f32dec7927a401c93a7d80a08cb4f6a0305ef467261139c6c7ea26de9bf7/pymol_open_source-3.2.0a0.post5918-cp312-cp312-manylinux_2_35_x86_64.whl", hash = "sha256:2d42fd9f2c2a5ba98b1fd58c47b53db80e9063b463b946df627b509fcd91ec84", size = 31746894, upload-time = "2026-12-22T13:59:34.9Z" },
+    { url = "https://files.pythonhosted.org/packages/32/aa/22f15f3e4aec87da97936bcecb0d9e53ba04991b8cd0765ac7f77ae7f07d/pymol_open_source-3.2.0a0.post5918-cp312-cp312-win_amd64.whl", hash = "sha256:89fa364ec7a6800a21294e11f042e0f14a8c60faae0cc82542cfd4cb80341d07", size = 30199825, upload-time = "2026-12-22T13:59:37.387Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/a3/ddbb9c8588f8895acea60d6f23a569653edec76a435772426a5a260e32b2/pymol_open_source-3.2.0a0.post5918-cp313-cp313-macosx_12_0_arm64.whl", hash = "sha256:c813233148f2a964d9ce7aa179e478958e32669552d3c7da8235e1cea863d622", size = 18380043, upload-time = "2026-12-22T13:59:39.783Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/71/e4046a6d22ada76791854aa5fdb9db106707228558aed3a94f98b33dbd3b/pymol_open_source-3.2.0a0.post5918-cp313-cp313-manylinux_2_35_x86_64.whl", hash = "sha256:c67bd2cd97b6511abd6225019b4d786366f2eb3134abf7080744bca19dfefa15", size = 31746966, upload-time = "2026-12-22T13:59:42.25Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/82/fa0ea435e05e82ebc1d093dab5e45a21f0b18f9a9570ad4bd084f58b6ed3/pymol_open_source-3.2.0a0.post5918-cp313-cp313-win_amd64.whl", hash = "sha256:6ed8fc966e7b6948bec7278b30c184ad81b273f51326129bc8ccc3fbdf4bc6ec", size = 30199979, upload-time = "2026-12-22T13:59:44.76Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/b6/6a1da0927997fe14d64de89b7126acc11ce4c6aa592985988e156ec47f50/pymol_open_source-3.2.0a0.post5918-cp314-cp314-macosx_12_0_arm64.whl", hash = "sha256:986371bff700e235bdb5d4db3f196f53601ce1eafc322dcebcbdfc2847867153", size = 16394122, upload-time = "2026-12-22T13:59:47.161Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/00/46e8e74bb46dcd7888304259f033510a3d75a699301cd2503f93bd9d3a9c/pymol_open_source-3.2.0a0.post5918-cp314-cp314-manylinux_2_35_x86_64.whl", hash = "sha256:723600222a47f683174407920167eda17c081e8fd2058c5458da45e23c7d07ee", size = 31746931, upload-time = "2026-12-22T13:59:49.703Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/98/a916f5aae17dc4f8a3c023b507513c13dff730d4994997769bf0f1d59fa5/pymol_open_source-3.2.0a0.post5918-cp314-cp314-win_amd64.whl", hash = "sha256:6be2a2f92752c911b3a3e7205dbbd9f7659afa028af1f78e8745231e3749b0dd", size = 30200559, upload-time = "2026-12-22T13:59:52.26Z" },
 ]
 
 [[package]]
