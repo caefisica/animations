@@ -50,6 +50,9 @@ mise run ice-shots                     # water frames, needed once before ice-fi
 mise run ice-film --out reels          # takes --stills too
 mise run salt-data                     # the simulation, needed once before salt
 mise run salt --out reels              # takes --stills too
+mise run dppc-data --forcefield FOLDER # needs GROMACS, once before dppc-shots
+mise run dppc-shots                    # Blender frames, needed once before dppc
+mise run dppc --out reels              # takes --stills too
 mise run tube-data                     # six simulations, needed once before tube
 mise run tube --out reels              # takes --stills too
 mise run maghemite-data                # the simulation, needed once before maghemite
@@ -150,6 +153,8 @@ sheet it writes.
 | `src/animations/ice*.py` | Ice growing into supercooled water: molecular dynamics, the test that tells ice from liquid, a page on its speed at four temperatures, and a second reel with frames for Blender |
 | `src/animations/water.py` | Rigid water models for OpenMM |
 | `src/animations/salt*.py` | A crystal of salt that dissolves: molecular dynamics, when each ion leaves, page and charts |
+| `src/animations/dppc*.py` | A membrane of DPPC that freezes and melts in [Martini 3](https://github.com/marrink-lab/martini-forcefields): molecular dynamics, its area and heat capacity, frames for Blender, page and charts |
+| `src/animations/gromacs.py` | Runs of GROMACS, their paths and energies as arrays |
 | `src/animations/tube*.py` | Water in carbon nanotubes: a sheet that rolls up, molecular dynamics, how the row turns over and empties, page and charts |
 | `src/animations/maghemite*.py` | A maghemite nanoparticle that loses its magnetism as it warms: Monte Carlo of its spins, page and charts |
 | `src/animations/hysteresis*.py` | The same particle in a field that turns around: spin dynamics at four sweep speeds, page and loops |
