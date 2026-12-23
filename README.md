@@ -43,8 +43,9 @@ mise run pinn --out reels              # takes --stills too
 mise run tracer-data                   # the simulation, needed once before tracer
 mise run tracer-shots                  # argon frames, needed once before tracer
 mise run tracer --out reels            # takes --stills too
-mise run ice-data --kelvin 250         # the simulation, needed once before ice-growth
-mise run ice-growth --runs 250         # needed once before ice-shots
+mise run ice-data                      # four simulations, needed once before ice-growth
+mise run ice-growth                    # needed once before ice and ice-shots
+mise run ice --out reels               # takes --stills too
 mise run ice-shots                     # water frames, needed once before ice-film
 mise run ice-film --out reels          # takes --stills too
 mise run maghemite-data                # the simulation, needed once before maghemite
@@ -142,7 +143,7 @@ sheet it writes.
 | `src/animations/cascade*.py` | The energy cascade: a vortex that breaks, solved from Navier-Stokes, its frames for Blender, the Sabra shell model, page and charts |
 | `src/animations/pinn*.py` | The physics-informed network: a pendulum learned from twelve points, with and without its equation, its frames for Blender, page and charts |
 | `src/animations/tracer*.py` | A copper ball adrift in a thin layer of liquid argon: molecular dynamics, frames for Blender, page |
-| `src/animations/ice*.py` | Ice growing into supercooled water: molecular dynamics, the test that tells ice from liquid, frames for Blender |
+| `src/animations/ice*.py` | Ice growing into supercooled water: molecular dynamics, the test that tells ice from liquid, a page on its speed at four temperatures, and a second reel with frames for Blender |
 | `src/animations/water.py` | Rigid water models for OpenMM |
 | `src/animations/maghemite*.py` | A maghemite nanoparticle that loses its magnetism as it warms: Monte Carlo of its spins, page and charts |
 | `src/animations/hysteresis*.py` | The same particle in a field that turns around: spin dynamics at four sweep speeds, page and loops |

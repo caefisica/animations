@@ -121,6 +121,16 @@ export const catalog: Animation[] = [
     seconds: 30,
   },
   {
+    slug: "ice",
+    title: "¿Qué tan rápido crece el hielo?",
+    topic: "Física estadística",
+    summary:
+      "Cada molécula de agua se une a cuatro vecinas y forma anillos de seis. Una simulación cuenta cuántas ya son hielo y mide la velocidad del frente a cuatro temperaturas. Más frío empuja más, pero también frena a las moléculas: entre 250 y 260 K el hielo crece a 0,7 Å/ns, y a 230 K, a 0,1.",
+    video: "ice.mp4",
+    poster: "ice.png",
+    seconds: 30,
+  },
+  {
     slug: "ice-film",
     title: "Hielo creciendo",
     topic: "Física estadística",

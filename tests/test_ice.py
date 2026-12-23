@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from animations.ice import lattice
 from animations.ice_growth import DENSITY, MOLECULES, SPACING, speed
 from animations.ice_order import CUBIC, HEXAGONAL, LIQUID, classify
 from animations.ice_sim import crystal
@@ -39,3 +40,9 @@ def test_speed_of_two_fronts():
     time = SPACING * np.arange(1001)
     ice = np.minimum(2400 + 2 * front / 10 * DENSITY * area * time, 0.95 * MOLECULES)
     assert speed(ice, area, DENSITY) == pytest.approx(front)
+
+
+def test_sketch_obeys_the_ice_rules():
+    sites, bonds, _ = lattice()
+    given, taken = (np.bincount(end, minlength=len(sites)) for end in bonds.T)
+    assert given.max() <= 2 and taken.max() <= 2
