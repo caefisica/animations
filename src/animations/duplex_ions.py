@@ -196,9 +196,7 @@ def touching() -> str:
     return (
         sheet.heading("K#super[+] a menos de 4#h(0.17em)Å de los 18 fosfatos")
         + sheet.pair(*both, 927, 41, RED, 70)
-        + sheet.note(
-            f"error por bloques de {block:.0f}#h(0.17em)ns", 991, 41
-        )
+        + sheet.note(f"error por bloques de {block:.0f}#h(0.17em)ns", 991, 41)
         + chart()
         + tag()
     )
