@@ -48,6 +48,10 @@ mise run ice-growth                    # needed once before ice and ice-shots
 mise run ice --out reels               # takes --stills too
 mise run ice-shots                     # water frames, needed once before ice-film
 mise run ice-film --out reels          # takes --stills too
+mise run salt-data                     # the simulation, needed once before salt
+mise run salt --out reels              # takes --stills too
+mise run tube-data                     # six simulations, needed once before tube
+mise run tube --out reels              # takes --stills too
 mise run maghemite-data                # the simulation, needed once before maghemite
 mise run maghemite --out reels         # takes --stills too
 mise run hysteresis-data               # the simulation, needed once before hysteresis
@@ -145,6 +149,8 @@ sheet it writes.
 | `src/animations/tracer*.py` | A copper ball adrift in a thin layer of liquid argon: molecular dynamics, frames for Blender, page |
 | `src/animations/ice*.py` | Ice growing into supercooled water: molecular dynamics, the test that tells ice from liquid, a page on its speed at four temperatures, and a second reel with frames for Blender |
 | `src/animations/water.py` | Rigid water models for OpenMM |
+| `src/animations/salt*.py` | A crystal of salt that dissolves: molecular dynamics, when each ion leaves, page and charts |
+| `src/animations/tube*.py` | Water in carbon nanotubes: a sheet that rolls up, molecular dynamics, how the row turns over and empties, page and charts |
 | `src/animations/maghemite*.py` | A maghemite nanoparticle that loses its magnetism as it warms: Monte Carlo of its spins, page and charts |
 | `src/animations/hysteresis*.py` | The same particle in a field that turns around: spin dynamics at four sweep speeds, page and loops |
 | `src/animations/graphene*.py` | A false gap in graphene and the real ones on boron carbides: the [published bands](https://github.com/Photonico/Graphene-BC_20230622) (MIT) of [Nanomaterials 14, 1659](https://doi.org/10.3390/nano14201659), page and charts |

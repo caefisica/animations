@@ -141,6 +141,26 @@ export const catalog: Animation[] = [
     seconds: 32,
   },
   {
+    slug: "salt",
+    title: "Cómo se disuelve la sal",
+    topic: "Física estadística",
+    summary:
+      "Un cristal de 216 iones se deshace en agua a 300 K. Un ion de una esquina tiene tres vecinos de carga opuesta y uno del interior tiene seis, así que las esquinas salen primero. En 20 ns se van todas las esquinas y aristas, un tercio de las caras y ningún ion del interior.",
+    video: "salt.mp4",
+    poster: "salt.png",
+    seconds: 30,
+  },
+  {
+    slug: "tube",
+    title: "Agua dentro de un nanotubo",
+    topic: "Física estadística",
+    summary:
+      "Una hoja de grafeno se enrolla en un tubo tan angosto que el agua entra en fila, una molécula detrás de otra. Todas apuntan hacia el mismo lado, hasta que la fila entera se da la vuelta. Si el carbono atrae menos al agua, el tubo pasa más tiempo vacío.",
+    video: "tube.mp4",
+    poster: "tube.png",
+    seconds: 36,
+  },
+  {
     slug: "graphene",
     title: "La brecha que el grafeno no tiene",
     topic: "Física del estado sólido",

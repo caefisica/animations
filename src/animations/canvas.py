@@ -85,10 +85,13 @@ class Canvas:
             facing = np.clip(facing, 0, 1)
             lit = colour * np.minimum(0.36 + 0.95 * facing, 1)[:, None]
             lit += 0.43 * facing[:, None] ** 28 * (255 - lit)
-        fade = 0.8 * np.clip((0.35 - depth / self.reach) / 1.35, 0, 1)
-        lit += fade[:, None] * (PAPER - lit)
+        lit += self.fade(depth)[:, None] * (PAPER - lit)
         self.depth[at][seen] = depth
         self.colour[at][seen] = lit
+
+    def fade(self, depth: np.ndarray) -> np.ndarray:
+        """How much of the paper's colour shows at each depth."""
+        return 0.8 * np.clip((0.35 - depth / self.reach) / 1.35, 0, 1)
 
     def ball(self, centre: np.ndarray, radius: float, colour: np.ndarray) -> None:
         if radius <= 0:
