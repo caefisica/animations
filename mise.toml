@@ -162,6 +162,10 @@ run = "uv run --group md python -m animations.ice_sim"
 description = "Tell ice from liquid in the simulated water"
 run = "uv run python -m animations.ice_growth"
 
+[tasks.ice]
+description = "Render the reel on how fast ice grows"
+run = "uv run python -m animations.ice"
+
 [tasks.ice-shots]
 description = "Render the growing ice frames with Blender"
 run = "blender -b --factory-startup -P src/animations/ice_shots.py --"
