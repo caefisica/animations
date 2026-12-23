@@ -214,6 +214,22 @@ run = "uv run --group proteins python -m animations.trpcage_shots"
 description = "Render the unfolding protein reel"
 run = "uv run python -m animations.trpcage"
 
+[tasks.duplex-data]
+description = "Simulate a duplex: --system hybrid, dna or soft"
+run = "uv run --group md python -m animations.duplex_sim"
+
+[tasks.duplex-sugar]
+description = "Render the reel on how the sugars of RNA and DNA pucker"
+run = "uv run python -m animations.duplex_sugar"
+
+[tasks.duplex-turn]
+description = "Render the reel on the twist and the minor groove of two duplexes"
+run = "uv run python -m animations.duplex_turn"
+
+[tasks.duplex-ions]
+description = "Render the reel on the potassium ions around a duplex"
+run = "uv run python -m animations.duplex_ions"
+
 [tasks.surface-data]
 description = "Simulate slabs of water with a surface above and below"
 run = "uv run --group md python -m animations.surface_sim"

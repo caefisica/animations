@@ -27,6 +27,7 @@ SIZES = {"K": (1.65, "#7547AC"), "CL": (1.1, "#2F8A57")}  # Å
 ALONG, AWAY = np.linspace(-26, 26, 105), np.linspace(0, 16, 65)  # Å
 REACH = np.linspace(2, 11.5, 96)  # Å
 TOP = 6.2  # g(r) at the upper edge
+BLOCKS = 4  # equal parts of the run that give the error
 VIOLET = LinearSegmentedColormap.from_list(
     "potassium", ["#EFE8D8", "#D6CADF", "#9C7BC0", "#5B2E8C", "#2E1650"]
 )
@@ -185,17 +186,19 @@ def counted(name: str) -> str:
     """Mean number of ions that touch the phosphates, with its error."""
     run = sheet.duplex(name)
     values = data.touching(run)
-    blocks = max(round(run.times[-1] / 100), 2)
-    mean, error = comma(values.mean(), 2), comma(data.spread(values, blocks), 2)
+    mean, error = comma(values.mean(), 2), comma(data.spread(values, BLOCKS), 2)
     return f'$"{mean}" plus.minus "{error}"$'
 
 
 def touching() -> str:
     both = (f"{SYSTEMS[name][0]}: {counted(name)}" for name in SYSTEMS)
+    block = sheet.duplex("hybrid").times[-1] / BLOCKS
     return (
         sheet.heading("K#super[+] a menos de 4#h(0.17em)Å de los 18 fosfatos")
         + sheet.pair(*both, 927, 41, RED, 70)
-        + sheet.note("error por bloques de 100#h(0.17em)ns", 991, 41)
+        + sheet.note(
+            f"error por bloques de {block:.0f}#h(0.17em)ns", 991, 41
+        )
         + chart()
         + tag()
     )
