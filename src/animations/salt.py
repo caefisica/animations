@@ -119,7 +119,7 @@ class Solid(Canvas):
 def time_of(frame: int) -> float:
     """Time in ps of a frame of the simulation."""
     if frame >= SITES:
-        return min(300 + 60.5 * (frame - SITES - 5), 1000 * LENGTH)
+        return float(np.clip(300 + 60.5 * (frame - SITES - 5), 0, 1000 * LENGTH))
     left = float(salt_data.exits().min())
     knots = np.array([(268, 0), (296, 41), (333, 99), (370, 143), (425, 187)], float)
     knots[:, 1] *= left / 187
