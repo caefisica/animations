@@ -31,6 +31,7 @@ CLOSE, CLOSE_FOR = 0.2, 500.0  # ps between frames, and until when
 APART = 2.0  # ps between frames later
 WET = 10  # later frames per frame with water
 SHELL = 0.42  # nm, water this near an ion is saved
+FRAME, FILMED = 5.0, 1500  # ps between frames of the film, and its molecules
 SEED = 11
 
 
@@ -61,8 +62,8 @@ def near(waters: np.ndarray, ions: np.ndarray, box: np.ndarray) -> np.ndarray:
     return np.flatnonzero(close)
 
 
-def run(length: float) -> dict[str, np.ndarray]:
-    """Ions of every frame, and the water around them in the wet frames."""
+def prepared():
+    """The settled box with its ions free, its integrator and its first ion."""
     import openmm as mm
 
     model, rng = MODELS["SPC/E"], np.random.default_rng(SEED)
@@ -87,7 +88,35 @@ def run(length: float) -> dict[str, np.ndarray]:
     where, mover = context(made, KELVIN, SEED)
     where.setPositions(settled)
     where.setVelocitiesToTemperature(KELVIN, SEED)
+    return where, mover, first
 
+
+def seen(where) -> tuple[np.ndarray, np.ndarray]:
+    """Every site and the sides of the box."""
+    state = where.getState(getPositions=True)
+    sides = np.diag(state.getPeriodicBoxVectors(asNumpy=True)._value)
+    return state.getPositions(asNumpy=True)._value, sides
+
+
+def film(length: float) -> dict[str, np.ndarray]:
+    """Ions and a fixed share of all the water, for the reel in the dark."""
+    where, mover, first = prepared()
+    chosen = np.random.default_rng(SEED).choice(COUNT, FILMED, replace=False)
+    ions, water, boxes = [], [], []
+    for frame in range(round(length / FRAME) + 1):
+        if frame:
+            mover.step(round(FRAME / STEP))
+        sites, sides = seen(where)
+        molecules = sites[:first].reshape(COUNT, -1, 3)
+        ions.append(sites[first:].astype(np.float32))
+        water.append(molecules[chosen, :3].astype(np.float32))
+        boxes.append(sides)
+    return {"ions": np.array(ions), "water": np.array(water), "boxes": np.array(boxes)}
+
+
+def run(length: float) -> dict[str, np.ndarray]:
+    """Ions of every frame, and the water around them in the wet frames."""
+    where, mover, first = prepared()
     early = np.arange(0, min(length, CLOSE_FOR) + 1e-6, CLOSE)
     times = np.concatenate([early, np.arange(early[-1] + APART, length + 1e-6, APART)])
     paths, boxes, wet, who, water = [], [], [], [], []
@@ -97,13 +126,11 @@ def run(length: float) -> dict[str, np.ndarray]:
         if ahead:
             mover.step(ahead)
             now += ahead
-        state = where.getState(getPositions=True)
-        sites = state.getPositions(asNumpy=True)._value
-        sides = np.diag(state.getPeriodicBoxVectors(asNumpy=True)._value)
+        sites, sides = seen(where)
         paths.append(sites[first:].astype(np.float32))
         boxes.append(sides)
         if frame < len(early) or (frame - len(early)) % WET == 0:
-            all_water = sites[:first].reshape(COUNT, model.sites, 3)[:, :3]
+            all_water = sites[:first].reshape(COUNT, -1, 3)[:, :3]
             chosen = near(all_water, sites[first:], sides)
             wet.append(frame)
             who.append(chosen.astype(np.int16))
@@ -122,12 +149,14 @@ def run(length: float) -> dict[str, np.ndarray]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("media/salt"))
-    parser.add_argument("--ns", type=float, default=20)
+    parser.add_argument("--film", action="store_true", help="the run for salt_film")
+    parser.add_argument("--ns", type=float)
     args = parser.parse_args()
     cuda_path()
     args.out.mkdir(parents=True, exist_ok=True)
-    file = args.out / "salt.npz"
-    np.savez(file, **run(1000 * args.ns))
+    name, simulate, length = ("film", film, 6) if args.film else ("salt", run, 20)
+    file = args.out / f"{name}.npz"
+    np.savez(file, **simulate(1000 * (args.ns or length)))
     print(file, flush=True)
 
 

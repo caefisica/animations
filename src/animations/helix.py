@@ -85,9 +85,13 @@ def dots(page: np.ndarray, frame: int, front: bool) -> None:
 
 
 def glow(shot: np.ndarray) -> np.ndarray:
-    """Light that spills from the bright atoms, over the whole page."""
+    """Light that spills from the bright atoms, over the whole page.
+
+    `shot` is as wide as the page and in the middle of it if it is less tall.
+    """
     whole = np.zeros((1920, 1080, 3), np.uint8)
-    whole[TOP : TOP + 1080] = shot[..., :3] * (shot[..., 3:] / 255)
+    top = TOP if len(shot) < len(whole) else 0
+    whole[top : top + len(shot)] = shot[..., :3] * (shot[..., 3:] / 255)
     small = Image.fromarray(whole).resize((270, 480), Image.Resampling.BOX)
     near, wide = (small.filter(ImageFilter.GaussianBlur(r)) for r in (3, 11))
     spill = Image.blend(near, wide, 0.55).resize((1080, 1920), Image.Resampling.BICUBIC)
