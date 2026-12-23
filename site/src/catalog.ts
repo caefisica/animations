@@ -13,6 +13,16 @@ export interface Animation {
 
 export const catalog: Animation[] = [
   {
+    slug: "learner",
+    title: "Qué aprende una red neuronal",
+    topic: "Física estadística",
+    summary:
+      "Una red aprende la energía del dipéptido de alanina con doscientas mil formas de una simulación. Donde la molécula estuvo, falla por 0,15 kJ/mol. Donde nunca estuvo, falla por 13,6 y no avisa. Cinco redes entrenadas por separado sí avisan: discuten justo ahí, y con 200 ejemplos en ese lugar el fallo baja a la mitad.",
+    video: "learner.mp4",
+    poster: "learner.png",
+    seconds: 234,
+  },
+  {
     slug: "alanine",
     title: "Superficie de energía potencial",
     topic: "Física estadística",

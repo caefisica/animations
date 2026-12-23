@@ -198,7 +198,7 @@ def scan(pool: ProcessPoolExecutor) -> tuple[np.ndarray, np.ndarray]:
 
 
 def shake(seed: int = 7) -> np.ndarray:
-    """φ and ψ every 0,1 ps at 300 K, from the lowest minimum."""
+    """The atoms every 0,1 ps at 300 K, from the lowest minimum. In Å."""
     topology, sites = molecule()
     _, sites = Bench().relax(sites, -77.5, 54)
     integrator = openmm.LangevinMiddleIntegrator(KELVIN, 1.0, FS / 1000)
@@ -207,13 +207,12 @@ def shake(seed: int = 7) -> np.ndarray:
     context = openmm.Context(force_field(topology, held=False), integrator, platform)
     context.setPositions(sites)
     context.setVelocitiesToTemperature(KELVIN, seed)
-    turns = []
+    shapes = []
     for _ in range(round(1000 * NS / KEEP)):
         integrator.step(round(1000 * KEEP / FS))
         now = context.getState(getPositions=True).getPositions(asNumpy=True)
-        now = now.value_in_unit(unit.nanometer)
-        turns.append((dihedral(now, PHI), dihedral(now, PSI)))
-    return np.array(turns, np.float32)
+        shapes.append(now.value_in_unit(unit.angstrom))
+    return np.array(shapes, np.float32)
 
 
 def main() -> None:
@@ -226,7 +225,8 @@ def main() -> None:
         energy, sites = scan(pool)
         found = {"energy": energy, "sites": sites.astype(np.float32), "names": NAMES}
         np.savez_compressed(out / "scan.npz", **found)
-        np.savez_compressed(out / "motion.npz", turns=motion.result(), every=KEEP)
+        turns = np.stack([dihedral(motion.result(), about) for about in (PHI, PSI)], -1)
+        np.savez_compressed(out / "motion.npz", turns=turns, every=KEEP)
 
 
 if __name__ == "__main__":
