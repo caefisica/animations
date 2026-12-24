@@ -56,6 +56,9 @@ mise run salt-film --out reels         # takes --stills too
 mise run dppc-data --forcefield FOLDER # needs GROMACS, once before dppc-shots
 mise run dppc-shots                    # Blender frames, needed once before dppc
 mise run dppc --out reels              # takes --stills too
+mise run membrane-data                 # on a GPU, once before membrane-shots
+mise run membrane-shots                # Blender frames, needed once before membrane
+mise run membrane --out reels          # takes --stills too
 mise run trpcage-data --pdb 1L2Y.pdb   # needs GROMACS, once before trpcage-shots
 mise run trpcage-shots                 # PyMOL frames, needed once before trpcage
 mise run trpcage --out reels           # takes --stills too
@@ -170,6 +173,7 @@ sheet it writes.
 | `src/animations/water.py` | Rigid water models for OpenMM |
 | `src/animations/salt*.py` | A crystal of salt that dissolves: molecular dynamics, when each ion leaves, page and charts, and a second reel with frames for Blender |
 | `src/animations/dppc*.py` | A membrane of DPPC that freezes and melts in [Martini 3](https://github.com/marrink-lab/martini-forcefields): molecular dynamics, its area and heat capacity, frames for Blender, page and charts |
+| `src/animations/membrane*.py` | A potassium channel, [4WFE](https://www.rcsb.org/structure/4WFE), in a POPC membrane: molecular dynamics, frames for Blender and page |
 | `src/animations/trpcage*.py` | A small protein, [1L2Y](https://www.rcsb.org/structure/1L2Y), at 300 K and after a jump to 500 K: molecular dynamics, its folds and bonds, frames for PyMOL, page and charts |
 | `src/animations/duplex*.py` | An RNA and DNA hybrid, [1RRD](https://www.rcsb.org/structure/1RRD), and its DNA twin: molecular dynamics, sugar pucker, twist and groove, the potassium around them, page and charts |
 | `src/animations/gromacs.py` | Runs of GROMACS, their paths and energies as arrays |
