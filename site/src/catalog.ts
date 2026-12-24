@@ -171,6 +171,16 @@ export const catalog: Animation[] = [
     seconds: 30,
   },
   {
+    slug: "membrane",
+    title: "Membrana neuronal",
+    topic: "Biofísica",
+    summary:
+      "El canal de potasio TRAAK en una membrana de 472 lípidos POPC, con agua y sal, a 310 K. La membrana aparece cortada para ver las colas de los lípidos, y la caja simulada se repite hacia los lados y hacia el fondo.",
+    video: "membrane.mp4",
+    poster: "membrane.png",
+    seconds: 15,
+  },
+  {
     slug: "trpcage",
     title: "Desplegamiento térmico de una proteína",
     topic: "Biofísica",
