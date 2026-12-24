@@ -192,7 +192,7 @@ class View:
         strand = duplex.step[mine] // PAIRS
         spots = spots - spots.mean(0)
 
-        light =np.array([name.lstrip("0123456789")[0] == "H" for name in names])
+        light = np.array([name.lstrip("0123456789")[0] == "H" for name in names])
         gap = np.linalg.norm(spots[:, None] - spots[None], axis=-1)
         apart = strand[:, None] != strand[None]
         limit = np.where(light[:, None] | light[None], 1.25, 1.85)

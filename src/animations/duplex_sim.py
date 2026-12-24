@@ -125,7 +125,7 @@ def run(name: str, path: Path, out: Path, span: float) -> None:
     press.setRandomNumberSeed(SEED)
     made.addForce(press)
 
-    spring =mm.CustomExternalForce("k*periodicdistance(x,y,z,x0,y0,z0)^2")
+    spring = mm.CustomExternalForce("k*periodicdistance(x,y,z,x0,y0,z0)^2")
     spring.addGlobalParameter("k", HOLD / 2)
     for axis in ("x0", "y0", "z0"):
         spring.addPerParticleParameter(axis)
@@ -135,11 +135,11 @@ def run(name: str, path: Path, out: Path, span: float) -> None:
             spring.addParticle(int(one), list(bare[one]))
     made.addForce(spring)
 
-    mover =mm.LangevinMiddleIntegrator(KELVIN, 1.0, 0.001)
+    mover = mm.LangevinMiddleIntegrator(KELVIN, 1.0, 0.001)
     mover.setRandomNumberSeed(SEED)
     work = app.Simulation(topology, made, mover)
 
-    saved,parts = out / f"{name}.chk", out / f"{name}-parts"
+    saved, parts = out / f"{name}.chk", out / f"{name}-parts"
     parts.mkdir(parents=True, exist_ok=True)
     if saved.exists():
         mover.setStepSize(STEP)

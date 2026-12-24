@@ -106,7 +106,7 @@ def run(path: Path, settle: float, frames: int) -> dict:
     press.setRandomNumberSeed(SEED)
     made.addForce(press)
 
-    spring =mm.CustomExternalForce("k*periodicdistance(x,y,z,x0,y0,z0)^2")
+    spring = mm.CustomExternalForce("k*periodicdistance(x,y,z,x0,y0,z0)^2")
     spring.addGlobalParameter("k", HOLD / 2)
     for name in ("x0", "y0", "z0"):
         spring.addPerParticleParameter(name)
@@ -116,7 +116,7 @@ def run(path: Path, settle: float, frames: int) -> dict:
             spring.addParticle(atom.index, list(bare[atom.index]))
     made.addForce(spring)
 
-    mover =mm.LangevinMiddleIntegrator(KELVIN, 1.0, 0.001)
+    mover = mm.LangevinMiddleIntegrator(KELVIN, 1.0, 0.001)
     mover.setRandomNumberSeed(SEED)
     work = app.Simulation(topology, made, mover)
     work.context.setPositions(places)
