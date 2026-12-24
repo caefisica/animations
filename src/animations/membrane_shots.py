@@ -53,6 +53,7 @@ def cloud(material: bpy.types.Material) -> bpy.types.Object:
     radius.inputs["Name"].default_value = "size"
     paint = tree.nodes.new("GeometryNodeSetMaterial")
     paint.inputs["Material"].default_value = material
+
     links = tree.links
     links.new(start.outputs[0], points.inputs["Mesh"])
     links.new(radius.outputs["Attribute"], points.inputs["Radius"])
@@ -89,12 +90,14 @@ def stage() -> bpy.types.Object:
     scene = bpy.context.scene
     sun("key", (0.45, 0.8, -0.75), 1.9, (1.0, 0.97, 0.95), 25)
     sun("back", (-0.3, -1, -0.5), 1.6, (0.85, 0.93, 1.0), 15)
+
     world = bpy.data.worlds.new("room")
     scene.world = world
     world.use_nodes = True
     room = world.node_tree.nodes["Background"].inputs
     room["Color"].default_value = (0.75, 0.82, 0.88, 1)
     room["Strength"].default_value = 0.55
+
     data = bpy.data.cameras.new("camera")
     data.sensor_fit, data.clip_end = "HORIZONTAL", 5000
     data.angle = 2 * math.atan(WIDE / 2 / AWAY)

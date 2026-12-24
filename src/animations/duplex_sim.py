@@ -80,6 +80,7 @@ def soften(made, topology) -> None:
             group = [names[name] for name in PHOSPHATE - {"O3'"}] + [before]
             for one in group:
                 shift[one] = shift.get(one, 0) + (1 - SCREEN) / len(group)
+
     old = {
         one: pairs.getParticleParameters(one)[0]._value
         for one in range(pairs.getNumParticles())
@@ -123,7 +124,8 @@ def run(name: str, path: Path, out: Path, span: float) -> None:
     press = mm.MonteCarloBarostat(1.0, KELVIN, 25)
     press.setRandomNumberSeed(SEED)
     made.addForce(press)
-    spring = mm.CustomExternalForce("k*periodicdistance(x,y,z,x0,y0,z0)^2")
+
+    spring =mm.CustomExternalForce("k*periodicdistance(x,y,z,x0,y0,z0)^2")
     spring.addGlobalParameter("k", HOLD / 2)
     for axis in ("x0", "y0", "z0"):
         spring.addPerParticleParameter(axis)
@@ -132,10 +134,12 @@ def run(name: str, path: Path, out: Path, span: float) -> None:
         if residue not in {"K", "CL"}:
             spring.addParticle(int(one), list(bare[one]))
     made.addForce(spring)
-    mover = mm.LangevinMiddleIntegrator(KELVIN, 1.0, 0.001)
+
+    mover =mm.LangevinMiddleIntegrator(KELVIN, 1.0, 0.001)
     mover.setRandomNumberSeed(SEED)
     work = app.Simulation(topology, made, mover)
-    saved, parts = out / f"{name}.chk", out / f"{name}-parts"
+
+    saved,parts = out / f"{name}.chk", out / f"{name}-parts"
     parts.mkdir(parents=True, exist_ok=True)
     if saved.exists():
         mover.setStepSize(STEP)

@@ -118,6 +118,7 @@ def points(page: np.ndarray, frame: int) -> None:
         first = max(int(max(frame - TRAIL, PLANE - 60) * pace), 0)
         some = track[first : last : max(round(pace / 3), 1)]
         drawn.add(spot(*some.T), 2.1, color, 0.32)
+
     if frame < MEANS:
         for name, color in RUNS.items():
             now = sheet.blend(path(name), frame, FRAMES)

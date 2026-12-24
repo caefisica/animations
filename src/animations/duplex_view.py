@@ -150,6 +150,7 @@ class View:
                 for at, ring in rings(tuple(name), tuple(step))
                 if at // PAIRS == strand
             ]
+
             corners = [places[ring] for ring in flat]
             faces = []
             count = 0
@@ -161,6 +162,7 @@ class View:
             self.solid(
                 pv.PolyData(np.vstack(corners), faces=faces), color, smooth=False
             )
+
             joined = links(tuple(name), tuple(step), strand)
             starts = np.vstack([*corners, places[joined[:, 0]]])
             stops = np.vstack(
@@ -189,7 +191,8 @@ class View:
         spots, names = places[mine], duplex.name[mine]
         strand = duplex.step[mine] // PAIRS
         spots = spots - spots.mean(0)
-        light = np.array([name.lstrip("0123456789")[0] == "H" for name in names])
+
+        light =np.array([name.lstrip("0123456789")[0] == "H" for name in names])
         gap = np.linalg.norm(spots[:, None] - spots[None], axis=-1)
         apart = strand[:, None] != strand[None]
         limit = np.where(light[:, None] | light[None], 1.25, 1.85)
@@ -201,6 +204,7 @@ class View:
         held = ~spun | (gap[one, other] > 0.8)
         one, other = one[held], other[held]
         shown = np.unique(np.r_[one, other])
+
         paint = [
             GREEN
             if name == "O2'"
@@ -215,6 +219,7 @@ class View:
             starts = np.vstack([spots[one[own[one]]], spots[other[own[other]]]])
             stops = np.vstack([halves[own[one]], halves[own[other]]])
             self.sticks(starts, stops, 0.2, color)
+
         polar = np.array(
             [name[0] in "NO" and "'" not in name and "P" not in name for name in names]
         )

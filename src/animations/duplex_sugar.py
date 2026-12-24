@@ -126,6 +126,7 @@ def dots(page: np.ndarray, frame: int) -> None:
         seen = ramp(frame, LAST - 60, FRAMES - 20)
         some = slice(0, max(int(seen * len(phase)), 1), max(len(phase) // 400, 1))
         opacity = 0.10
+
     wave = height * np.exp(1j * np.radians(phase))
     now = sheet.blend(wave, frame, FRAMES)
     for strand, color in enumerate((RNA, DNA)):
